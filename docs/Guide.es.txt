@@ -1,4 +1,4 @@
-﻿Bruma 3.7.1 · Windows 11 x64 · .NET Framework 4.8
+﻿Bruma 3.8.0 · Windows 11 x64 · .NET Framework 4.8
 Versión portátil sin firma digital.
 
 Primeros pasos
@@ -57,9 +57,9 @@ Volver al panel o salir
   la X del editor deja Bruma en funcionamiento.
 • Elegí Restaurar Windows y salir o presioná Ctrl + Alt + F11.
   Si el atajo está ocupado, también podés usar Restore.cmd.
-• Iniciar con Windows es opcional. Se cambia desde Ajustes y carga la
-  última combinación confirmada al iniciar sesión. Desactivalo antes
-  de mover o quitar la carpeta.
+• Iniciar con Windows viene marcado al confirmar por primera vez. Carga la
+  última combinación guardada al iniciar sesión. Podés desmarcarlo o cambiarlo
+  en Ajustes. Desactivalo antes de mover o quitar la carpeta.
 
 Volumen y brillo en la barra de inicio
 
@@ -219,9 +219,10 @@ La nota de picnic en el editor es un ejemplo. Tu cuaderno empieza vacío.
 
 Gaming
 
-1. Guardá tus documentos. Abrí Gaming y marcá las aplicaciones que quieras
-   cerrar. Todas y Ninguna cambian la selección antes de confirmar. Solo se
-   muestran aplicaciones compatibles con una ventana en tu sesión.
+1. Guardá tus documentos. Buscá procesos por nombre o PID. Podés solicitar
+   el cierre de una ventana compatible o bajar su prioridad de CPU. Los botones
+   multimedia controlan el reproductor. Para suspender o reanudar un proceso,
+   usá el Monitor de recursos. Suspender puede dejar la RAM ocupada.
 2. Si hay archivos temporales elegibles, podés elegir borrarlos. Solo se
    revisan los .tmp del primer nivel de %LOCALAPPDATA%\Temp sin lectura ni
    escritura durante más de siete días. Los archivos protegidos o en uso se
@@ -231,8 +232,8 @@ Gaming
    disponible del equipo antes y después. La memoria recuperada puede variar.
 4. Bruma solicita el cierre de la ventana una vez. Algunas aplicaciones
    pueden pedir confirmación, quedar en la bandeja o iniciarse de nuevo.
-   Podés volver a abrirlas. Los fondos animados, servicios de Windows y
-   juegos no se incluyen. Para volver al ritmo normal elegí Salir de Gaming.
+   Los servicios y los fondos animados son de solo lectura. Salir de Gaming
+   restaura el ritmo normal e intenta devolver la prioridad de CPU anterior.
    Los programas cerrados no se vuelven a abrir al salir.
 
 Jugar
@@ -289,16 +290,14 @@ Ropa, amigos y sobres
 
 Actividad y guardado
 
-• El total de teclas y clics se consulta en los ajustes de Mascota en Bruma.
-  Por defecto, solo suman las interacciones con la mascota y su ficha. Para
-  contar también en otras aplicaciones, confirmá la mascota, volvé al panel
-  y elegí Contar también en el escritorio. El baile se regula por separado.
-• Activá Bailar al escribir y confirmá tu vista previa. Luego, en Mascota
-  o en la bandeja, elegí Contar también en el escritorio y aceptá el aviso.
-  Al ocultarse la mascota se pausa. Al volver al escritorio se reanuda
-  durante esa sesión. Podés detenerlo en la bandeja o en Mascota.
-  Al salir de Bruma o desactivar la mascota el permiso termina.
-  Guarda cantidades. No registra lo que escribís ni las coordenadas del mouse.
+• El contador de escritorio viene marcado al confirmar. Mientras la mascota
+  está visible cuenta teclas y clics. Guarda totales, sin texto ni coordenadas.
+  En la rueda o en la bandeja podés desactivarlo. Tu elección se conserva.
+• La rueda permite probar los tres bailes. Bailar con música usa la sesión
+  multimedia de Windows y funciona sin barra, isla ni reloj multimedia.
+• En el reloj de la mascota elegí cuánto dura Concentración. Durante la sesión
+  Bruma consulta la aplicación activa y el título en navegadores compatibles.
+  Si reconoce un juego o una red, te recuerda la tarea. No guarda títulos.
 • Cada 100 acciones ganás una porción. Cada 500, un sobre. Los logros locales
   dan premios extra por 100 mil, un millón y diez millones de acciones.
 
@@ -308,10 +307,10 @@ Actividad y guardado
   el progreso compatible del cuaderno anterior. Las partidas previas quedan
   en su lugar. La copia de seguridad de la nueva partida termina en .bak.
 
-Dúo clásico
+Dúo
 
-Con la mascota confirmada, abrí Bruma, elegí Mascota y después Dúo clásico.
-Los dos usuarios deben tener el cuaderno compartido abierto para sincronizar.
+Con la mascota confirmada, tocala y elegí Dúo junto a la rueda de ajustes.
+Los dos usuarios deben tener el panel de Dúo abierto para sincronizar.
 Se mantiene la colección anterior de Dúo separada de la partida individual.
 Las nuevas prendas, los packs y los logros pertenecen a la partida individual.
 
@@ -320,28 +319,23 @@ Las nuevas prendas, los packs y los logros pertenecen a la partida individual.
    leer las nuevas partidas compartidas. Se conservan los premios previos.
    Durante el enlace ambas deben tener internet y dejar Bruma
    abierto. Los relojes de las PC deben marcar la hora correcta.
-2. Una persona abre Dúo clásico, elige Crear código y después Copiar código.
+2. Una persona abre Dúo, elige Crear código y después Copiar código.
    Mandalo por privado a tu compañero. Sirve para una persona y dura
    diez minutos. Si te equivocaste de destinatario, pulsá Cancelar antes
    de que alguien lo use.
-3. La otra persona elige Dúo clásico, Tengo un código, Pegar y Unirme. Aparecerá
-   De a dos cuando se vinculen. Si no hay respuesta, revisen la conexión
-   y creen un código nuevo. Si quedó un vínculo incompleto, desvinculen
-   esa PC antes de volver a intentarlo.
+3. La otra persona pega el código en Dúo y pulsa Unirme. Si no responde,
+   revisen la conexión y creen otro código.
 4. Comparten una mascota con su propio armario y sus propios sobres.
-   Dúo muestra la última actividad de la otra persona. Cada equipo elige
-   el tamaño y la ubicación. Al elegir otra mascota comparten los cuidados.
-5. Volver a individual conserva las dos partidas y pausa la sincronización.
-   Retomar de a dos vuelve a la partida compartida sin un nuevo código.
-   Desvincular esta PC borra solo tu copia del dúo. La otra persona conserva
-   la suya. Se admite un solo vínculo por usuario de Windows a la vez.
+5. Volver a individual conserva ambas partidas y pausa la sincronización.
+   Reanudar Dúo vuelve a la partida compartida. Desvincular elimina solo
+   la copia local. Hay un vínculo por usuario de Windows.
 
 Cómo se sincroniza
 
 • El dúo conserva el progreso local con protección de la cuenta de Windows
   en %LOCALAPPDATA%\BarraBruma\mochi.json.duo. Si falla la red, podés
   seguir jugando. Los cambios se cruzan al retomar la conexión. Si hace
-  mucho que no coinciden, abran los dos el cuaderno con Bruma conectado.
+  mucho que no coinciden, abran los dos el panel de Dúo con Bruma conectado.
 • Hay dos sobres iniciales y uno cada seis horas. La primera comida de
   cada día UTC añade otro. Se acumulan hasta alcanzar los 36 premios.
   Si ambos abren el mismo sobre reciben la misma pieza. Se suman las

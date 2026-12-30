@@ -2,7 +2,7 @@
   <img src="docs/bruma.png" width="80" height="80" alt="" />
   <h1>Bruma</h1>
   <p>A taskbar, media island and desktop pet for Windows 11</p>
-  <p><a href="CHANGELOG.md">3.7.1</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
+  <p><a href="CHANGELOG.md">3.8.0</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
   <p>
     <strong>English</strong> · <a href="README.es.md">Español</a> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
   </p>
@@ -13,21 +13,28 @@
 >
 > **Do not run the flagged file or restore it from quarantine.** Bruma is open source. You can [inspect the 3.7.1 source](https://github.com/akaizxi/bruma/tree/v3.7.1) without running the app. [Check the alert and file hashes](SECURITY.md).
 
-<p align="center">
-    <strong><a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip">Download Bruma for Windows x64 (portable ZIP)</a></strong>
-    &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/SHA256SUMS.txt">SHA-256</a>
-    &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/tag/v3.7.1">Release notes</a>
-  </p>
+**3.8.0 in development.** This branch contains source and tests. There is no published binary for this version.
 
 Keep the Windows taskbar and add a pet, or turn on the Bruma taskbar, media clock, island and widgets together. Preview a layout over your windows before you save it.
 
 ![Pet settings and desktop modules in Bruma](docs/desktop.png)
 
-## Run Bruma
+## Requirements and resource use
 
-1. Download the [portable ZIP](https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip) for Windows 11 x64 with .NET Framework 4.8. GitHub’s **Code → Download ZIP** option gives you the source files.
-2. The portable build is unsigned. If you see a warning, stop and [check Protection History](SECURITY.md) before proceeding.
-3. Pick a language from **EN**, enable the components you want, then select **Preview** and **Confirm**.
+Bruma targets Windows 11 x64 desktops and laptops with .NET Framework 4.8 or a later 4.x runtime. The runtime folder takes about 4.3 MiB before notes, settings and saves. Bluetooth readings, hardware sensors and brightness controls depend on your hardware and drivers.
+
+| Test view | Mean RAM | Observed peak | CPU time |
+| --- | ---: | ---: | ---: |
+| Idle pet | 43.0 MiB | 44.7 MiB | 0.11 s |
+| Dancing pet | 43.2 MiB | 44.7 MiB | 0.48 s |
+| Pet settings | 53.8 MiB | 56.9 MiB | 2.61 s |
+| Editor on the Pet tab | 70.7 MiB | 73.1 MiB | 3.52 s |
+
+Each row used a fresh test process to draw 180 offscreen frames over six seconds. Mean RAM is the process working set over the last five seconds. Peak and CPU time cover all six. The test uses sample data. Full desktop operation, sensors, input counting, network traffic and live media sessions were outside the measurement. Minimum system RAM has yet to be measured.
+
+## First setup
+
+Select a language from **EN**, choose components and press **Preview**. **Start with Windows** is checked by default at first confirmation. Leave it checked to load your last confirmed layout at sign-in. Clear it before confirming or change it later in Settings.
 
 Open Bruma again from the tray. If you linked a browser extension in a previous version, unlink it in the old folder before moving Bruma. Follow the [browser setup](browser/README.txt) to reconnect. Use **Ctrl + Alt + F11** or `Restore.cmd` to exit and restore the Windows taskbar.
 
@@ -43,11 +50,23 @@ Click the pet on your desktop and open **Play**. Time your catch, tap moving duc
 
 ![Fishing, Ducklings and Cooking on the desktop](docs/games.png)
 
-The pet dances in short steps as you type. Turn on **Dance as I type** and choose **Enable desktop input** after confirming the layout. Desktop input is optional for each session. Bruma stores totals only. You earn a serving every 100 actions and a pack every 500. Counting pauses while the pet is hidden. Stop it in the tray or under **Pet**.
+Desktop counting is checked in the preview. It counts keys and clicks while your pet is visible, stores totals only and remembers your choice. Use the gear on the pet or the tray to turn it off. Every 100 actions earn a serving and every 500 earn a pack.
+
+![Pet settings, Focus and Duo](docs/pet-controls.png)
+
+- **Gear**. Try Sway, Hops and Maracas. Turn on Dance to music to use the playback state reported to Windows, even with only the pet enabled. If a player omits the media type, video playback can also trigger the dance.
+- **Clock**. Start a 15, 25, 45 or 60 minute Focus session. During that session, Bruma checks the foreground app and, for supported browsers, the window title to recognize some social sites and YouTube. Reminders leave games and tabs open. Window titles are discarded immediately.
+- **Duo**. Create an invitation or paste a code. Both people open Duo to sync. Your solo save stays separate.
+
+![Sway, hops, maracas and the Duo greeting](docs/motion.png)
 
 ## Gaming
 
-Save open documents first. **Gaming** lists supported apps with a main window in your session. Select the ones to close. Bruma requests a normal close once, clears its drawing caches and polls less often. It leaves wallpaper engines and Windows services alone. Apps can stay in the tray or restart on their own.
+Search by name or PID. The panel sorts processes by working set and checks again every four seconds. The list holds still while you point at a row. Windows processes, wallpaper engines and unsupported applications are read only.
+
+![Gaming with sample processes](docs/gaming.png)
+
+Save your work before requesting a normal close. You can lower and restore CPU priority for supported apps. Bruma attempts to restore priority when you leave Gaming or quit Bruma. Media controls pause and resume the current player. Open Windows Resource Monitor to suspend or resume a process. A suspended app may retain its RAM.
 
 Deleting old temporary files is optional and permanent. Only eligible `.tmp` files directly under `%LOCALAPPDATA%\Temp` with access and modification times older than seven days are considered. Free RAM can fluctuate during a session.
 
@@ -56,7 +75,7 @@ Deleting old temporary files is optional and permanent. Only eligible `.tmp` fil
 - Settings, notes and pet progress live under `%LOCALAPPDATA%\BarraBruma`. Notes are plain text.
 - The weather panel uses [Open-Meteo](https://open-meteo.com/) with rounded coordinates. The fallback city for this build is London.
 - The network test transfers data to and from Cloudflare only when you start it. The optional [browser extension](browser/README.txt) estimates traffic categories.
-- Classic Duo uses the public ntfy.sh service. See the [guide](docs/Guide.txt) before sharing an invitation.
+- Duo uses the public ntfy.sh service. See the [guide](docs/Guide.txt) before sharing an invitation.
 
 The editor includes English, Spanish, Russian, Polish, Portuguese, Korean, Japanese and Simplified Chinese. Some legacy panels and diagnostic messages still use Spanish.
 
@@ -70,6 +89,14 @@ From the repository root on Windows 11 x64, close any running copy and use the .
 ```
 
 The first command builds `Bruma.exe`. The second rebuilds the app and runs the tests under `tests\out` with simulated input and offscreen WPF rendering. Tests use temporary profiles and leave your apps and personal files alone.
+
+To repeat the measurements after building the tests, use PowerShell.
+
+```powershell
+foreach ($view in 'idle', 'dance', 'settings', 'editor') {
+    .\tests\out\Bruma.Tests.exe --measure $view
+}
+```
 
 ## Contributing
 

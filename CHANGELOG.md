@@ -1,5 +1,14 @@
 # Release notes
 
+## 3.8.0 · Unreleased
+
+- Pet controls now open in the pet window. Focus runs on a timer and Duo uses the existing shared save.
+- Desktop counting defaults to on for visible pets. The preview shows the switch and remembers an opt-out.
+- Music can start three different dances. Duo adds a spinning greeting.
+- The first layout confirmation offers sign-in startup by default. The last confirmed layout loads at sign-in.
+- Gaming lists memory by process, supports normal close and reversible CPU priority changes for eligible windows, and adds playback controls.
+- Added reproducible offscreen memory and CPU measurements for the pet and editor.
+
 ## 3.7.1 · 2026-12-30
 
 - The portable ZIP contains the app, runtime libraries, optional browser tools and guides. Source and build tools are in the source ZIP.

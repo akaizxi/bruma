@@ -1,4 +1,4 @@
-﻿Bruma 3.7.1 · Windows 11 x64 · .NET Framework 4.8
+﻿Bruma 3.8.0 · Windows 11 x64 · .NET Framework 4.8
 
 First run
 
@@ -16,7 +16,9 @@ Choose your desktop
 
 Turn on the components you want in My desktop. Select a name to change
 its settings. Press Ctrl + Enter to preview over your windows, then choose
-Confirm to save or Esc to cancel. Preview.cmd opens a separate preview
+Confirm to save or Esc to cancel. Start with Windows is checked the first
+time you confirm. Clear it to opt out or change it later in Settings. The last
+confirmed layout loads at sign-in. Preview.cmd opens a separate preview
 session. Adjusting the brightness in a preview may change the real display.
 
 The taskbar runs on the primary display. It hides the Windows taskbar
@@ -52,26 +54,32 @@ Drag the top strip of a pack to open it. Open Play for Fishing, Ducklings
 and Cooking. Rewards from the editor preview stay in that preview.
 
 You earn a serving every 100 actions and a pack every 500. Each new
-level gives two packs and six servings of one dish. For activity outside
-the pet panel, choose Enable desktop input in Pet or the tray. Permission
-ends with the session. Counting pauses while the pet is hidden. Bruma
-stores totals only. Turn on Dance as I type to animate the pet.
+level gives two packs and six servings of one dish. Desktop counting starts by
+default when the pet is confirmed and visible. Only totals are saved.
+Disable counting from the pet gear or the tray. The choice persists.
+The gear also lets you try the three dances and enable Dance to music.
+Use the pet clock for a timed Focus session. During that session Bruma
+checks the active app and supported browser window titles for reminders.
+It discards the titles and leaves applications open.
 
-Classic Duo
+Duo
 
 The shared collection is separate from individual progress. Both users
-must confirm a pet and open Classic Duo. One creates a code and shares
+must confirm a pet and open Duo. One creates a code and shares
 it privately. The other enters it within ten minutes. Keep Bruma open
 on both computers with accurate clocks and an internet connection.
 
 The public ntfy.sh service relays encrypted updates. It can see connection
 metadata, a random channel identifier, message sizes and delivery times.
-It may retain messages temporarily. Open the shared notebook on both
+It may retain messages temporarily. Open the Duo panel on both
 computers to sync changes. Returning to individual play pauses sync.
 Unlinking removes the shared copy from this computer only.
 
 Gaming
 
+Search the RAM list by name or PID. Supported apps offer a normal close
+and a reversible priority change. Media controls affect the current player.
+Use Resource Monitor for suspension. Suspended processes may retain RAM.
 Save your work before selecting apps. Bruma requests a normal close once.
 Some programs may ask for confirmation, remain in the tray or restart. Exit Gaming
 from the top bar or tray. Closed apps are not reopened automatically.

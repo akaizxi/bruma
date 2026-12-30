@@ -2,7 +2,7 @@
   <img src="docs/bruma.png" width="80" height="80" alt="" />
   <h1>Bruma</h1>
   <p>Barra de tareas, isla multimedia y mascota para el escritorio de Windows 11</p>
-  <p><a href="CHANGELOG.md">3.7.1</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
+  <p><a href="CHANGELOG.md">3.8.0</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
   <p>
     <a href="README.md">English</a> · <strong>Español</strong> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
   </p>
@@ -13,19 +13,28 @@
 >
 > **No ejecutes el archivo detectado ni lo restaures de la cuarentena.** Bruma es de código abierto. Podés [inspeccionar el código de 3.7.1](https://github.com/akaizxi/bruma/tree/v3.7.1) sin ejecutar la aplicación. [Cómo revisar la alerta y los archivos](SECURITY.md#es).
 
-<p align="center">
-    <strong><a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip">Descargar Bruma para Windows x64 (ZIP portátil)</a></strong>
-    &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/SHA256SUMS.txt">SHA-256</a>
-    &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/tag/v3.7.1">Novedades</a>
-  </p>
+**3.8.0 en desarrollo.** Esta rama contiene el código fuente y las pruebas. Todavía no se publicó un ejecutable para esta versión.
 
 Podés dejar la barra de Windows y sumar una mascota, o armar el escritorio con la barra, la isla, el reloj multimedia y los widgets de Bruma. La vista previa te permite probar la combinación sobre tus ventanas.
 
 ![Bruma con la mascota y los controles de escritorio](docs/desktop.es.png)
 
+## Requisitos y consumo
+
+Bruma está diseñada para PC y notebooks con Windows 11 x64 y .NET Framework 4.8 o posterior de la misma familia. La carpeta de ejecución ocupa unos 4,3 MiB antes de guardar notas, preferencias y partidas. El editor se adapta al espacio disponible. Bluetooth, sensores y control de brillo dependen del hardware y los controladores.
+
+| Vista de prueba | RAM media | Pico observado | Tiempo de CPU |
+| --- | ---: | ---: | ---: |
+| Mascota en reposo | 43,0 MiB | 44,7 MiB | 0,11 s |
+| Mascota bailando | 43,2 MiB | 44,7 MiB | 0,48 s |
+| Ajustes de mascota | 53,8 MiB | 56,9 MiB | 2,61 s |
+| Editor en la ficha Mascota | 70,7 MiB | 73,1 MiB | 3,52 s |
+
+Cada fila corresponde a un proceso de prueba nuevo que dibujó 180 fotogramas fuera de pantalla en seis segundos. La media usa el conjunto de trabajo del proceso durante los últimos cinco segundos. El pico y el tiempo de CPU cubren los seis. La prueba usa datos simulados. El escritorio completo, los sensores, el conteo de actividad, la red y los reproductores reales quedan fuera de la medición. Falta medir el mínimo de RAM total del equipo.
+
 ## Primer inicio
 
-1. Descargá el [ZIP portátil](https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip) para Windows 11 x64 con .NET Framework 4.8. Esta versión se distribuye sin firma digital. Si aparece una alerta, detenete y [revisá el Historial de protección](SECURITY.md#es).
+1. Elegí **Iniciar con Windows** en la vista previa. Viene marcado en la primera confirmación. Bruma carga el último diseño confirmado al iniciar sesión. Podés desmarcarlo antes de confirmar o cambiarlo después en Ajustes.
 2. En **EN**, elegí **Español**. Activá los componentes que quieras y elegí **Vista previa** y **Confirmar**.
 3. Abrí Bruma desde la bandeja para hacer cambios. Para salir y recuperar la barra de Windows usá **Ctrl + Alt + F11** o `Restore.cmd`.
 
@@ -45,11 +54,23 @@ Tocá la mascota del escritorio y elegí **Jugar**. Pesca, Patitos y Cocina dan 
 
 Cada 100 acciones ganás una porción de comida y cada 500, un sobre. Al subir de nivel recibís dos sobres y podés elegir seis porciones de un plato.
 
-Para que baile mientras usás otras aplicaciones, activá **Bailar al escribir** y confirmá el diseño. Después elegí **Contar también en el escritorio**. El permiso dura una sesión y se pausa cuando la mascota queda oculta. Solo se guardan cantidades. Podés detener el contador desde la bandeja.
+El contador de escritorio viene marcado en la vista previa. Suma teclas y clics mientras la mascota está visible. Guarda cantidades y recuerda si lo desactivaste. Podés cambiarlo en la rueda de la mascota o desde la bandeja.
+
+![Ajustes, Concentración y Dúo](docs/pet-controls.es.png)
+
+- **Rueda**. Probá Balanceo, Saltitos y Maracas. Bailar con música es opcional y funciona con la mascota sola. Usa el estado de reproducción que Windows recibe del reproductor. Si la aplicación omite el tipo de contenido, también puede reaccionar a un video.
+- **Reloj**. Iniciá Concentración durante 15, 25, 45 o 60 minutos. Mientras dure, Bruma comprueba la aplicación activa y, en navegadores compatibles, el título de la ventana para reconocer algunas redes y YouTube. Muestra recordatorios sin guardar títulos ni cerrar pestañas o juegos.
+- **Dúo**. Creá una invitación o pegá el código de la otra persona. Para sincronizar, ambos deben abrir Dúo. Se conserva la partida individual.
+
+![Balanceo, saltitos, maracas y saludo de Dúo](docs/motion.png)
 
 ## Gaming
 
-Guardá los documentos antes de empezar. Marcá las aplicaciones que querés cerrar. Bruma les pide que se cierren una vez, limpia su caché de dibujo y reduce la frecuencia de actualización. Los servicios de Windows y los fondos animados quedan fuera de la lista. Algunas aplicaciones pueden permanecer abiertas en la bandeja o volver a iniciarse.
+Buscá por nombre o PID. El panel ordena los procesos por RAM y vuelve a consultar cada cuatro segundos. La lista se detiene mientras señalás una fila. Windows, los fondos animados y las aplicaciones sin control disponible aparecen como solo lectura.
+
+![Gaming con procesos de ejemplo](docs/gaming.es.png)
+
+Guardá tus documentos antes de pedir el cierre. Podés bajar la prioridad de CPU de una aplicación compatible y restaurarla. Bruma intenta revertir los cambios de prioridad al salir de Gaming o cerrar Bruma. Pausar multimedia controla el reproductor activo. Para suspender y reanudar procesos se abre el Monitor de recursos de Windows. Una aplicación suspendida puede conservar su RAM.
 
 La limpieza adicional es opcional y permanente. Solo abarca archivos `.tmp` del primer nivel de `%LOCALAPPDATA%\Temp` sin acceso ni modificación durante más de siete días.
 
@@ -58,13 +79,21 @@ La limpieza adicional es opcional y permanente. Solo abarca archivos `.tmp` del 
 - Bruma guarda los ajustes, las partidas y las notas en `%LOCALAPPDATA%\BarraBruma`. Las notas se guardan como texto plano.
 - El clima consulta [Open-Meteo](https://open-meteo.com/) cada 20 minutos con coordenadas redondeadas. Si Windows no comparte la ubicación, se usa Londres.
 - La prueba de red usa Cloudflare cuando la iniciás. La [extensión opcional](browser/README.txt) estima el consumo por tipo de contenido.
-- Dúo clásico usa el servicio público ntfy.sh. Leé la [guía](docs/Guide.es.txt) antes de compartir una invitación.
+- Dúo usa el servicio público ntfy.sh. Leé la [guía](docs/Guide.es.txt) antes de compartir una invitación.
 
 El editor permite elegir entre ocho idiomas. Algunas ventanas y mensajes de diagnóstico siguen en español.
 
 ## Compilar y probar
 
 En Windows 11 x64 con .NET Framework 4.8, cerrá Bruma y ejecutá `.\Build.cmd` desde la raíz del repositorio. Con `.\Build.cmd test` también se ejecutan las pruebas en perfiles temporales.
+
+Para repetir las mediciones después de compilar las pruebas, usá PowerShell.
+
+```powershell
+foreach ($view in 'idle', 'dance', 'settings', 'editor') {
+    .\tests\out\Bruma.Tests.exe --measure $view
+}
+```
 
 ## Contribuciones
 

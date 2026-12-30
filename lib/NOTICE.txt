@@ -1,8 +1,8 @@
-Bruma 3.7.1 · Distribution notices
+Bruma 3.8.0 · Distribution notices
 
 Bruma is distributed under GPL-3.0-only. See LICENSE at the root.
 Source for this build is available at
-https://github.com/akaizxi/bruma/tree/v3.7.1
+https://github.com/akaizxi/bruma/tree/main
 
 The WPF island includes modified layout, timer and interaction code
 adapted from little-systems/Bloom 3.11.0, GPL-3.0-only. The original files are
