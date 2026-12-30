@@ -3,14 +3,14 @@
   <h1>Bruma</h1>
   <p>Barra de tareas, isla multimedia y mascota para el escritorio de Windows 11</p>
   <p>
-    <a href="CHANGELOG.md"><img alt="Bruma 3.7.0" src="https://img.shields.io/badge/Bruma-3.7.0-28738f" /></a>
+    <a href="https://github.com/akaizxi/bruma/releases/tag/v3.7.0"><img alt="Bruma 3.7.0" src="https://img.shields.io/badge/Bruma-3.7.0-28738f" /></a>
     <img alt="Windows 11 x64" src="https://img.shields.io/badge/Windows_11-x64-23538e" />
     <a href="LICENSE"><img alt="GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-445269" /></a>
   </p>
   <p>
-    <strong><a href="https://github.com/akaizxi/bruma/raw/refs/heads/downloads/Bruma-3.7.0-win-x64.zip">Descargar Bruma para Windows x64 (ZIP portátil)</a></strong>
-    &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/blob/downloads/SHA256SUMS.txt">SHA-256</a>
-    &nbsp;·&nbsp; <a href="CHANGELOG.md">Novedades</a>
+    <strong><a href="https://github.com/akaizxi/bruma/releases/download/v3.7.0/Bruma-3.7.0-win-x64.zip">Descargar Bruma para Windows x64 (ZIP portátil)</a></strong>
+    &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/download/v3.7.0/SHA256SUMS.txt">SHA-256</a>
+    &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/tag/v3.7.0">Novedades</a>
   </p>
   <p>
     <a href="README.md">English</a> · <strong>Español</strong> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
@@ -23,7 +23,7 @@ Podés dejar la barra de Windows y sumar una mascota, o armar el escritorio con 
 
 ## Primer inicio
 
-1. Descargá el [ZIP portátil](https://github.com/akaizxi/bruma/raw/refs/heads/downloads/Bruma-3.7.0-win-x64.zip) para Windows 11 x64 con .NET Framework 4.8. Extraé la carpeta completa y abrí `Bruma.exe`. El programa se distribuye sin firma digital.
+1. Descargá el [ZIP portátil](https://github.com/akaizxi/bruma/releases/download/v3.7.0/Bruma-3.7.0-win-x64.zip) para Windows 11 x64 con .NET Framework 4.8. Extraé la carpeta completa y abrí `Bruma.exe`. El programa se distribuye sin firma digital.
 2. En **EN**, elegí **Español**. Activá los componentes que quieras y elegí **Vista previa** y **Confirmar**.
 3. Abrí Bruma desde la bandeja para hacer cambios. Para salir y recuperar la barra de Windows usá **Ctrl + Alt + F11** o `Restaurar.cmd`.
 
