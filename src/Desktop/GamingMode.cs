@@ -15,6 +15,7 @@ namespace Bruma {
   internal long Inicio,Ram;
   internal IntPtr Ventana;
   internal bool Elegida;
+  internal bool CanManage{get{return Ventana!=IntPtr.Zero&&Ruta!=null;}}
  }
  internal sealed class TemporalJuego {
   internal string Nombre;
@@ -34,7 +35,7 @@ namespace Bruma {
    if(x.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.Windows).ToLowerInvariant()+@"\"))return false;
    return !new[]{"wallpaper","lively","wepaper","rainmeter","wallhaven","deskscapes","dynamic theme","walloop","plastuer","wallper","bruma"}.Any(s=>x.Contains(s));
   }
-  static VentanaJuego Leer(Process p,int sesion){
+  internal static VentanaJuego Leer(Process p,int sesion){
    try{
     if(p.SessionId!=sesion||!admitidas.Contains(p.ProcessName.ToLowerInvariant())||p.MainWindowHandle==IntPtr.Zero)return null;
     string ruta=p.MainModule.FileName;
@@ -46,12 +47,22 @@ namespace Bruma {
    var lista=new List<VentanaJuego>();int sesion;
    using(var app=Process.GetCurrentProcess())sesion=app.SessionId;
    foreach(var p in Process.GetProcesses())using(p){
-    var dato=Leer(p,sesion);if(dato!=null)lista.Add(dato);
+    try{
+     var dato=Leer(p,sesion);
+     if(dato==null){
+      dato=new VentanaJuego{Pid=p.Id,Nombre=p.ProcessName,Ram=-1};
+      try{dato.Ram=p.WorkingSet64;}catch{}
+     }
+     lista.Add(dato);
+    }catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}
    }
    return lista.OrderByDescending(x=>x.Ram).ToList();
   }
   internal static bool Misma(VentanaJuego v,VentanaJuego ahora){
-   return v.Elegida&&ahora!=null&&v.Pid==ahora.Pid&&v.Inicio==ahora.Inicio&&v.Ventana==ahora.Ventana&&
+   return v.Elegida&&SameInstance(v,ahora);
+  }
+  internal static bool SameInstance(VentanaJuego v,VentanaJuego ahora){
+   return v.CanManage&&ahora!=null&&v.Pid==ahora.Pid&&v.Inicio==ahora.Inicio&&v.Ventana==ahora.Ventana&&
     string.Equals(v.Ruta,ahora.Ruta,StringComparison.OrdinalIgnoreCase)&&Permitida(ahora.Nombre,ahora.Ruta);
   }
   internal static async Task<int> Cerrar(List<VentanaJuego> seleccion){
@@ -111,7 +122,7 @@ namespace Bruma {
    raiz.Children.RemoveAt(0);var cab=Cabecera();cab.IsEnabled=modal.Visibility!=Visibility.Visible;Grid.SetRow(cab,0);raiz.Children.Insert(0,cab);
   }
   async void VerGaming(){
-   var p=Modal("Gaming",492);
+   var p=Modal("Gaming",608);
    var espera=D.Texto("Revisando aplicaciones…",14,D.Sec);p.Children.Add(espera);
    try{
     if(motor.Prueba){p.Children.Clear();PanelJuego(p,new List<VentanaJuego>(),new List<TemporalJuego>(),-1);}
@@ -123,38 +134,19 @@ namespace Bruma {
   }
   internal void PanelJuego(StackPanel p,List<VentanaJuego> apps,List<TemporalJuego> archivos,long libre){
    var contenido=new StackPanel();
-   var lienzo=D.Scroll(contenido);lienzo.MaxHeight=Math.Max(270,Math.Min(544,ActualHeight>100?ActualHeight-152:520));p.Children.Add(lienzo);
+   var lienzo=D.Scroll(contenido);lienzo.MaxHeight=Math.Max(270,Math.Min(520,ActualHeight>100?ActualHeight-205:455));
    var a=new DockPanel{Height=46};var titulo=D.Texto("Gaming",20,D.Blanco,true);
-   D.Add(a,D.Boton("×",CerrarModal,"",0,32,30),Dock.Right);a.Children.Add(titulo);contenido.Children.Add(a);
-   var area=D.Filas(23,34);D.Row(area,D.Texto("RAM disponible",13,D.Sec),0);
-   var ram=D.Texto(Limpieza.Tam(libre),22,D.Azul,true);D.Row(area,ram,1);
+   D.Add(a,D.Boton("×",CerrarModal,"",0,32,30),Dock.Right);a.Children.Add(titulo);p.Children.Add(a);p.Children.Add(lienzo);
+   var area=new DockPanel();area.Children.Add(D.Texto("RAM disponible",13,D.Sec));
+   var ram=D.Texto(Limpieza.Tam(libre),22,D.Azul,true);ram.HorizontalAlignment=HorizontalAlignment.Right;area.Children.Add(ram);
    contenido.Children.Add(new Border{Background=D.Campo,Padding=new Thickness(14,9,14,10),CornerRadius=new CornerRadius(12),Child=area,Margin=new Thickness(0,0,0,12)});
-   Explicar(contenido,"Gaming reduce la actividad de Bruma. Solo se pide cerrar las apps elegidas una vez. Windows y los fondos animados quedan fuera.");
+   var opciones=new StackPanel();
    bool temporal=false;long total=archivos.Sum(x=>x.Bytes);
-   var opciones=new StackPanel();contenido.Children.Add(opciones);
-   int cantidad=0;var m=D.Texto("",12,D.Azul,true);
-   Action actualizar=delegate{cantidad=apps.Count(x=>x.Elegida);m.Text=Idioma.T("Cerrar al activar")+"   ·   "+cantidad;};
-   actualizar();var filaApps=new DockPanel();var lista=new StackPanel();
-   Action llenar=delegate{
-   lista.Children.Clear();
-   foreach(var app in apps){
-    var dato=app;var opcion=Opcion(app.Nombre+"    ·    "+Limpieza.Tam(app.Ram),dato.Elegida,v=>{dato.Elegida=v;actualizar();});
-    opcion.ToolTip=app.Ruta;lista.Children.Add(opcion);
-   }
-   };
-   llenar();
-   if(apps.Count>0){
-    var acciones=D.Fila();
-    foreach(bool todas in new[]{true,false}){
-     bool v=todas;
-     var b=D.Boton(v?"Todas":"Ninguna",delegate{foreach(var app in apps)app.Elegida=v;llenar();actualizar();},"",3,85,28);
-     acciones.Children.Add(b);
-    }
-    D.Add(filaApps,acciones,Dock.Right);
-   }
-   filaApps.Children.Add(m);opciones.Children.Add(filaApps);
-   if(apps.Count==0)lista.Children.Add(D.Texto(motor.Prueba?"Modo de prueba":"Sin aplicaciones compatibles",13,D.Sec));
-   var scroll=D.Scroll(lista);scroll.MaxHeight=124;scroll.Margin=new Thickness(0,6,0,7);opciones.Children.Add(scroll);
+   int cantidad=0;
+   var selection=D.Texto("",12,D.Azul,true);
+   Action count=delegate{cantidad=apps.Count(x=>x.Elegida&&x.CanManage);selection.Text=Idioma.T("Cerrar al activar")+"   ·   "+cantidad;};
+   ProcessPanel(contenido,apps,ram,selection,count);
+   contenido.Children.Add(opciones);
    opciones.Children.Add(D.LineaH());
    if(archivos.Count>0&&total>0){
     var fila=Opcion(Idioma.T("Borrar temporales")+"   ·   "+archivos.Count+"   ·   "+Limpieza.Tam(total),false,v=>temporal=v);
@@ -162,8 +154,8 @@ namespace Bruma {
     Explicar(opciones,"Solo archivos .tmp sin uso hace más de 7 días en la carpeta temporal local.");
    }
    var info=D.Texto("Se limpia la caché de Bruma. Guardá tu trabajo antes de cerrar apps.",12.5,D.Sec);
-   info.TextWrapping=TextWrapping.Wrap;info.Margin=new Thickness(0,9,0,10);contenido.Children.Add(info);
-   var botones=new Grid();contenido.Children.Add(botones);
+   info.TextWrapping=TextWrapping.Wrap;info.Margin=new Thickness(0,5,0,7);p.Children.Add(info);
+   var botones=new Grid();p.Children.Add(botones);
    Action terminar=delegate{motor.ModoJuego(false);CambioCabecera();VerGaming();};
    Action pintar=null;
    pintar=delegate{
@@ -174,11 +166,12 @@ namespace Bruma {
      if((cantidad>0||temporal)&&MessageBox.Show(this,
        Idioma.F("Cerrar {0} apps y borrar {1} de temporales. ¿Continuar?",cantidad,Limpieza.Tam(temporal?total:0)),
        "Bruma · Gaming",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
-     limpiando=true;opciones.IsEnabled=false;botones.IsEnabled=false;info.Text=Idioma.T("Limpiando…");
+     limpiando=true;contenido.IsEnabled=false;opciones.IsEnabled=false;botones.IsEnabled=false;info.Text=Idioma.T("Limpiando…");
      try{
       var antes=MuestreadorRendimiento.DisponibleAhora();motor.ModoJuego(true);CambioCabecera();
       Pincel.Vaciar();Jardin.Pincel.Vaciar();
-      var n=await Task.Run(()=>Limpieza.Cerrar(apps));
+      var requested=apps.Where(x=>x.CanManage&&x.Elegida).ToList();
+      var n=await Task.Run(()=>Limpieza.Cerrar(requested));
       var bytes=temporal?await Task.Run(()=>Limpieza.Borrar(archivos)):0;
       GC.Collect(1,GCCollectionMode.Optimized,false);
       var ahora=MuestreadorRendimiento.DisponibleAhora();
@@ -186,7 +179,7 @@ namespace Bruma {
       info.Text=Idioma.F("Cerradas {0}/{1} · Temporales {2}",n,cantidad,Limpieza.Tam(bytes));
       if(n<cantidad)info.Text+="   "+Idioma.T("Algunas apps siguen abiertas.");
      }catch{info.Text=Idioma.T("No se pudo completar la revisión.");}
-     finally{limpiando=false;botones.IsEnabled=true;pintar();}
+     finally{limpiando=false;contenido.IsEnabled=true;botones.IsEnabled=true;pintar();}
     },"",1,0,40);
     opciones.IsEnabled=!motor.Gaming&&!motor.Prueba&&!limpiando;
     boton.IsEnabled=!motor.Prueba&&!limpiando;

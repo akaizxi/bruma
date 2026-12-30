@@ -233,7 +233,13 @@ namespace Bruma
             var l=D.Boton(Idioma.T("Idioma")+"   ·   "+Idioma.Nombres[Idioma.Actual],Idiomas);
             l.Margin=new Thickness(0,0,0,9);p.Children.Add(l);
             if(!motor.Prueba){
-                var b=Opcion("Iniciar con Windows",InicioSesion.Activo,delegate(bool v){InicioSesion.Alternar();Ajustes();});
+                var b=Opcion("Iniciar con Windows",InicioSesion.Activo,delegate(bool v){
+                    InicioSesion.Set(v);
+                    actual.SignIn=InicioSesion.Activo;
+                    if(motor.Activo!=null){motor.Activo.SignIn=actual.SignIn;motor.GuardarActivo();}
+                    else{motor.Catalogo.Elegido.SignIn=actual.SignIn;try{motor.Guardar();}catch(Exception error){Motor.Error(error);}}
+                    Ajustes();
+                });
                 p.Children.Add(b);
                 Explicar(p,"Al iniciar sesión se carga la última combinación confirmada. Mantené la carpeta de Bruma en su ubicación.");
             }else Explicar(p,"Modo de prueba. Los cambios de esta sesión son temporales.");
@@ -242,7 +248,7 @@ namespace Bruma
             instrucciones.Margin=new Thickness(0,15,0,8);p.Children.Add(instrucciones);
             Explicar(p,"Abrí Bruma.exe otra vez o hacé clic derecho en la cabecera de Notas, la isla, el reloj o la barra y elegí «Abrir Bruma». Para salir usá Ctrl + Alt + F11.");
             p.Children.Add(D.LineaH());
-            var version=D.Texto("Bruma 3.7.1   ·   Windows 11   ·   64 bits",12,D.Sec);
+            var version=D.Texto("Bruma 3.8.0   ·   Windows 11   ·   64 bits",12,D.Sec);
             version.Margin=new Thickness(0,14,0,0);p.Children.Add(version);
             if(motor.EnMarcha){var b=D.Boton("Restaurar Windows y salir",motor.Salir,"power");b.Margin=new Thickness(0,16,0,0);p.Children.Add(b);}
         }

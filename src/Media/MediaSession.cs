@@ -34,6 +34,31 @@ namespace Bruma
     {
         private GlobalSystemMediaTransportControlsSessionManager gestor;
         private Sesion enPantalla;
+        internal async Task<bool> Playback(bool pause){
+            try{
+                var manager=await Esperar(GlobalSystemMediaTransportControlsSessionManager.RequestAsync());
+                var session=manager.GetCurrentSession();
+                if(session==null)return false;
+                var info=session.GetPlaybackInfo();
+                if(pause&&info.PlaybackStatus==Estado.Playing&&info.Controls.IsPauseEnabled)
+                    return await Esperar(session.TryPauseAsync());
+                if(!pause&&info.PlaybackStatus==Estado.Paused&&info.Controls.IsPlayEnabled)
+                    return await Esperar(session.TryPlayAsync());
+            }catch{}
+            return false;
+        }
+        internal async Task<bool> MusicPlaying(){
+            try{
+                if(gestor==null)gestor=await Esperar(GlobalSystemMediaTransportControlsSessionManager.RequestAsync());
+                foreach(var session in gestor.GetSessions()){
+                    var info=session.GetPlaybackInfo();
+                    if(info==null||info.PlaybackStatus!=Estado.Playing)continue;
+                    // A number of desktop players do not set a playback type.
+                    if(!info.PlaybackType.HasValue||info.PlaybackType.Value==Windows.Media.MediaPlaybackType.Music)return true;
+                }
+            }catch{}
+            return false;
+        }
         internal async Task Alternar()
         {
             var s=enPantalla;

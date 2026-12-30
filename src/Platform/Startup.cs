@@ -61,9 +61,13 @@ namespace Bruma
                 if(Estado(carpeta)!=1)throw new IOException("No se pudo verificar el acceso de inicio.");
             }else if(estado==1)File.Delete(ruta);
         }
-        internal static void Alternar()
+        internal static void Alternar(){Set(!Activo);}
+        internal static bool DefaultFor(bool? previous,bool installed){
+            return installed||!previous.HasValue;
+        }
+        internal static void Set(bool active)
         {
-            try {Configurar(Carpeta,!Activo);}
+            try {Configurar(Carpeta,active);}
             catch(Exception e){MessageBox.Show("No se pudo cambiar el inicio automático.\n"+e.GetBaseException().Message,"Bruma");}
         }
     }

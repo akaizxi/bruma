@@ -186,13 +186,14 @@ class Control {
     var m=new Bruma.Motor(app,new EventWaitHandle(false,EventResetMode.ManualReset),new EventWaitHandle(false,EventResetMode.ManualReset),true);
     var editor=new Bruma.Estudio(m);editor.Seleccionar(7);var raiz=(FrameworkElement)editor.Content;
     for(int i=7;i>=0;i--){Idioma.Cambiar(i,true);editor.CambioCabecera();editor.Seleccionar(7);Foto(raiz,"editor"+i,1010,752);}
-  Foto(raiz,"Bruma-3.7.1",1010,752);Foto(raiz,"narrow",810,600);
+  Foto(raiz,"Bruma-3.8.0",1010,752);Foto(raiz,"narrow",810,600);
     var perfil=m.Catalogo.Elegido.Copiar();perfil.Mascota=true;
     var flotante=new Bruma.Compania(m,perfil,m.Gatos.Ensayo());
     var mini=(Viewbox)flotante.Content;Ok(mini.Child is Mochi&&!flotante.Global,"widget sin contador");
     var datos=((Mochi)mini.Child).Casa;datos.Pulso(true);Ok(m.Visita.Obtener(true).Datos.Total==0,"prueba aislada");
     Foto(mini,"single",220,212);editor.MuestraGaming();Foto(raiz,"gaming",1010,752);
-  editor.MuestraLista();Foto(raiz,"options",1010,752);
+  editor.MuestraLista();Foto(raiz,"gaming-es",1010,752);
+  Idioma.Cambiar(1,true);editor.CambioCabecera();editor.Seleccionar(7);editor.MuestraLista();Foto(raiz,"options",1010,752);
     Console.WriteLine("OK Desktop editor and pet preview");
  }
  static void Siesta(){
@@ -258,8 +259,123 @@ class Control {
     }
     Console.WriteLine("OK Animation transitions at 15, 25, 30 and 60 FPS");
  }
- [STAThread] static void Main(){
-  try{var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};Llaves();Bateria();Siesta();Visual();VerificarDibujos();Gaming37();Juegos37();EstudioPrueba(app);
+
+ static void Desktop38(){
+    var js=new JavaScriptSerializer();
+    var profile=js.Deserialize<Bruma.Perfil>("{\"Mascota\":true}");
+    Ok(profile.DesktopCount&&!profile.MusicDance&&profile.PetMinutes==25,"upgrade defaults");
+    profile.DesktopCount=false;profile.MusicDance=true;profile.DanceStyle=2;profile.PetMinutes=45;profile.SignIn=false;
+    var saved=js.Deserialize<Bruma.Catalogo>(js.Serialize(Bruma.Catalogo.Unico(profile))).Elegido;
+    Ok(!saved.DesktopCount&&saved.MusicDance&&saved.DanceStyle==2&&saved.PetMinutes==45&&saved.SignIn==false,"saved choices");
+    Ok(InicioSesion.DefaultFor(null,false)&&!InicioSesion.DefaultFor(false,false)&&!InicioSesion.DefaultFor(true,false)&&InicioSesion.DefaultFor(null,true),"startup and external opt-out");
+    var draft=Perfil.Base();draft.Mascota=true;
+    var preview=draft.Copiar();
+    var choices=new ConfirmationChoices(preview,false);
+    Ok(choices.ApplyLogin&&preview.SignIn==true&&preview.DesktopCount,"preview defaults");
+    choices.Login(false);choices.Count(false);
+    var confirmed=Catalogo.Unico(preview.Copiar()).Elegido;
+    Ok(!choices.ApplyLogin&&confirmed.SignIn==false&&!confirmed.DesktopCount&&draft.SignIn==null&&draft.DesktopCount,"preview opt-outs and cancel isolation");
+    choices=new ConfirmationChoices(confirmed,true);choices.Login(false);
+    Ok(choices.ApplyLogin&&confirmed.SignIn==false,"explicit removal");
+    var timer=new FocusSession();
+    timer.Start(25);Ok(timer.Active&&timer.Label=="25:00","timer");timer.Stop();Ok(!timer.Active,"stopped");
+    Ok(FocusSession.Distracted("chrome","video - YouTube - Google Chrome")&&FocusSession.Distracted("rocketleague","")&&
+       !FocusSession.Distracted("notepad","YouTube - file")&&!FocusSession.Distracted("firefox","example.com"),"foreground only");
+    for(int style=0;style<3;style++){
+        var pet=new Mochi(new Hogar(4)){Playing=true,DanceStyle=style};
+        pet.Casa.Dormido=false;
+        for(int i=0;i<120;i++){
+            pet.Animar((i+1)/30.0,false);
+            var pose=Mochi.Loop(style,pet.Tiempo);
+            Ok(pose.Y>40&&pose.Y<100&&pose.cuerpo.Max(x=>x.Y)<=157,"contact");
+        }
+        Ok(pet.Beat==1,"dance");
+        pet.Playing=false;for(int i=0;i<10;i++)pet.Animar(pet.Tiempo+.04,false);
+        Ok(pet.Beat==0,"rest");pet.Playing=true;pet.Animar(5,true);Ok(pet.Beat==0,"fetch first");
+        pet.Casa.Dormido=true;pet.Animar(6,false);Ok(pet.Beat==0,"sleep first");
+    }
+    var snapshot=new System.Collections.Generic.List<VentanaJuego>();
+    Func<long,VentanaJuego> make=t=>new VentanaJuego{Pid=41,Inicio=t,Ventana=new IntPtr(42),Nombre="firefox",Ruta=@"C:\apps\firefox.exe"};
+    snapshot.Add(make(1));snapshot[0].Elegida=true;
+    Estudio.MergeSnapshot(snapshot,new System.Collections.Generic.List<VentanaJuego>{make(1)});
+    Ok(snapshot[0].Elegida,"current window");
+    Estudio.MergeSnapshot(snapshot,new System.Collections.Generic.List<VentanaJuego>{make(2)});
+    Ok(!snapshot[0].Elegida,"reused PID");
+    var first=new Bruma.Bitacora();
+    long now=Bruma.Bitacora.Ahora;
+    var deck=Bruma.Bitacora.Mazo(new byte[32]);
+    var second=Bruma.Bitacora.Leer(first.Bytes());
+    Ok(first.Hacer(3,1,now,0,deck)&&second.Hacer(3,0,now+1,1,deck),"shared care");
+    first.Sumar(second);second.Sumar(first);
+    Ok(first.Ver(now+2,deck).Juego!=0&&second.Ver(now+2,deck).Bano!=0&&first.Bytes().SequenceEqual(second.Bytes()),"offline sync");
+    for(int lang=0;lang<8;lang++){
+        Idioma.Cambiar(lang,true);
+        var row=U.Fila(Pet(7,50,-1),U.Margen(Pet(9,51,34),10),U.Margen(Pet(8,52,32),10));
+        Foto(row,"pet-settings-"+lang,1214,624);
+    }
+    Idioma.Cambiar(1,true);
+    var frames=new System.Windows.Controls.Primitives.UniformGrid{Columns=6,Rows=4,Background=U.B("F8E9D8")};
+    for(int style=0;style<4;style++)for(int i=0;i<6;i++){
+        var pet=new Mochi(new Hogar(4)){Playing=style!=3,DanceStyle=style%3};
+        pet.Casa.Dormido=false;pet.Casa.Datos.Puestos=new[]{-1,-1,-1,28,-1};
+        if(style==3)pet.Greet();
+        for(int j=0;j<=i*7+(style==3?0:6);j++)pet.Animar(j/30.0,false);
+        frames.Children.Add(pet);
+    }
+    Foto(frames,"movement",1320,848,.7);
+    Console.WriteLine("OK 3.8 profile, opt-out, timer, music, activity conflicts, process identity and pet sheets");
+ }
+ static void MotionPreview(){
+    var strip=new System.Windows.Controls.Primitives.UniformGrid{Columns=4,Rows=1};
+    var pets=new Mochi[4];
+    for(int index=0;index<4;index++){
+        var actor=pets[index]=new Mochi(new Hogar(4)){Playing=index!=3,DanceStyle=index%3};
+        actor.Casa.Dormido=false;
+        actor.Casa.Datos.Puestos=new[]{-1,-1,-1,new[]{50,51,28,52}[index],-1};
+        strip.Children.Add(new Border{Child=actor,Background=U.B(new[]{"E5F2F2","FDEADA","FFF1C9","F8E4ED"}[index])});
+        if(index==3)actor.Greet();
+    }
+    for(int i=0;i<32;i++){
+        foreach(var pet in pets){
+            if(i==28)pet.Playing=false;
+            pet.Animar(i*.06,false);pet.InvalidateVisual();
+        }
+        Foto(strip,"dance-"+i.ToString("00"),880,212,.6);
+    }
+ }
+ static void Measure(Application app,string view){
+    var pet=new Mochi(new Hogar(1)){Playing=view=="dance"};
+    pet.Casa.Dormido=false;
+    FrameworkElement panel=pet;
+    if(view=="editor"){
+        var engine=new Bruma.Motor(app,new EventWaitHandle(false,EventResetMode.ManualReset),new EventWaitHandle(false,EventResetMode.ManualReset),true);
+        var window=new Bruma.Estudio(engine);window.Seleccionar(7);panel=(FrameworkElement)window.Content;
+    }else if(view=="settings")panel=new Ficha(pet,null,delegate{},7);
+    var size=view=="editor"?new Size(1010,752):view=="settings"?new Size(398,624):new Size(220,212);
+    var target=new RenderTargetBitmap((int)size.Width,(int)size.Height,96,96,PixelFormats.Pbgra32);
+    panel.Measure(size);panel.Arrange(new Rect(size));panel.UpdateLayout();target.Render(panel);
+    using(var process=System.Diagnostics.Process.GetCurrentProcess()){
+        var watch=System.Diagnostics.Stopwatch.StartNew();
+        var cpu=process.TotalProcessorTime;
+        long peak=0,ws=0,priv=0;
+        for(int i=1;i<=180;i++){
+            pet.Animar(i/30.0,false);
+            if(panel is Ficha)((Ficha)panel).Paso();else panel.InvalidateVisual();
+            panel.UpdateLayout();target.Clear();target.Render(panel);
+            int wait=(int)(i*1000.0/30-watch.ElapsedMilliseconds);
+            if(wait>0)Thread.Sleep(wait);
+            process.Refresh();peak=Math.Max(peak,process.WorkingSet64);
+            if(i>30){ws+=process.WorkingSet64;priv+=process.PrivateMemorySize64;}
+        }
+        double seconds=watch.Elapsed.TotalSeconds;
+        Console.WriteLine("{0}: {1:0.0} MiB WS, {2:0.0} MiB private, {3:0.0} MiB peak, {4:0.00} CPU seconds in {5:0.00} seconds",
+            view,ws/150.0/1048576,priv/150.0/1048576,peak/1048576.0,(process.TotalProcessorTime-cpu).TotalSeconds,seconds);
+        GC.KeepAlive(panel);
+    }
+ }
+ [STAThread] static void Main(string[] args){
+  try{var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};if(args.Length==1&&args[0]=="--motion"){MotionPreview();return;}if(args.Length==2&&args[0]=="--measure"){Measure(app,args[1]);return;}
+  Desktop38();Llaves();Bateria();Siesta();Visual();VerificarDibujos();Gaming37();Juegos37();EstudioPrueba(app);
   Idioma.Cambiar(1,true);
   var grupo=U.Fila(Pet(0,50,-1),U.Margen(Pet(2,51,-1),12),U.Margen(Pet(3,50,34),12));
   Foto(grupo,"pup",1218,624);
@@ -279,6 +395,9 @@ class Control {
 }
 namespace Bruma {internal sealed partial class Estudio {internal void MuestraGaming(){VerGaming();}
  internal void MuestraLista(){
-  var p=Modal("Gaming",492);p.Children.Clear();
-  PanelJuego(p,new System.Collections.Generic.List<VentanaJuego>{ new VentanaJuego{Nombre="firefox",Ram=123456789},new VentanaJuego{Nombre="spotify",Ram=532000000}},new System.Collections.Generic.List<TemporalJuego>{new TemporalJuego{Nombre="test.tmp",Bytes=4545600}},1240045060);
+  var p=Modal("Gaming",608);p.Children.Clear();
+  PanelJuego(p,new System.Collections.Generic.List<VentanaJuego>{ new VentanaJuego{Pid=1264,Nombre="spotify",Ram=532000000,Ventana=new IntPtr(2),Ruta=@"C:\apps\spotify.exe"},
+   new VentanaJuego{Pid=872,Nombre="firefox",Ram=323456789,Ventana=new IntPtr(1),Ruta=@"C:\apps\firefox.exe"},
+   new VentanaJuego{Pid=6176,Nombre="wallpaper64",Ram=173817600},new VentanaJuego{Pid=5844,Nombre="explorer",Ram=154329600},
+   new VentanaJuego{Pid=9080,Nombre="Bruma",Ram=91257856}},new System.Collections.Generic.List<TemporalJuego>{new TemporalJuego{Nombre="test.tmp",Bytes=4545600}},1240045060);
  }}}

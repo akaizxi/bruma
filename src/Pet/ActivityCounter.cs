@@ -3,7 +3,7 @@ using System;
 using System.Windows.Interop;
 using System.Runtime.InteropServices;
 namespace Bruma.Jardin {
- // El modo de escritorio dura sólo una sesión y requiere una ventana visible.
+ // Se cuenta únicamente con la mascota visible y la opción habilitada.
  // El juego recibe dos cantidades acumuladas. No expone identidad de teclas,
  // botones, dispositivos, texto, coordenadas, aplicaciones ni títulos de ventana.
  internal sealed class Contador : IDisposable {

@@ -9,6 +9,7 @@ namespace Bruma.Jardin {
     internal sealed partial class Paseo:FrameworkElement {
         internal static readonly string[] Rutas={"Mirador del Sol","Faro del Este","Bosque de Luna"};
         readonly Mochi amigo;
+        internal int[] SharedOutfit;
         internal int Lugar;
         int anterior;
         internal Action<int> Completar;
@@ -92,7 +93,7 @@ namespace Bruma.Jardin {
             }
             double dt=t-Inicio;
             bool juega=dt>=0&&dt<Carrera.Fin;
-            var ropa=amigo.Casa.Datos.Puestos;
+            var ropa=SharedOutfit??amigo.Casa.Datos.Puestos;
             if(juega){
                 if(ropa[2]>=0){
                     b.Alfa(amigo.OpacidadSala);b.Mover(180-110*.868,230-199*.868,.868);

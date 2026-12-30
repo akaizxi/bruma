@@ -34,7 +34,7 @@ namespace Bruma.Jardin {
  }
 }
 namespace Bruma {
-    internal sealed class Compania : Window {
+    internal sealed partial class Compania : Window {
         readonly Motor motor;
         readonly Perfil perfil;
         readonly Jardin.Mochi gatito;
@@ -67,8 +67,9 @@ namespace Bruma {
             double k=p.TamanoGato*.00755;
             Width=220*k;Height=212*k;
             
-            gatito=new Jardin.Mochi(juego){Opacity=p.Gato.Opacidad/100.0,Sueno=juego.Dormido?1:0};
+            gatito=new Jardin.Mochi(juego){Opacity=p.Gato.Opacidad/100.0,Sueno=juego.Dormido?1:0,DanceStyle=p.DanceStyle};
             Content=new Viewbox{Child=gatito,Stretch=Stretch.Uniform};Cursor=Cursors.Hand;
+            if(!ensayo)BuildReminder();
             AutomationProperties.SetName(gatito,p.Apodo+" · Clic para cuidar, arrastrá para mover");
             var zona=Zona();Situar(p.Gato.Movido?p.Gato.X:zona.Right-Width-48,p.Gato.Movido?p.Gato.Y:zona.Bottom-Height);
             
@@ -113,10 +114,24 @@ namespace Bruma {
             };
         }
         internal void Alternar(){
-            if(motor.EscritorioSolicitado){Detener();return;}
-            if(ensayo||!IsVisible||hwnd==IntPtr.Zero)return;
-            if(MessageBox.Show(Idioma.T("¿Contar teclas y clics en todo el escritorio mientras la mascota sea visible? Se guardan solo cantidades. Al ocultarse se pausa y vuelve al reaparecer durante esta sesión. Podés detenerlo desde Bruma o la bandeja."),Idioma.T("Actividad de la mascota"),MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
-            motor.EscritorioSolicitado=true;Reanudar();
+            if(ensayo)return;
+            SetCount(!perfil.DesktopCount);
+            motor.PetChanged();
+            if(ficha!=null)ficha.RefreshOptions();
+        }
+        void SetCount(bool enabled){
+            perfil.DesktopCount=enabled;
+            motor.EscritorioSolicitado=enabled;
+            if(enabled)Reanudar();else Pausar();
+        }
+        internal void OnMusic(bool on){gatito.Playing=on&&perfil.MusicDance&&IsVisible&&!ensayo;}
+        void SaveOptions(){
+            if(ensayo)return;
+            if(perfil.DesktopCount!=motor.EscritorioSolicitado)SetCount(perfil.DesktopCount);
+            if(!perfil.Teclea)gatito.DetenerBaile();
+            if(!perfil.MusicDance)OnMusic(false);
+            gatito.DanceStyle=perfil.DanceStyle;
+            motor.PetChanged();
         }
         internal void RitmoJuego(){
             estado.Interval=TimeSpan.FromMilliseconds(motor.Gaming&&!ensayo&&menu==null?83:33);
@@ -127,7 +142,7 @@ namespace Bruma {
         void Reanudar(){
             if(hwnd==IntPtr.Zero||!PuedeReanudar(motor.EscritorioSolicitado,IsVisible,ensayo,Global))return;
             contador=new Jardin.Contador(HwndSource.FromHwnd(hwnd));
-            if(!Global){Detener();MessageBox.Show(Idioma.T("No se pudo activar. Podés seguir jugando dentro de Bruma."));}
+            if(!Global){perfil.DesktopCount=false;Detener();MessageBox.Show(Idioma.T("No se pudo activar. Podés seguir jugando dentro de Bruma."));}
             else motor.IndicarActividad(true);
         }
         void Recoger(){
@@ -139,7 +154,7 @@ namespace Bruma {
         internal void Detener(){motor.EscritorioSolicitado=false;Pausar();}
         void Pausar(){
             if(contador!=null){Recoger();contador.Dispose();contador=null;motor.IndicarActividad(false);Guardar();}
-            gatito.DetenerBaile();
+            gatito.Playing=false;gatito.DetenerBaile();
         }
         void Local(bool clic){if(!Global)Toque(clic);}
         void Toque(bool clic){
@@ -160,13 +175,15 @@ namespace Bruma {
             double t=reloj.Elapsed.TotalSeconds;
             if(t>=revisar){
                 revisar=t+.55;
-                bool ocultar=menu==null&&!ensayo&&perfil.OcultarGato&&Win.PantallaCompleta(Win.GetForegroundWindow(),hwnd);
+                bool ocultar=menu==null&&!ensayo&&t>=until&&perfil.OcultarGato&&Win.PantallaCompleta(Win.GetForegroundWindow(),hwnd);
                 if(ocultar&&IsVisible)Hide();else if(!ocultar&&!IsVisible)Show();
                 if(!IsMouseCaptured&&menu==null&&IsVisible)Situar(Left,Top);
                 if((!ensayo||ficha==null)&&juego.Revisar(DateTime.Now)&&!juego.Dormido)gatito.Amanecer(false);
             }
+            if(!ensayo)FocusTick(t);
             if(t>=guardar){guardar=t+3;Guardar();}
             if(!IsVisible)return;
+            gatito.Busy=ficha!=null&&(ficha.Pagina==1||ficha.Pagina==3||ficha.Pagina==6);
             Recoger();Jardin.Vida.Paso(gatito,ficha,t);
         }
         IntPtr Atajo(IntPtr h,int msg,IntPtr w,IntPtr l,ref bool handled){
@@ -186,20 +203,12 @@ namespace Bruma {
         
         void Cerrar(){if(menu!=null)menu.Close();}
         internal void Mostrar(int pagina){
-            if(menu!=null){menu.Activate();return;}
+            if(menu!=null){if(ficha!=null)ficha.Ir(pagina);menu.Activate();return;}
             if(!IsVisible)return;
-            FrameworkElement panel;
-            Mochi clasico=null;Refugio libro=null;
-            if(pagina==6&&!ensayo){
-                duo.Iniciar();
-                clasico=new Mochi(perfil,duo);libro=new Refugio(clasico,Cerrar);libro.Ir(4);panel=libro;
-            }else{
-                Action opciones=ensayo?null:(Action)delegate{Cerrar();motor.MostrarFicha(3);};
-                ficha=new Jardin.Ficha(gatito,Cerrar,opciones,pagina,ensayo);
-                ficha.PreviewMouseDown+=delegate{Local(true);};
-                ficha.PreviewKeyDown+=delegate(object s,KeyEventArgs e){if(!e.IsRepeat&&e.Key!=Key.Escape)Local(false);};
-                panel=ficha;
-            }
+            ficha=new Jardin.Ficha(gatito,Cerrar,SaveOptions,pagina,ensayo,perfil,motor.Focus,ensayo?null:duo);
+            ficha.PreviewMouseDown+=delegate{Local(true);};
+            ficha.PreviewKeyDown+=delegate(object s,KeyEventArgs e){if(!e.IsRepeat&&e.Key!=Key.Escape)Local(false);};
+            FrameworkElement panel=ficha;
             var zona=Zona();
             double escala=Math.Min(1,Math.Min((zona.Height-14)/panel.Height,(zona.Width-14)/panel.Width));
             double w=panel.Width*escala,h=panel.Height*escala;
@@ -214,7 +223,7 @@ namespace Bruma {
             };
             ventana.PreviewKeyDown+=delegate(object o,KeyEventArgs e){if(e.Key==Key.Escape){e.Handled=true;Cerrar();}};
             ventana.Closed+=delegate{
-                if(libro!=null){libro.Detener();clasico.Parar();if(duo.Dos!=null)duo.Dos.Pausar();}
+                if(!ensayo&&duo.Dos!=null)duo.Dos.Pausar();
                 if(ficha!=null){ficha.Soltar();ficha=null;}
                 menu=null;RitmoJuego();gatito.Opacity=perfil.Gato.Opacidad/100.0;cerrado=DateTime.UtcNow;Guardar();
             };
@@ -259,13 +268,14 @@ namespace Bruma {
             var activa=motor.MascotaActiva;
             if(activa!=null){
                 var fila=new DockPanel{Margin=new Thickness(0,0,0,14)};
-                D.Add(fila,D.Boton("Dúo clásico",delegate{if(motor.MascotaActiva!=null)motor.MascotaActiva.Mostrar(6);},"",0,114),Dock.Right);
+                D.Add(fila,D.Boton("Dúo",delegate{if(motor.MascotaActiva!=null)motor.MascotaActiva.Mostrar(8);},"",0,94),Dock.Right);
                 fila.Children.Add(D.Boton("Abrir mi mascota",delegate{if(motor.MascotaActiva!=null)motor.MascotaActiva.Mostrar(0);},"",1,178));
                 controles.Children.Add(fila);
             }
             muestraPet.Children.Add(tablero);
             muestraPet.Children.Add(new Border{Height=8});
             Explicar(muestraPet,"Vista interactiva. Podés probar ropa, comidas y sobres sin gastar nada de tu partida.");
+            if(activa==null)controles.Children.Add(Opcion("Contador de escritorio",p.DesktopCount,v=>{p.DesktopCount=v;Cambiar();}));
             if(activa==null)Explicar(controles,"Activá Mascota y confirmá la vista previa. Después, tocá al animalito en tu escritorio para cuidarlo.");
             var estadoCuenta=D.Texto("",13,D.Blanco,true);
         var zonaBoton=new ContentControl{Margin=new Thickness(0,6,0,14)};
@@ -315,7 +325,7 @@ namespace Bruma {
             };
             refrescar();double proximo=0;
             animar.Tick+=delegate{if(gato.Tiempo>=proximo){proximo=gato.Tiempo+.5;refrescar();}};
-            Explicar(controles,"Cada 100 teclas o clics ganás una porción. Cada 500, un sobre. Cada nivel suma dos sobres y seis porciones a elección. El contador de escritorio es opcional y se habilita después de confirmar.");
+            Explicar(controles,"Cada 100 teclas o clics ganás una porción. Cada 500, un sobre. Cada nivel suma dos sobres y seis porciones a elección.");
         }
     }
 }

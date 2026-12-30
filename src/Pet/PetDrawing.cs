@@ -143,7 +143,7 @@ namespace Bruma.Jardin {
             Crear(0,-1,0,.06,.06,0)
         };
         static Point[] P(params double[] xy){return Pose.P(xy);}
-        static Pose Crear(double x,double y,double giro,double a,double b,double paso){
+        internal static Pose Crear(double x,double y,double giro,double a,double b,double paso){
             var cabeza=P(77,98,54,96,41,83,39,62,53,39,89,27,123,37,139,58,140,79,128,94,102,99);
             var cara=P(68,66,88,74,108,66);
             var izquierda=P(68,35,52,29,35,40,25,58,40,63,52,54);

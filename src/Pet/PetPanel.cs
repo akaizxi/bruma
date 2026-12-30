@@ -36,7 +36,11 @@ internal sealed partial class Ficha : Grid {
   var f=U.Pulso(U.Texto(texto,20,tinta,true,true),texto,hacer,tono,"FCE9C0",lado/2);
   f.Width=f.Height=lado;return f;
  }
- internal Ficha(Mochi amigo,Action salir,Action ajustes=null,int pagina=0,bool ensayo=false){
+ internal Ficha(Mochi amigo,Action salir,Action ajustes=null,int pagina=0,bool ensayo=false,
+               Perfil profile=null,FocusSession session=null,Bruma.Hogar shared=null){
+  settings=profile??Perfil.Base();save=ajustes;focus=session??new FocusSession();pair=shared;
+  nombre.MaxWidth=107;nombre.TextWrapping=TextWrapping.NoWrap;nombre.TextTrimming=TextTrimming.CharacterEllipsis;
+  
   Ensayo=ensayo;Pet=amigo;casa=Pet.Casa;cerrar=salir;
   Width=398;Height=624;Clip=new RectangleGeometry(new Rect(0,0,Width,Height),26,26);
   Background=U.B(papel);Focusable=true;
@@ -48,7 +52,9 @@ internal sealed partial class Ficha : Grid {
   perfil.Height=36;Children.Add(Arriba(perfil,13,HorizontalAlignment.Left,14));
   if(ensayo)Children.Add(Arriba(U.Caja(U.Texto("Prueba",11,U.Verde,true),U.Menta,13,6),17,HorizontalAlignment.Right,0,54));
   else if(ajustes!=null){
-   var b=Chip("⚙",ajustes);b.ToolTip="Configuración de Bruma";Children.Add(Arriba(b,15,HorizontalAlignment.Right,0,56));
+   HeaderButton(7,"Ajustes",55);
+   HeaderButton(8,"Dúo",96);
+   HeaderButton(9,"Concentración",137);
   }
   if(salir!=null){var b=Chip("×",salir);b.ToolTip="Cerrar";Children.Add(Arriba(b,15,HorizontalAlignment.Right,0,14));}
   var baseHoja=Arriba(U.Caja(null,papel,24),277);baseHoja.Height=370;Children.Add(baseHoja);
@@ -74,6 +80,7 @@ internal sealed partial class Ficha : Grid {
  internal void Paso(){
   if(Pet.Tiempo>finAviso)aviso.Visibility=Visibility.Hidden;
   Sala.Paso();
+  if(Pagina>=7){UpdateSheet();return;}
   if(Pagina==6){
     if(casa.Dormido){Ir(4);return;}
     RecreoPaso();return;
@@ -90,6 +97,11 @@ internal sealed partial class Ficha : Grid {
  }
  internal void Ir(int n){
   if((n==1||n==6)&&casa.Dormido)n=4;
+  if(n>=7&&(Ensayo||save==null))n=0;
+  if(Pagina==8&&n!=8&&pair!=null&&pair.Dos!=null)pair.Dos.Pausar();
+  if(Pagina==8&&n!=8){Sala.Lugar=p.Lugar;unlink=false;invite="";}
+  Sala.SharedOutfit=null;Sala.IsHitTestVisible=n!=8;
+  if(n==8&&Pagina!=8){Pet.Greet();if(pair!=null&&pair.Dos!=null)pair.Dos.Reanudar();}
   recreo=null;
   bool cambiar=Pagina!=n;
   Soltar();Pagina=n;canje=false;probabilidades=false;Sobre=null;
@@ -106,7 +118,7 @@ internal sealed partial class Ficha : Grid {
   }else{
    fondo.Background=null;
    fondo.Children.Add(new Viewbox{Child=n==1?(UIElement)Tina:Sala,Stretch=Stretch.UniformToFill});
-   if(n!=1){
+   if(n!=1&&n!=8){
     foreach(int d in new[]{-1,1}){
      int delta=d;var b=Chip(d<0?"‹":"›",delegate{
       if(Sala.Viajar((p.Lugar+3+delta)%3)){p.Lugar=Sala.Lugar;casa.Cambiar();Mostrar(Paseo.Rutas[p.Lugar]);}
@@ -133,6 +145,7 @@ internal sealed partial class Ficha : Grid {
   cantidad=p.Sobres;comidas=p.Almacen.Sum();durmiendo=casa.Dormido;
   nombre.Text=p.Apodo;nivel.Text=Idioma.T("Nv.")+" "+p.Nivel;contenido.Children.Clear();
   switch(Pagina){
+   case 7:Options();break;case 8:Together();break;case 9:FocusPage();break;
    case 0:Comer();break;case 1:Lavar();break;case 2:Vestir();break;
    case 3:Sobres();break;case 4:Hora();break;case 5:Logros();break;case 6:Juegos();break;
   }

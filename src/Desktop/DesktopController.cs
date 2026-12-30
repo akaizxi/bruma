@@ -29,10 +29,23 @@ namespace Bruma
         internal readonly Hogar Gatos;
         internal readonly Jardin.Vida Visita;
         internal bool EscritorioSolicitado;
+        internal readonly Jardin.FocusSession Focus=new Jardin.FocusSession();
+        internal void PetChanged(){
+            if(Prueba||EnVista||Activo==null)return;
+            if(estudio!=null){
+                var e=estudio.Editando;
+                e.DesktopCount=Activo.DesktopCount;e.MusicDance=Activo.MusicDance;
+                e.DanceStyle=Activo.DanceStyle;e.Teclea=Activo.Teclea;e.PetMinutes=Activo.PetMinutes;
+            }
+            GuardarActivo();
+        }
         internal bool Gaming;
+        internal readonly PriorityControls Priorities=new PriorityControls();
+        internal Multimedia Media{get{return medios;}}
         internal void ModoJuego(bool activo){
             if(Prueba||EnVista)return;
             Gaming=activo;Widgets.Ahorro(activo);
+            if(!activo)Priorities.Restore();
             ciclo.Interval=TimeSpan.FromMilliseconds(activo?500:230);
             if(mascota!=null)mascota.RitmoJuego();
         }
@@ -141,7 +154,7 @@ namespace Bruma
                 menu.Items.Add("Restaurar Windows y salir",null,delegate{Salir();});
                 icono.ContextMenuStrip=menu;
                 icono.MouseClick+=delegate(object sender,Forms.MouseEventArgs e){if(e.Button==Forms.MouseButtons.Left)Mostrar();};
-                icono.Visible=true;
+                icono.Visible=true;IndicarActividad(mascota!=null&&mascota.Global);
             }catch(Exception){if(icono!=null){icono.Dispose();icono=null;}}
         }
         internal bool EnVista {get;private set;}
@@ -156,7 +169,8 @@ namespace Bruma
             cambiando=true;
             try{
                 p.Validar();
-                if(!p.Mascota&&!Prueba&&!EnVista)EscritorioSolicitado=false;
+                EscritorioSolicitado=p.Mascota&&p.DesktopCount&&!Prueba&&!EnVista;
+                if(!p.Mascota&&!EnVista)Focus.Stop();
                 if(mascota!=null){mascota.Close();mascota=null;}
                 if(notas!=null){var vieja=notas;notas=null;vieja.Terminar();}
                 if(p.Notas)notas=new NotasFlotantes(this,p,archivoNotas);
@@ -259,7 +273,7 @@ namespace Bruma
                 if(p.Notas)archivoNotas.Probar();
                 if(estudio!=null)estudio.Hide();
                 Realizar(p.Copiar(),relojAnterior);
-                Aviso=new Confirmacion(this,p);Aviso.Show();Aviso.Activate();
+                Aviso=new Confirmacion(this);Aviso.Show();Aviso.Activate();
             }catch(Exception ex){Cancelar();Error(ex);}
         }
         void FinAviso(){
@@ -280,14 +294,17 @@ namespace Bruma
         internal void Confirmar(){
             if(!EnVista || Prueba || cerrado || Activo==null)return;
             var nuevo=Activo.Copiar();
+            bool login=Aviso!=null && Aviso.ApplyLogin;
             var tiempo=isla==null?null:isla.Vista.A;
             FinAviso();
             try{
                 Directory.CreateDirectory(Programa.Datos);
                 Realizar(nuevo,tiempo);
+                bool updateLogin=login && nuevo.Alguno;
                 var copia=Catalogo.Unico(nuevo);copia.Guardar();
                 archivoNotas.Confirmar();
                 Catalogo.Reemplazar(nuevo,true);anterior=null;relojAnterior=null;
+                if(updateLogin)InicioSesion.Set(nuevo.SignIn==true);
                 if(nuevo.Alguno)Bandeja();else{Desactivar();Mostrar();}
             }catch(Exception ex){EnVista=true;Cancelar();Error(ex);}
         }
@@ -299,17 +316,25 @@ namespace Bruma
             if(widget!=null)widget.Hora(DateTime.Now);
             if(Prueba || Activo==null || leyendo || DateTime.UtcNow<proxima)return;
             bool escuchar=Activo.Barra && Activo.Musica || Activo.Widget && !Activo.SoloHora || Activo.Isla;
-            if(!escuchar)return;
+            var pet=MascotaActiva;
+            bool dance=pet!=null&&Activo.MusicDance&&pet.IsVisible;
+            if(!escuchar&&!dance)return;
             leyendo=true;
             proxima=DateTime.UtcNow.AddMilliseconds(Gaming?2600:630);
             try{
                 medios.Lado=Math.Max(isla==null?80:180,widget==null?0:widget.Pixeles);
+                if(dance){
+                    bool playing=await Task.Run(()=>medios.MusicPlaying());
+                    if(!cerrado&&pet==MascotaActiva)pet.OnMusic(playing);
+                }
+                if(!escuchar||cerrado||Activo==null)return;
                 var pista=await Task.Run(()=>medios.Leer());
                 if(cerrado || Activo==null)return;
                 if(barra!=null && Activo.Musica)barra.Cancion(pista);
                 if(widget!=null)widget.Cancion(pista);
                 if(isla!=null)isla.Vista.Recibir(pista);
             }catch(Exception){
+                if(pet!=null&&pet==MascotaActiva)pet.OnMusic(false);
                 proxima=DateTime.UtcNow.AddSeconds(3);
                 if(!cerrado && widget!=null)widget.Cancion(null);
                 if(!cerrado && isla!=null)isla.Vista.Recibir(null);
@@ -336,7 +361,7 @@ namespace Bruma
         public void Dispose(){
             if(cerrado)return;
             if(notas!=null)notas.GuardarApariencia();
-            cerrado=true;ciclo.Stop();FinAviso();
+            cerrado=true;Priorities.Restore();ciclo.Stop();FinAviso();
             if(estudio!=null)estudio.Saliendo=true;
             if(icono!=null){icono.Visible=false;icono.Dispose();icono=null;}
             try{Desactivar();}finally{archivoNotas.Dispose();}

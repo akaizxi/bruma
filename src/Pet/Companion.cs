@@ -6,10 +6,11 @@ using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace Bruma.Jardin {
-    internal sealed class Mochi : FrameworkElement {
+    internal sealed partial class Mochi : FrameworkElement {
         internal readonly Ritmo Danza=new Ritmo();
         internal readonly Hogar Casa;
         internal double Tiempo,Caricia=-20,Bocado=-20,Sueno,Agua=-20,Juego=-20;
+        internal double RunAt=-10;
         internal int Fruta;
         internal double Despertador=-15;
         internal bool Taza;
@@ -20,6 +21,7 @@ namespace Bruma.Jardin {
     }
     internal void Animar(double t,bool jugando){
         double dt=Math.Max(0,Math.Min(.1,t-Tiempo));Tiempo=t;
+        MusicStep(dt,jugando);
         if(Casa.Dormido&&!jugando){
             if(Sueno==0){Danza.Parar();Bocado=Caricia=Agua=Juego=Despertador=volverABailar=-20;}
             Sueno=Math.Min(1,Sueno+dt/Descanso.Acostarse);alarma=false;
@@ -72,24 +74,29 @@ namespace Bruma.Jardin {
             return puestos[4]>=0||n>=0&&n!=7&&n!=1?1.09:1.232;
         }
         internal void Pintar(Pincel b,Pose jugando=null,int[] prueba=null,bool sombra=true){
+            double run=Tiempo-RunAt;
+            if(run>=0&&run<.64&&jugando==null&&Sueno==0)jugando=Pose.Mezclar(Baile.Quieto,Carrera.Zancada(run/.64,139),Gesto(run,.08,.4,.16));
             if(Sueno>0&&jugando==null){
             Descanso.Pintar(b,Casa.Datos.Puestos,Tiempo,Sueno,!Casa.Dormido,sombra);
             Levantarse(b,Tiempo-Despertador);return;
         }
-        bool mueve=Bailando||jugando!=null;
+        bool mueve=Bailando||jugando!=null||Beat>0||Greeting;
             double correr=jugando==null?0:1;
             double t=Tiempo,a=t-Caricia,c=t-Bocado,q=t-Juego,h=t-Agua;
             double fiesta=Gesto(q,.13,1.42,.36),agua=Gesto(h,.23,1.65,.37);
             double feliz=Math.Max(fiesta,Math.Max(Gesto(a,.17,.63,.31),Gesto(c-1.39,.15,.5,.38)))*(1-correr);
             var ropa=prueba??Casa.Datos.Puestos;
         int n=ropa[0];double ojos=0;
-        var f=mueve?(jugando??Danza.Muestra(Milisegundos)):Pose.Reposo(t,feliz,c,out ojos);
+        var f=jugando??(Bailando?Danza.Muestra(Milisegundos):Pose.Reposo(t,feliz,c,out ojos));
+        if(jugando==null)f=Perform(f,ref ojos);
         double salto=mueve?0:fiesta*Math.Abs(Math.Sin(q*6.2))*16;
         double k=EscalaDe(ropa);
         double x=110-k*88.5,y=199-k*160-salto;
         if(sombra&&jugando==null)b.E(110,199,42-6*feliz,5.3,"25302322");
             b.Mover(x,y,k);
-        f.Dibujar(b,ojos,jugando!=null,ropa[4],ropa[3],ropa[1]);
+        if(Greeting&&TurningBack&&jugando==null)Back(b,f,ropa);
+        else f.Dibujar(b,ojos,jugando!=null,ropa[4],ropa[3],ropa[1]);
+        if(jugando==null)Props(b,f);
             Ajuste.Cabeza(b,f,ropa[4],n);
             if(!mueve&&c<1.5)Pose.Bocadito(b,Rutina.De(ropa[4]).Menu[Fruta],ropa[4],c);
         b.Fin();
