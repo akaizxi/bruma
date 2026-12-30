@@ -1,0 +1,408 @@
+﻿BRUMA 3.7  ·  Windows 11 de 64 bits
+Edición portátil. Requiere .NET Framework 4.8.
+
+Quick start
+
+Close older versions of Bruma, extract the full folder and open Bruma.exe.
+Use EN in the top bar to choose your language. Turn on Pet, choose Preview,
+then Confirm. Open the pet on your desktop to keep rewards. The editor uses
+a separate copy. Select Play for Fishing, Ducklings and Cooking.
+Desktop input is optional. Allow it in Pet or the tray for this session.
+Stop it from either place. Bruma counts key releases and clicks, not text.
+
+Gaming asks selected apps to close once. Save any work first. The optional
+cleanup covers only old .tmp files directly in your local Temp folder.
+It cannot prevent apps from reopening automatically. Exit Gaming in the
+top bar or tray. This portable build is unsigned.
+
+Primeros pasos
+
+Bruma arranca en inglés. En EN elegí Español. También podés elegir ruso,
+polaco, portugués, coreano, japonés y chino simplificado. Algunas ventanas
+clásicas y mensajes de diagnóstico conservan el idioma original.
+
+Gaming
+
+1. Guardá tus documentos. Abrí Gaming y marcá las aplicaciones que quieras
+   cerrar. Todas y Ninguna cambian la selección antes de confirmar. Solo se
+   muestran aplicaciones compatibles con una ventana en tu sesión.
+2. Si hay archivos temporales elegibles, podés elegir borrarlos. Solo se
+   revisan los .tmp del primer nivel de %LOCALAPPDATA%\Temp sin lectura ni
+   escritura durante más de siete días. Los archivos protegidos o en uso se
+   omiten. El borrado es permanente y está desactivado de entrada.
+3. Al activar Gaming, Bruma vacía sus cachés de dibujo y reduce la frecuencia
+   de las consultas y de la animación de escritorio. El panel compara la RAM
+   disponible del equipo antes y después. La memoria recuperada puede variar.
+4. Bruma solicita el cierre de la ventana una vez. Algunas aplicaciones
+   pueden pedir confirmación, quedar en la bandeja o iniciarse de nuevo.
+   Podés volver a abrirlas. Los fondos animados, servicios de Windows y
+   juegos no se incluyen. Para volver al ritmo normal elegí Salir de Gaming.
+   Los programas cerrados no se vuelven a abrir al salir.
+
+Jugar
+
+En la mascota del escritorio abrí Jugar. El editor usa una partida de prueba.
+En Pesca tocá Recoger cuando la marca esté en verde. Son cinco intentos
+de 12 XP. En Patitos tocá hasta doce patos en 20 segundos para sumar 5 XP
+por acierto. En Cocina elegí dos ingredientes y serví en el punto justo.
+Cada uno de los tres aciertos vale 20 XP. En Pesca y Cocina también
+podés hacer clic sobre la escena o usar la barra espaciadora con el foco
+en ella. El puntaje se acredita al terminar. Acertar al menos la mitad da
+una porción para tu mascota. Salir antes descarta el puntaje de la ronda.
+Los XP se suman al nivel sin aumentar las estadísticas de escritura.
+
+Probar la animación
+
+En Bruma elegí Mascota. En la ficha de prueba abrí Dormir y tocá Probar
+siesta. Probá Sonar alarma o Café. La prueba usa una copia de la partida,
+así que no cambia tu horario ni gasta sobres reales.
+La ficha con el rótulo Prueba tiene premios de demostración. Para obtener
+una prenda en tu partida usá Sobres en la mascota del escritorio confirmado.
+
+Todo en Bruma
+
+1. Cerrá la versión anterior y Mascotas 3.4 si está abierta. Extraé toda la
+   carpeta en un lugar nuevo y abrí Bruma.exe. Conservá las subcarpetas.
+2. En Mi escritorio, elegí Mascota. El interruptor la activa. Podés combinarla
+   con la barra, la isla, el reloj multimedia, las notas y los otros widgets.
+3. Elegí Vista previa y después Confirmar. La prueba del editor ofrece packs
+   y sobres de ejemplo. Probar opciones en ella no consume tu inventario.
+4. Tocá al animalito en el escritorio para cuidarlo, hacé clic derecho para
+   abrir Ropa o arrastralo para moverlo. La rueda de ajustes vuelve a Bruma.
+   Para cerrar la ficha usá la cruz, Esc o un clic afuera.
+
+La base del escritorio es la 3.2 y el juego individual viene de Mascotas 3.4.
+El cierre de aplicaciones se realiza desde Gaming al confirmar la selección.
+Esta compilación local no está firmada digitalmente.
+
+Cómo cuidar a la mascota
+
+• En Comer, el número × indica cuántas porciones tenés de ese plato. El
+  porcentaje de abajo indica cuánto llena. Tocá un plato o arrastralo al
+  animalito para usar una porción. Si ya está lleno o dormido, la conservás.
+• Al subir de nivel recibís dos sobres y un pack. Tocá Canjear 6 porciones y
+  elegí un plato. Sus seis porciones se guardan en la despensa. Podés cambiar
+  de mascota antes de canjear el pack. Cada una tiene su propio menú.
+• En Baño, arrastrá el jabón de izquierda a derecha sobre todo el cuerpo y
+  después quitá la espuma con la ducha. Volvé a entrar para repetir el baño.
+• Elegí otro paisaje con las flechas. Tocá el paisaje para lanzar el juguete
+  de la mascota o tocala para acariciarla.
+• En Dormir, elegí el horario local de descanso. Empieza de 23 a 7. La alarma
+  la despierta hasta el fin de ese descanso. El café la despierta media hora.
+
+Ropa, amigos y sobres
+
+• En Ropa, recorré las páginas con las flechas, los puntos o la rueda.
+  Tocá Usar para equipar una prenda y tocala de nuevo para quitarla.
+  Un candado indica que el objeto sigue en los sobres. Tocá el candado para
+  consultar la probabilidad. Los objetos bloqueados no se pueden vestir.
+• De las 62 piezas, 22 son prendas para el cuerpo, incluidos 4 conjuntos.
+  En una nueva partida las 22 se consiguen únicamente en sobres. Amigos
+  reúne a los acompañantes y los adornos que quedan al lado de la mascota.
+• Rasgá la tira de arriba en cualquier dirección o tocá Abrir sobre.
+  La recompensa pasa al inventario en el momento de abrirlo.
+• Las chances iniciales son 27 % para ropa, 10 % para conjuntos completos,
+  17 % para cabeza y cuello, 13 % para amigos, 8 % para mascotas y 25 % para
+  cuatro porciones de un mismo plato. Una pieza obtenida sale del sorteo.
+  Si se agota un grupo, se redistribuye su probabilidad. En Ver probabilidades
+  se muestra el reparto actual. Una vez completada la colección sale comida.
+
+Actividad y guardado
+
+• El total de teclas y clics se consulta en los ajustes de Mascota en Bruma.
+  Por defecto, solo suman las interacciones con la mascota y su ficha. Para
+  contar también en otras aplicaciones, confirmá la mascota, volvé al panel
+  y elegí Contar también en el escritorio. El baile se regula por separado.
+• Activá Bailar al escribir y confirmá tu vista previa. Luego, en Mascota
+  o en la bandeja, elegí Contar también en el escritorio y aceptá el aviso.
+  Al ocultarse la mascota se pausa. Al volver al escritorio se reanuda
+  durante esa sesión. Podés detenerlo en la bandeja o en Mascota.
+  Al salir de Bruma o desactivar la mascota el permiso termina.
+  Guarda cantidades. No registra lo que escribís ni las coordenadas del mouse.
+• Cada 100 acciones ganás una porción. Cada 500, un sobre. Los logros locales
+  dan premios extra por 100 mil, un millón y diez millones de acciones.
+  Esta edición no inicia Steam ni publica logros en una cuenta.
+• Tu nueva partida queda en %LOCALAPPDATA%\BarraBruma\Jardin\v36\partida.json.
+  Al iniciar se busca primero una partida 3.5 y después una de Mascotas 3.4.
+  Se importa una copia. Si ninguna está disponible se intenta importar
+  el progreso compatible del cuaderno anterior. Las partidas previas quedan
+  en su lugar. La copia de seguridad de la nueva partida termina en .bak.
+• En la copia, el jardinero azul y el vestido rosa que se regalaban en 3.5
+  vuelven a los sobres. Si ya los llevabas puestos aparecen como bloqueados
+  hasta que los consigas. Las piezas ganadas en sobres se conservan.
+  Si la partida anterior tiene cero aperturas, las prendas exclusivas de
+  sobres introducidas en 3.4 y 3.5 permanecen bloqueadas.
+
+Dúo clásico
+
+Con la mascota confirmada, abrí Bruma, elegí Mascota y después Dúo clásico.
+Los dos usuarios deben tener el cuaderno compartido abierto para sincronizar.
+Se mantiene la colección anterior de Dúo separada de la partida individual.
+Las nuevas prendas, los packs y los logros pertenecen a la partida individual.
+
+1. Ambas personas necesitan Bruma 3.0 o posterior y la mascota confirmada. Actualicen
+   las dos PC antes de volver a usar Dúo. Bruma 2.9 y anteriores no pueden
+   leer las nuevas partidas compartidas. Se conservan los premios previos.
+   Durante el enlace ambas deben tener internet y dejar Bruma
+   abierto. Los relojes de las PC deben marcar la hora correcta.
+2. Una persona abre Dúo clásico, elige Crear código y después Copiar código.
+   Mandalo por privado a tu compañero. Sirve para una persona y dura
+   diez minutos. Si te equivocaste de destinatario, pulsá Cancelar antes
+   de que alguien lo use.
+3. La otra persona elige Dúo clásico, Tengo un código, Pegar y Unirme. Aparecerá
+   De a dos cuando se vinculen. Si no hay respuesta, revisen la conexión
+   y creen un código nuevo. Si quedó un vínculo incompleto, desvinculen
+   esa PC antes de volver a intentarlo.
+4. Comparten una mascota con su propio armario y sus propios sobres.
+   Dúo muestra la última actividad de la otra persona. Cada equipo elige
+   el tamaño y la ubicación. Al elegir otra mascota comparten los cuidados.
+5. Volver a individual conserva las dos partidas y pausa la sincronización.
+   Retomar de a dos vuelve a la partida compartida sin un nuevo código.
+   Desvincular esta PC borra solo tu copia del dúo. La otra persona conserva
+   la suya. Se admite un solo vínculo por usuario de Windows a la vez.
+
+Cómo se sincroniza
+
+• El dúo conserva el progreso local con protección de la cuenta de Windows
+  en %LOCALAPPDATA%\BarraBruma\mochi.json.duo. Si falla la red, podés
+  seguir jugando. Los cambios se cruzan al retomar la conexión. Si hace
+  mucho que no coinciden, abran los dos el cuaderno con Bruma conectado.
+• Hay dos sobres iniciales y uno cada seis horas. La primera comida de
+  cada día UTC añade otro. Se acumulan hasta alcanzar los 36 premios.
+  Si ambos abren el mismo sobre reciben la misma pieza. Se suman las
+  comidas y los sellos, y prevalece el último cambio de ropa por categoría.
+• En Dúo, Bruma envía por HTTPS avisos cifrados a ntfy.sh. El servicio
+  público ve la conexión, los horarios, el identificador aleatorio de canal
+  y el tamaño. Puede guardar los avisos temporalmente. Bruma envía solo
+  el intercambio de enlace y los datos de la mascota compartida. No envía
+  la partida individual, el nombre de Windows, fotos, teclas ni archivos.
+  Las caídas y las cuotas del servicio pueden retrasar la sincronización.
+  Consultá https://docs.ntfy.sh/publish/#limitations
+Volumen y brillo en la barra de inicio
+
+• Cerrá la versión anterior con Ctrl + Alt + F11 y abrí Bruma.exe.
+  Si la barra ya estaba activa, conserva tu configuración. Si estaba
+  apagada, activá Barra de inicio y confirmá la vista previa.
+• Clic izquierdo en el parlante, la red o la batería abre los ajustes
+  rápidos de Windows. La música conserva su propio acceso.
+• Clic derecho en el parlante permite arrastrar Volumen y Brillo en
+  el menú de siempre. Si se usa la atenuación por software, el porcentaje
+  de brillo corresponde a esa atenuación.
+• Sobre el parlante, girá la rueda para regular el volumen o mantené
+  Mayús y girá la rueda para ajustar el brillo. Con el foco en el
+  parlante, las flechas arriba y abajo hacen lo mismo. El clic central
+  silencia o reactiva el sonido. Subir el volumen también lo reactiva.
+• El brillo corresponde al monitor principal. Si aparece N/D, revisá
+  DDC/CI en el menú físico del monitor externo. En notebooks se admite
+  también el control de brillo integrado mediante WMI.
+
+Widgets independientes
+
+• Ejemplo-widgets.cmd muestra los tres diseños con valores simulados.
+• Para ver datos reales, cerrá la versión anterior y usá Bruma.exe.
+  Hacé clic en Rendimiento, Periféricos o Red y Wi-Fi y activá su
+  interruptor. Podés usar cualquiera de ellos sin el resto de Bruma.
+• Elegí Escritorio, Barra de inicio o Isla dinámica. Cada widget ocupa
+  un solo lugar. Al elegir una barra o isla apagada para un widget activo,
+  se enciende esa parte de Bruma. Si apagás la barra o la isla, sus
+  widgets activos vuelven al escritorio.
+• Las muestras del editor usan datos de ejemplo. Pulsá Vista previa para
+  ver la composición sobre el escritorio y arrastrá cada tarjeta desde
+  su título. Confirmar aplica los cambios. Esc vuelve al editor.
+  La barra de Windows solo se oculta al confirmar la barra de Bruma.
+• En la barra activa, pulsá el indicador. En la isla, pasá el mouse sobre
+  el reloj o abrí Estado y pulsá el indicador que quieras desplegar.
+  Para volver a configurar una tarjeta, usá el clic derecho sobre ella.
+• El nuevo diseño se guarda en %LOCALAPPDATA%\BarraBruma\escritorio-2.3.1.json.
+  En el primer inicio se recupera el diseño anterior si existe. Las notas
+  y los accesos fijados siguen compartidos con Bruma 2.3.
+
+Rendimiento y periféricos
+
+La CPU, la RAM, las gráficas y el tráfico se actualizan aproximadamente
+cada segundo. El dato de GPU se actualiza cada dos segundos y la lectura
+de temperatura del disco cada 20 segundos. Se muestra el espacio libre
+del volumen del sistema y la mayor temperatura disponible de los discos.
+La opción de sensores adicionales usa las bibliotecas de la carpeta Librerias.
+Algunos controladores o equipos pueden no proporcionar todos los valores.
+
+La tarjeta de periféricos revisa los dispositivos Bluetooth conectados
+cada 30 segundos. El color pasa de verde a amarillo y a rojo. Las alertas
+de Windows aparecen al detectar 20 % y 10 % o menos, una vez por nivel.
+Se rearman después de superar el 25 %. Si el equipo no informa la carga,
+se indica «Sin dato». Las notificaciones dependen de los ajustes de Windows.
+
+Red y Wi-Fi
+
+La tarjeta muestra el nombre de la conexión activa. En Wi-Fi, pasá el
+puntero por el nombre para ver la señal si Windows la informa. La lectura
+del nombre puede depender del permiso de ubicación. «Ahora» muestra
+tráfico en bytes por segundo. Los resultados del test están en Mbps y ms.
+
+Para evaluar la conexión, pulsá Hacer test y después Iniciar test. La
+prueba manual usa speed.cloudflare.com con un máximo de 15,5 MB de datos
+de prueba más el tráfico de protocolo. La subida usa bytes artificiales.
+El ping se estima con la mediana de cinco solicitudes HTTPS, después de
+una de calentamiento. Se mide el recorrido a Internet, no solo el enlace
+Wi-Fi. Las velocidades son aproximadas y una prueba corta puede subestimar
+una conexión rápida. Podés cancelarla desde el mismo botón.
+
+Pasá el mouse por Usado hoy para ver las categorías o hacé clic para
+fijarlas. Se combina el historial de hoy disponible en Windows con los
+contadores locales de las interfaces activas de Wi-Fi y Ethernet. Si solo
+está disponible el perfil activo, se indica en el detalle. Si no hay
+historial se acumula mientras Bruma esté midiendo. El día cambia a la
+medianoche local. Las cifras pueden incluir transferencias de red local.
+Los totales se guardan en red-hoy.json dentro de la carpeta de datos.
+
+Las categorías son estimaciones. Se usan los totales de algunas aplicaciones
+dedicadas cuando Windows permite consultarlos y los bytes del test. Para
+distinguir multimedia, descargas, imágenes y documentos en el navegador,
+consultá Navegador\LEEME.txt. No se instala el complemento automáticamente.
+El tráfico sin información suficiente queda en «Sin clasificar».
+
+Notas
+
+Activá Notas en Mi escritorio. Elegí Vista previa, mové el widget desde
+la parte superior y pulsá Confirmar. Podés usarlo solo o junto a los
+otros componentes. Si cancelás, se descartan las ediciones de la prueba.
+La nota de picnic en el editor es un ejemplo. Tu cuaderno empieza vacío.
+
+• Hacé clic en el título o el cuerpo para escribir. Pulsá el lápiz o
+  Ctrl + N para crear otra nota. Usá «Notas» para volver a la lista.
+• Elegí «Agregar tarea». Intro crea otra debajo y Retroceso quita una
+  tarea vacía. El círculo marca y desmarca. La X quita la tarea.
+• Desde los tres puntos elegí el tema, ajustá la opacidad o eliminá la
+  nota. Podés deshacer la eliminación durante seis segundos.
+• El ícono amarillo de la barra de Bruma oculta y muestra las notas.
+  También podés hacerlo desde el menú del ícono de Bruma en la bandeja.
+  El clic derecho en la cabecera abre las opciones de posición.
+• Después de confirmar, se guarda automáticamente en el equipo. Cerrar
+  Bruma o desactivar Notas conserva el contenido. El archivo local es
+  %LOCALAPPDATA%\BarraBruma\notas.json. La copia anterior queda en
+  notas.json.bak. Ambos son archivos de texto sin cifrar. No se sincronizan
+  con iCloud. Para hacer una copia, cerrá Bruma y guardá ambos archivos.
+
+Clima de la barra
+
+Se corrigió la conexión segura con Open-Meteo cuando Bruma.exe queda
+separado de su archivo de configuración. Se conservan los ajustes de 2.2.
+Si la consulta falla, el panel identifica el problema y conserva la última
+lectura de la sesión. Se reintenta al cabo de unos 40 segundos y, si sigue
+fallando, cada 2 y luego 5 minutos. Al recuperarse vuelve a los 20 minutos.
+Para consultar de inmediato, hacé clic derecho sobre la temperatura y
+elegí Clima real · Actualizar.
+
+Primer inicio
+
+1. Cerrá la versión anterior con Ctrl + Alt + F11. Si usabas el widget
+   por separado, cerralo desde su menú. Si habías activado el inicio
+   automático, desactivalo en la versión anterior antes de moverla.
+2. Extraé la carpeta completa y abrí Bruma.exe con tu usuario habitual.
+   Conservá las carpetas Codigo, Librerias y Navegador.
+3. Usá los ocho interruptores de Mi escritorio. Hacé clic en el nombre
+   de un componente para editarlo. Podés activar uno, varios, todos
+   o ninguno. Bruma conserva tu fondo de escritorio.
+4. Elegí Vista previa o presioná Ctrl + Intro. El panel se oculta y la
+   combinación aparece sobre tus ventanas. Podés mover el recuadro de
+   confirmación arrastrándolo por el título.
+5. Confirmar guarda la combinación. Cancelar o Esc restaura lo anterior
+   y vuelve al editor. Descartar cambios quita el borrador del editor.
+   Para volver a Windows, apagá todos y confirmá la vista previa.
+
+Durante la prueba, la barra se dibuja sobre la original con una base oscura
+para que los íconos de Windows no se vean duplicados. El efecto final de la
+transparencia se aprecia al confirmar. La barra queda fija durante la prueba.
+En la vista previa, la rueda sobre el brillo de la isla puede cambiar el
+brillo real del monitor. La mascota usa una copia de tu partida.
+
+Para probar el editor, cerrá Bruma y abrí Solo-vista-previa.cmd.
+En la vista del escritorio, los widgets de sistema consultan datos reales.
+Este modo permite volver al editor. Para guardar, usá Bruma.exe.
+
+Isla dinámica
+
+• Hacé clic en el reloj para abrir la vista inicial. Mientras usás la isla
+  recuerda la última vista abierta. Mové la rueda sobre el encabezado,
+  arrastrá en horizontal o usá las flechas para cambiar de panel.
+  Al retirar el puntero, la isla se contrae. El clic derecho permite
+  elegir Música, Controles, Estado o Calendario directamente.
+• Calendario permite cambiar de mes. Hacé clic sobre los dígitos del
+  temporizador, escribí por ejemplo 07:30, pulsá Intro o Aceptar y
+  elegí Iniciar. Admite de 00:01 hasta 180:00. También podés editar la
+  duración en el panel de Bruma. Las opciones de 5, 15, 25 y 50 minutos
+  inician la cuenta directamente. Podés pausar, seguir o reiniciar.
+  Se guarda la duración personalizada. La cuenta en curso termina al salir.
+• Con música y temporizador simultáneos, la cuenta ocupa el centro de la
+  isla cerrada. La portada lateral abre la canción sin detener la cuenta.
+  Con música en pausa, el reloj recupera el espacio a los cinco segundos.
+  Pasá el puntero para volver a ver la portada si la sesión sigue abierta.
+• En Música, tocá la portada para alternar entre los dos tamaños.
+  La vista compacta tiene acceso al volumen. Pausa, anterior, siguiente
+  y búsqueda por la línea de tiempo dependen del reproductor.
+  El visualizador lee el nivel de salida de audio sin usar el micrófono.
+• Controles → Wi-Fi muestra la red activa, la señal y el estado de
+  Internet que informe Windows. El nombre puede faltar por permisos o
+  por el adaptador. Bruma no registra el nombre de la red. Para cambiar
+  de red o administrar Bluetooth se abre Configuración de Windows.
+  En la isla podés arrastrar el brillo o usar la rueda. La barra y la isla
+  comparten el control del monitor principal por DDC/CI o WMI. Si no hay
+  respuesta física desde el inicio, Bruma atenúa la imagen por software.
+• Estado reúne red, fecha y hora. Para sumar el pronóstico, activá
+  Mostrar clima en la isla. Si la barra tiene clima, comparten los datos.
+• La isla es una adaptación a WPF de Bloom 3.11.0. Usa gestos, tamaños y
+  parámetros de animación del proyecto. Las vistas, los controles del
+  sistema y la respuesta del puntero pueden diferir del original.
+
+Barra y widget
+
+• La barra de Bruma ocupa el monitor principal. Al confirmar con la barra
+  activada, oculta la barra de Windows y mantiene un proceso auxiliar de
+  recuperación del mismo ejecutable. Al salir, restaura la barra original.
+  El Explorador de Windows sigue funcionando. Consultá Funciones-Windows-11.txt
+  para ver los gestos, accesos rápidos y diferencias con la barra nativa.
+• Para agregar programas, usá el menú de la barra. Para mover el widget,
+  arrastrá el reloj. Si está bloqueado, usá el menú de clic derecho.
+• El círculo + permite elegir un color o pegar su valor hexadecimal.
+  En la barra y la isla, Opacidad regula el fondo de 0 a 100 %.
+  En el widget afecta al contenido completo, de 5 a 100 %.
+
+Volver al panel o salir
+
+• Abrí Bruma.exe otra vez, usá su ícono de notificación o elegí
+  Abrir Bruma desde el menú de un componente. Con componentes activos,
+  la X del editor deja Bruma en funcionamiento.
+• Elegí Restaurar Windows y salir o presioná Ctrl + Alt + F11.
+  Si el atajo está ocupado, también podés usar Restaurar.cmd.
+• Iniciar con Windows es opcional. Se cambia desde Ajustes y carga la
+  última combinación confirmada al iniciar sesión. Desactivalo antes
+  de mover o quitar la carpeta.
+
+Música, videos y clima
+
+La barra, la isla y el reloj comparten la sesión multimedia. La calidad
+de la portada depende de cada aplicación. Podés colocar una imagen propia
+en Portadas con el nombre Artista - Título.png, .jpg o .jpeg y volver a
+reproducir la pista. Copiá las portadas que hayas añadido en otra versión.
+
+Con Clima por hora activado, hacé clic en la temperatura de la barra ya
+confirmada. Permite ver Hoy y Mañana. El clic derecho ofrece simulaciones.
+Elegí Clima real para recuperar la consulta cada 20 minutos.
+Usa la ubicación permitida por Windows. Envía las coordenadas redondeadas
+a dos decimales a Open-Meteo. Si la ubicación no está disponible usa
+Londres (51.51, -0.13). La actualización requiere Internet.
+Datos de Open-Meteo, https://open-meteo.com/
+Licencia CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Se redondean las temperaturas y se ilustran los códigos meteorológicos.
+La API gratuita se utiliza para uso personal no comercial.
+
+Archivos
+
+La configuración se guarda en %LOCALAPPDATA%\BarraBruma\escritorio-2.3.1.json.
+Si existe una selección previa de Bruma 2.1 o 2.0 se importa al empezar.
+Los archivos de perfiles anteriores se conservan. Los accesos anclados
+se guardan en preferencias.json. El archivo .bak corresponde a la copia
+anterior del escritorio. Para recompilar, cerrá Bruma y abrí Compilar.cmd.
+Consultá CREDITOS.txt y LICENSE para ver la procedencia y la licencia.
+
+

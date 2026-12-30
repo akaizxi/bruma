@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Bruma · Consumo web",
+  "version": "1.0.0",
+  "description": "Estima bytes por categoría en esta PC. No guarda sitios, URLs ni nombres de archivo.",
+  "permissions": ["webRequest", "nativeMessaging", "storage", "alarms"],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "background": {"service_worker": "consumo.js"},
+  "incognito": "not_allowed"
+}

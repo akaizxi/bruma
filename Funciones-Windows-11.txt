@@ -1,0 +1,31 @@
+﻿Bruma 3.7 · Windows 11 x64
+
+Taskbar shortcuts
+
+Hover over an app to see its windows. Ctrl + click cycles through the
+group. Click the X on a thumbnail to ask that window to close.
+Use the mouse wheel over the speaker to change volume. Hold Shift while
+scrolling for brightness. Middle-click toggles mute.
+Click the strip to the right of the clock to show or restore windows.
+While dragging a file, pause over the strip, then drop it on the desktop.
+Press Ctrl + Alt + F11 to exit Bruma and restore the Windows taskbar.
+
+Bruma runs on the primary display. Windows still manages the Start menu,
+system shortcuts and notification icons. Protected windows can hide
+their previews. Hardware brightness control depends on the display.
+
+Atajos de la barra
+
+Pasá el mouse sobre una aplicación para ver sus ventanas. Con Ctrl + clic
+recorrés el grupo. La X de una miniatura pide cerrar esa ventana.
+Sobre el parlante, girá la rueda para cambiar el volumen. Con Mayús
+y la rueda ajustás el brillo. El clic central activa o quita el silencio.
+Hacé clic en la franja a la derecha del reloj para mostrar el escritorio
+o recuperar las ventanas. Al arrastrar un archivo, esperá sobre la franja
+sin soltarlo y después movelo al lugar que quieras del escritorio.
+Para salir de Bruma y recuperar la barra de Windows usá Ctrl + Alt + F11.
+
+Bruma usa el monitor principal. Windows sigue administrando Inicio,
+los atajos del sistema y los íconos de notificación. Las ventanas
+protegidas pueden ocultar su vista previa. El control físico del brillo
+depende del monitor.

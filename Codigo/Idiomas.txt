@@ -1,0 +1,401 @@
+﻿Mi escritorio|My desktop|Рабочий стол|Mój pulpit|Área de trabalho|내 데스크톱|デスクトップ|我的桌面
+Ajustes|Settings|Настройки|Ustawienia|Ajustes|설정|設定|设置
+Idioma|Language|Язык|Język|Idioma|언어|言語|语言
+Ajustes de Bruma|Bruma settings|Настройки Bruma|Ustawienia Bruma|Ajustes do Bruma|Bruma 설정|Bruma の設定|Bruma 设置
+SISTEMA|SYSTEM|СИСТЕМА|SYSTEM|SISTEMA|시스템|システム|系统
+WIDGETS|WIDGETS|ВИДЖЕТЫ|WIDŻETY|WIDGETS|위젯|ウィジェット|小组件
+Barra de inicio|Taskbar|Панель задач|Pasek zadań|Barra de tarefas|작업 표시줄|タスクバー|任务栏
+Multimedia|Media|Медиа|Multimedia|Mídia|미디어|メディア|媒体
+Isla dinámica|Dynamic island|Динамический остров|Dynamiczna wyspa|Ilha dinâmica|다이내믹 아일랜드|ダイナミックアイランド|灵动岛
+Notas|Notes|Заметки|Notatki|Notas|메모|メモ|便签
+Rendimiento|Performance|Производительность|Wydajność|Desempenho|성능|パフォーマンス|性能
+Periféricos|Accessories|Устройства|Urządzenia|Periféricos|주변 기기|周辺機器|外设
+Red y Wi-Fi|Network & Wi-Fi|Сеть и Wi-Fi|Sieć i Wi-Fi|Rede e Wi-Fi|네트워크 및 Wi-Fi|ネットワークと Wi-Fi|网络和 Wi-Fi
+Mascota|Pet|Питомец|Pupil|Pet|반려동물|ペット|宠物
+Escritorio|Desktop|Рабочий стол|Pulpit|Área de trabalho|바탕 화면|デスクトップ|桌面
+Barra|Taskbar|Панель задач|Pasek zadań|Barra|작업 표시줄|タスクバー|任务栏
+Isla|Island|Остров|Wyspa|Ilha|아일랜드|アイランド|灵动岛
+Activado|On|Вкл.|Wł.|Ativado|켜짐|オン|开启
+Desactivado|Off|Выкл.|Wył.|Desativado|꺼짐|オフ|关闭
+Descartar cambios|Discard changes|Отменить изменения|Odrzuć zmiany|Descartar alterações|변경 취소|変更を破棄|放弃更改
+Vista previa|Preview|Предпросмотр|Podgląd|Prévia|미리 보기|プレビュー|预览
+Vista de prueba|Preview mode|Демо|Tryb próbny|Demonstração|체험 모드|体験モード|试用模式
+Modo de prueba|Test mode|Деморежим|Tryb testowy|Modo de teste|테스트 모드|テストモード|测试模式
+Prueba|Demo|Демо|Demo|Teste|체험|お試し|试用
+Todo desactivado|All off|Всё выключено|Wszystko wyłączone|Tudo desativado|모두 꺼짐|すべてオフ|全部关闭
+1 componente|1 active|1 включён|1 aktywny|1 ativo|1개 켜짐|1 件有効|已开启 1 项
+{0} activos|{0} active|Включено {0}|Aktywne {0}|{0} ativos|{0}개 켜짐|{0} 件有効|已开启 {0} 项
+Confirmar|Confirm|Применить|Potwierdź|Confirmar|확인|確定|确认
+Volver|Back|Назад|Wróć|Voltar|뒤로|戻る|返回
+Cancelar|Cancel|Отмена|Anuluj|Cancelar|취소|キャンセル|取消
+Aceptar|OK|ОК|OK|OK|확인|OK|确定
+Cerrar|Close|Закрыть|Zamknij|Fechar|닫기|閉じる|关闭
+Mostrar en|Show on|Показать на|Pokaż na|Mostrar em|표시 위치|表示先|显示位置
+Restaurar Windows y salir|Restore Windows and quit|Вернуть Windows и выйти|Przywróć Windows i wyjdź|Restaurar o Windows e sair|Windows 복원 후 종료|Windows に戻して終了|恢复 Windows 并退出
+Abrir Bruma|Open Bruma|Открыть Bruma|Otwórz Bruma|Abrir Bruma|Bruma 열기|Bruma を開く|打开 Bruma
+Cuidar mascota|Care for pet|Уход за питомцем|Opieka nad pupilem|Cuidar do pet|반려동물 돌보기|ペットのお世話|照顾宠物
+Mostrar Notas|Show notes|Показать заметки|Pokaż notatki|Mostrar notas|메모 표시|メモを表示|显示便签
+Ocultar Notas|Hide notes|Скрыть заметки|Ukryj notatki|Ocultar notas|메모 숨기기|メモを隠す|隐藏便签
+Iniciar con Windows|Start with Windows|Запускать с Windows|Uruchom z Windows|Iniciar com o Windows|Windows 시작 시 실행|Windows 起動時に実行|随 Windows 启动
+Cómo volver al panel|Return to the panel|Как вернуться|Powrót do panelu|Voltar ao painel|패널로 돌아가기|パネルに戻る|返回面板
+No se pudo guardar.|Could not save.|Не удалось сохранить.|Nie udało się zapisać.|Não foi possível salvar.|저장 실패|保存できませんでした。|保存失败。
+Ocultar automáticamente|Auto-hide|Скрывать автоматически|Ukryj automatycznie|Ocultar automaticamente|자동 숨김|自動的に隠す|自动隐藏
+Reproductor multimedia|Media player|Медиаплеер|Odtwarzacz|Reprodutor de mídia|미디어 플레이어|メディアプレーヤー|媒体播放器
+Clima por hora|Hourly weather|Погода по часам|Pogoda godzinowa|Previsão por hora|시간별 날씨|時間別の天気|逐小时天气
+Alineación|Alignment|Выравнивание|Wyrównanie|Alinhamento|정렬|配置|对齐
+Izquierda|Left|Слева|Po lewej|Esquerda|왼쪽|左|左侧
+Centro|Center|По центру|Środek|Centro|가운데|中央|居中
+Color de barra|Taskbar color|Цвет панели|Kolor paska|Cor da barra|작업 표시줄 색|バーの色|任务栏颜色
+Opacidad|Opacity|Непрозрачность|Krycie|Opacidade|불투명도|不透明度|不透明度
+Más opciones de la barra|More taskbar options|Ещё параметры панели|Więcej opcji paska|Mais opções da barra|작업 표시줄 추가 설정|タスクバーの詳細設定|更多任务栏选项
+Apariencia|Appearance|Вид|Wygląd|Aparência|모양|外観|外观
+Claro|Light|Светлый|Jasny|Claro|밝게|ライト|浅色
+Oscuro|Dark|Тёмный|Ciemny|Escuro|어둡게|ダーク|深色
+Posición|Position|Положение|Położenie|Posição|위치|位置|位置
+Siempre encima|Always on top|Поверх всех окон|Zawsze na wierzchu|Sempre no topo|항상 위에|常に手前に表示|始终置顶
+Vista inicial|Default view|Начальный вид|Widok startowy|Tela inicial|기본 화면|初期表示|默认视图
+Color de isla|Island color|Цвет острова|Kolor wyspy|Cor da ilha|아일랜드 색|アイランドの色|灵动岛颜色
+Acento|Accent|Акцент|Akcent|Destaque|강조색|アクセント|强调色
+Tamaño|Size|Размер|Rozmiar|Tamanho|크기|サイズ|大小
+Temporizador|Timer|Таймер|Minutnik|Temporizador|타이머|タイマー|计时器
+Ver estado al pasar el puntero|Show status on hover|Статус при наведении|Stan po najechaniu|Mostrar status ao apontar|마우스를 올리면 상태 표시|ホバーで状態を表示|悬停显示状态
+Ocultar en pantalla completa|Hide in full screen|Скрыть в полноэкранном режиме|Ukryj na pełnym ekranie|Ocultar em tela cheia|전체 화면에서 숨기기|全画面では非表示|全屏时隐藏
+Visualizador de audio|Audio visualizer|Визуализация аудио|Wizualizator dźwięku|Visualizador de áudio|오디오 시각화|オーディオの視覚化|音频可视化
+Mostrar clima|Show weather|Показать погоду|Pokaż pogodę|Mostrar clima|날씨 표시|天気を表示|显示天气
+Mostrar canción y portada|Show track and artwork|Трек и обложка|Pokaż utwór i okładkę|Mostrar música e capa|곡과 표지 표시|曲とジャケットを表示|显示歌曲和封面
+Color de texto|Text color|Цвет текста|Kolor tekstu|Cor do texto|글자색|文字色|文字颜色
+Mostrar segundos|Show seconds|Показывать секунды|Pokaż sekundy|Mostrar segundos|초 표시|秒を表示|显示秒数
+Bloquear posición|Lock position|Закрепить|Zablokuj położenie|Fixar posição|위치 잠금|位置を固定|锁定位置
+Restablecer posición|Reset position|Сбросить положение|Przywróć położenie|Redefinir posição|위치 초기화|位置をリセット|重置位置
+Animar cambios de portada|Animate cover changes|Смена обложек с анимацией|Animuj zmiany okładek|Animar troca de capa|표지 전환 효과|ジャケット切替のアニメーション|封面切换动画
+Mantener portada en pausa|Keep cover when paused|Обложка на паузе|Zachowaj okładkę po pauzie|Manter capa em pausa|일시 정지 중 표지 유지|一時停止中も表示|暂停时保留封面
+Opciones de la barra|Taskbar options|Параметры панели|Opcje paska|Opções da barra|작업 표시줄 옵션|タスクバーの設定|任务栏选项
+Buscar|Search|Поиск|Szukaj|Buscar|검색|検索|搜索
+Vista de tareas|Task view|Представление задач|Widok zadań|Visão de tarefas|작업 보기|タスクビュー|任务视图
+Widgets de Windows|Windows widgets|Виджеты Windows|Widżety Windows|Widgets do Windows|Windows 위젯|Windows ウィジェット|Windows 小组件
+Música|Music|Музыка|Muzyka|Música|음악|音楽|音乐
+Controles|Controls|Управление|Sterowanie|Controles|컨트롤|操作|控制
+Estado|Status|Статус|Stan|Status|상태|状態|状态
+Calendario|Calendar|Календарь|Kalendarz|Calendário|캘린더|カレンダー|日历
+Arriba, centro|Top center|Вверху по центру|U góry pośrodku|Topo central|상단 중앙|上中央|顶部居中
+Arriba, izquierda|Top left|Сверху слева|Lewy górny róg|Topo esquerdo|상단 왼쪽|左上|左上
+Arriba, derecha|Top right|Сверху справа|Prawy górny róg|Topo direito|상단 오른쪽|右上|右上
+Arriba a la derecha|Top right|Сверху справа|Prawy górny róg|Topo direito|오른쪽 위|右上|右上
+Arriba a la izquierda|Top left|Сверху слева|Lewy górny róg|Topo esquerdo|왼쪽 위|左上|左上
+Abajo a la derecha|Bottom right|Снизу справа|Prawy dolny róg|Embaixo à direita|오른쪽 아래|右下|右下
+Abajo a la izquierda|Bottom left|Снизу слева|Lewy dolny róg|Embaixo à esquerda|왼쪽 아래|左下|左下
+Personalizada|Custom|Своё|Własne|Personalizada|사용자 지정|カスタム|自定义
+Red|Network|Сеть|Sieć|Rede|네트워크|ネットワーク|网络
+Batería|Battery|Батарея|Bateria|Bateria|배터리|バッテリー|电池
+Inicio|Start|Пуск|Start|Início|시작|スタート|开始
+Jugar|Play|Играть|Graj|Jogar|놀이|遊ぶ|玩耍
+Comer|Feed|Еда|Karm|Comer|먹이|ごはん|喂食
+Baño|Bath|Ванна|Kąpiel|Banho|목욕|お風呂|洗澡
+Ropa|Clothes|Одежда|Ubrania|Roupas|옷|服|服装
+Sobres|Packs|Пакеты|Paczki|Pacotes|팩|パック|礼包
+Dormir|Sleep|Сон|Sen|Dormir|잠자기|睡眠|睡觉
+Logros|Awards|Награды|Odznaki|Metas|업적|実績|成就
+Nv.|Lv.|Ур.|Poz.|Nív.|레벨|Lv.|等级
+Nivel|Level|Уровень|Poziom|Nível|레벨|レベル|等级
+Bebé|Baby|Малыш|Maleństwo|Bebê|아기|赤ちゃん|幼崽
+Peque|Little one|Кроха|Maluch|Pequeno|꼬마|こども|小家伙
+Joven|Young|Юный|Junior|Jovem|청소년|若者|少年
+Adulto|Adult|Взрослый|Dorosły|Adulto|성체|おとな|成年
+Pesca|Fishing|Рыбалка|Wędkowanie|Pesca|낚시|魚釣り|钓鱼
+Patitos|Ducklings|Утята|Kaczuszki|Patinhos|오리 잡기|アヒル|小鸭子
+Cocina|Cooking|Кухня|Gotowanie|Cozinha|요리|料理|烹饪
+Empezar|Start|Начать|Zacznij|Começar|시작|スタート|开始
+Salir del juego|Leave game|Выйти из игры|Wyjdź z gry|Sair do jogo|게임 나가기|ゲームを終了|退出游戏
+Volver a jugar|Play again|Ещё раз|Zagraj ponownie|Jogar de novo|다시 하기|もう一度|再玩一次
+Recoger|Reel in|Тянуть|Zwijaj|Puxar|낚아채기|引く|收线
+Servir|Serve|Подать|Podaj|Servir|담기|盛り付ける|出锅
+Recogé cuando la boya cruce la franja verde. Tenés cinco intentos.|Reel in when the float is in the green zone. You have five tries.|Тяни, когда поплавок в зелёной зоне. У тебя пять попыток.|Zwijaj, gdy spławik jest na zielonym polu. Masz pięć prób.|Puxe quando a boia estiver na faixa verde. Você tem cinco tentativas.|찌가 초록색 구역에 오면 낚아채세요. 기회는 다섯 번이에요.|浮きが緑の帯に入ったら引こう。チャンスは5回。|浮标进入绿色区域时收线。你有五次机会。
+Tocá los patitos que aparecen en el estanque. Juntá doce en 20 segundos.|Tap the ducklings on the pond. Catch twelve in 20 seconds.|Нажимай на утят в пруду. Поймай 12 за 20 секунд.|Klikaj kaczuszki w stawie. Złap 12 w 20 sekund.|Toque nos patinhos da lagoa. Pegue 12 em 20 segundos.|연못의 오리를 눌러 20초 안에 12마리를 잡으세요.|池のアヒルをタップ。20秒で12羽捕まえよう。|点击池塘里的小鸭子。20 秒内抓住 12 只。
+Elegí dos ingredientes y serví cuando la aguja entre en la zona verde.|Pick two ingredients. Serve when the marker enters the green zone.|Выбери два продукта. Подай блюдо, когда метка в зелёной зоне.|Wybierz dwa składniki. Podaj, gdy znacznik jest na zielonym polu.|Escolha dois ingredientes. Sirva quando o indicador entrar na faixa verde.|재료 두 개를 고르고 표시가 초록색에 들어오면 담으세요.|食材を2つ選んで、印が緑の帯に入ったら盛り付けよう。|选两种食材，指针进入绿色区域时出锅。
+Nivel {0} · +2 sobres y 1 pack|Level {0} · 2 packs and a food box|Уровень {0} · 2 пакета и еда|Poziom {0} · 2 paczki i jedzenie|Nível {0} · 2 pacotes e comida|레벨 {0} · 팩 2개와 먹이 상자|レベル {0} · 2パックと食料箱|等级 {0} · 两个礼包和一盒食物
+Pancita|Fullness|Сытость|Sytość|Saciedade|포만감|満腹度|饱腹度
+Tocá un plato o arrastralo hasta {0}.|Tap a dish or drag it to {0}.|Нажми на еду или перетащи к {0}.|Dotknij dania lub przeciągnij do {0}.|Toque no prato ou arraste até {0}.|음식을 누르거나 {0}에게 끌어 주세요.|料理をタップするか、{0}までドラッグしてね。|点击食物或将其拖给 {0}。
+Elegí un plato  ×6|Choose a dish ×6|Выбери блюдо ×6|Wybierz danie ×6|Escolha um prato ×6|음식 선택 ×6|料理を選ぶ ×6|选择食物 ×6
+Tocá un plato para guardarlo en tu despensa.|Tap a dish to store it for later.|Нажми на блюдо, чтобы оставить на потом.|Kliknij danie, aby je zachować.|Toque para guardar na despensa.|음식을 눌러 보관하세요.|料理をタップして保存。|点击食物即可存入储藏室。
+Está durmiendo. Despertalo para comer.|Wake your pet before feeding.|Сначала разбуди питомца.|Najpierw obudź pupila.|Acorde o pet para comer.|먼저 깨워 주세요.|先に起こしてね。|请先叫醒宠物。
+¡Ya comió suficiente! Guardá el resto para después.|All full! Save the rest for later.|Сыт! Остальное оставь на потом.|Już najedzony! Reszta na później.|Já comeu bastante! Guarde o resto.|배불러요! 나머지는 나중에 주세요.|お腹いっぱい！残りはあとで。|吃饱了！剩下的留到以后。
+Canjear 6 porciones|Claim 6 servings|Получить 6 порций|Odbierz 6 porcji|Resgatar 6 porções|6인분 받기|6食分を受け取る|领取 6 份
+Buscar comida en sobres   ›|Find food in packs   ›|Еда в пакетах   ›|Jedzenie w paczkach   ›|Comida nos pacotes   ›|팩에서 음식 찾기   ›|パックで食べ物を探す   ›|从礼包中找食物   ›
+También ganás porciones al escribir y hacer clic.|Typing and clicking also earns food.|За набор текста и клики тоже дают еду.|Zdobywaj jedzenie, pisząc i klikając.|Digite e clique para ganhar comida.|키 입력과 클릭으로도 음식을 얻어요.|入力やクリックでも食べ物がもらえるよ。|打字和点击也能获得食物。
+Ir a Dormir para despertarlo|Open Sleep to wake up|Разбудить в разделе сна|Przejdź do zakładki Sen|Abra Dormir para acordar|잠자기에서 깨우기|睡眠画面で起こす|去睡眠页叫醒
+Guardar|Save|Сохранить|Zapisz|Salvar|저장|保存|保存
+Sin stock|Empty|Нет|Brak|Sem estoque|없음|残りなし|用完了
+Manzana|Apple|Яблоко|Jabłko|Maçã|사과|りんご|苹果
+Galletita|Biscuit|Печенье|Ciastko|Biscoito|쿠키|クッキー|饼干
+Pollo|Chicken|Курица|Kurczak|Frango|닭고기|チキン|鸡肉
+Croquetas|Kibble|Корм|Karma|Ração|사료|ドライフード|宠粮
+Heno|Hay|Сено|Siano|Feno|건초|干し草|干草
+Hojas|Greens|Листья|Liście|Folhas|채소|葉野菜|菜叶
+Zanahoria|Carrot|Морковь|Marchew|Cenoura|당근|にんじん|胡萝卜
+Pescado|Fish|Рыба|Ryba|Peixe|생선|魚|鱼
+Frutos rojos|Berries|Ягоды|Jagody|Frutas|베리|ベリー|浆果
+Huevo|Egg|Яйцо|Jajko|Ovo|달걀|卵|鸡蛋
+Paté|Pâté|Паштет|Pasztet|Patê|파테|パテ|肉泥
+Primero, jabón|Soap first|Сначала мыло|Najpierw mydło|Primeiro o sabão|먼저 비누|まずはせっけん|先抹肥皂
+Ahora, agua|Time to rinse|Теперь смой|Teraz spłucz|Agora enxágue|물로 헹구기|シャワーで流そう|冲洗泡沫
+¡Listo el baño!|All clean!|Чисто!|Gotowe!|Tudo limpo!|깨끗해요!|ぴかぴか！|洗好啦！
+Completado|Done|Готово|Gotowe|Concluído|완료|完了|完成
+Arrastrá el jabón de la izquierda sobre su cuerpo.|Rub the soap on the left over your pet.|Потри питомца мылом слева.|Przeciągnij mydło z lewej po pupilu.|Passe o sabão da esquerda no pet.|왼쪽 비누로 몸을 문질러 주세요.|左のせっけんで体を洗おう。|用左边的肥皂擦洗宠物。
+Pasá la ducha de la derecha por toda la espuma.|Use the shower on the right to rinse off the foam.|Смой пену душем справа.|Spłucz pianę prysznicem z prawej.|Use a ducha à direita para tirar a espuma.|오른쪽 샤워기로 거품을 헹구세요.|右のシャワーで泡を流そう。|用右边的花洒冲掉泡沫。
+Elegir ropa|Choose clothes|Выбрать одежду|Wybierz ubranie|Escolher roupa|옷 고르기|服を選ぶ|选择服装
+Cabeza|Head|Голова|Głowa|Cabeça|머리|頭|头部
+Cuello|Neck|Шея|Szyja|Pescoço|목|首|颈部
+Amigos|Friends|Друзья|Znajomi|Amigos|친구|仲間|伙伴
+Mascotas|Pets|Звери|Pupile|Pets|동물|ペット|宠物
+En casa|At home|Дома|W domu|Em casa|함께|うちの子|在家
+Con vos|With you|Рядом|Z tobą|Com você|동행|一緒|陪伴中
+Puesto|Wearing|Надето|Założone|Em uso|착용 중|着用中|已穿戴
+Bloqueado|Locked|Закрыто|Zablokowane|Bloqueado|잠김|未入手|未解锁
+Conjunto|Outfit|Наряд|Zestaw|Conjunto|세트|セット|套装
+Elegir|Choose|Выбрать|Wybierz|Escolher|선택|選ぶ|选择
+Usar|Wear|Надеть|Załóż|Usar|착용|着る|穿戴
+Abrir sobre|Open pack|Открыть пакет|Otwórz paczkę|Abrir pacote|팩 열기|パックを開ける|打开礼包
+Ver logros|View awards|Мои награды|Odznaki|Ver conquistas|업적 보기|実績を見る|查看成就
+Ver probabilidades|View odds|Шансы|Zobacz szanse|Ver chances|확률 보기|確率を見る|查看概率
+Ir a comer|Feed|К еде|Nakarm|Alimentar|먹이 주기|ごはんへ|去喂食
+Usar ahora|Use now|Использовать|Użyj teraz|Usar agora|지금 사용|今すぐ使う|立即使用
+Otro sobre|Next pack|Ещё пакет|Następna paczka|Outro pacote|다음 팩|次のパック|下一个礼包
+Picnic de abril|April picnic|Пикник в апреле|Kwietniowy piknik|Piquenique de abril|4월 소풍|4月のピクニック|四月野餐
+Deslizá el dedo o el mouse por la línea de arriba para rasgar el sobre.|Swipe across the top seam to tear the pack open.|Проведи по верхней линии, чтобы открыть пакет.|Przeciągnij wzdłuż górnej linii, aby otworzyć paczkę.|Deslize pela linha superior para abrir o pacote.|위쪽 점선을 따라 밀어 팩을 여세요.|上の点線に沿ってスワイプして開けよう。|沿顶部虚线滑动以撕开礼包。
+A la cama|Bedtime|Отбой|Do łóżka|Dormir|취침|寝る時間|就寝
+Alarma|Alarm|Будильник|Budzik|Alarme|알람|アラーム|闹钟
+Horario de sueño|Sleep schedule|Режим сна|Pory snu|Horário do sono|수면 시간|睡眠時間|睡眠时间
+¿Lo despertamos?|Wake up your pet?|Разбудить?|Obudzić pupila?|Vamos acordar?|깨울까요?|起こす？|叫醒宠物？
+Sonar alarma|Ring alarm|Разбудить|Włącz budzik|Tocar alarme|알람 울리기|アラームを鳴らす|响铃
+Café  ·  30 min|Coffee · 30 min|Кофе · 30 мин|Kawa · 30 min|Café · 30 min|커피 · 30분|コーヒー · 30分|咖啡 · 30 分钟
+Probar siesta|Try a nap|Пробный сон|Próbna drzemka|Testar soneca|낮잠 체험|お昼寝を試す|试试午睡
+Se duerme y se despierta a la hora de tu PC. Podés despertarlo antes con una alarma o un café.|Uses your PC clock. Wake your pet early with the alarm or coffee.|По часам ПК. Разбудить можно будильником или кофе.|Według zegara komputera. Obudź pupila budzikiem lub kawą.|Usa o relógio do PC. Desperte com alarme ou café.|PC 시간에 맞춰 자요. 알람이나 커피로 깨울 수 있어요.|PCの時刻で眠ります。アラームやコーヒーで早めに起こせます。|按电脑时间作息。可用闹钟或咖啡提前叫醒。
+Mientras esté desactivado, se queda despierto.|Your pet stays awake while this is off.|При отключении питомец не спит.|Gdy opcja jest wyłączona, pupil nie śpi.|Desativado, o pet fica acordado.|끄면 계속 깨어 있어요.|オフの間は眠りません。|关闭后宠物会保持清醒。
+Cada nivel te da 2 sobres y 6 porciones a elección.|Each level gives 2 packs and 6 servings of your choice.|Каждый уровень даёт 2 пакета и 6 порций на выбор.|Co poziom dostajesz 2 paczki i 6 porcji do wyboru.|Cada nível dá 2 pacotes e 6 porções à escolha.|레벨마다 팩 2개와 원하는 음식 6개를 받아요.|レベルごとに2パックと好きな食べ物6食。|每升一级可获两个礼包和六份自选食物。
+Dúo clásico|Classic Duo|Классический дуэт|Duet klasyczny|Dupla clássica|클래식 듀오|クラシックデュオ|经典双人
+Abrir mi mascota|Open my pet|Мой питомец|Mój pupil|Abrir meu pet|내 반려동물|ペットを開く|打开宠物
+Nombre de la mascota|Pet name|Имя питомца|Imię pupila|Nome do pet|펫 이름|ペットの名前|宠物名字
+Volver a la esquina|Back to corner|Вернуть в угол|Wróć do rogu|Voltar ao canto|모서리로 이동|隅に戻す|返回角落
+Bailar al escribir|Dance as I type|Танец при наборе|Taniec przy pisaniu|Dançar ao digitar|입력 시 춤추기|入力中に踊る|打字时跳舞
+Probar baile|Try dance|Проверить|Test tańca|Testar dança|댄스 체험|ダンスを試す|试跳
+Escritorio activo|Desktop counter on|Счётчик включён|Licznik aktywny|Contador ativo|데스크톱 집계 중|デスクトップ集計中|桌面计数已开启
+En pausa|Paused|На паузе|Pauza|Pausado|일시 정지|一時停止中|已暂停
+Solo dentro de la mascota|Pet only|Только питомец|Tylko w pupilu|Só no pet|펫에서만|ペット内のみ|仅宠物内
+Detener contador de escritorio|Stop desktop counter|Остановить счётчик|Zatrzymaj licznik pulpitu|Parar contador do PC|데스크톱 집계 중지|デスクトップ集計を停止|停止桌面计数
+Contar también en el escritorio|Enable desktop input|Считать на рабочем столе|Włącz zliczanie na pulpicie|Contar também no PC|데스크톱 입력 집계|デスクトップ入力も集計|开启桌面输入计数
+Actividad de la mascota|Pet activity|Активность питомца|Aktywność pupila|Atividade do pet|펫 활동|ペットの活動|宠物活动
+¿Contar teclas y clics en todo el escritorio mientras la mascota sea visible? Se guardan solo cantidades. Al ocultarse se pausa y vuelve al reaparecer durante esta sesión. Podés detenerlo desde Bruma o la bandeja.|Count keys and clicks across the desktop while your pet is visible? Only totals are saved. It pauses when hidden and resumes when visible this session. Stop it from Bruma or the tray.|Считать нажатия клавиш и клики на рабочем столе, пока питомец виден? Сохраняются только числа. При скрытии счётчик приостанавливается и возобновляется при появлении в этом сеансе. Остановить можно в Bruma или в трее.|Zliczać klawisze i kliknięcia na pulpicie, gdy pupil jest widoczny? Zapisywane są tylko liczby. Po ukryciu licznik czeka i wznawia działanie po powrocie w tej sesji. Wyłącz w Bruma lub w zasobniku.|Contar teclas e cliques no PC enquanto o pet estiver visível? Só os totais são salvos. Pausa ao ocultar e volta ao reaparecer nesta sessão. Pare no Bruma ou na bandeja.|펫이 보일 때 데스크톱의 키 입력과 클릭을 셀까요? 합계만 저장합니다. 숨기면 멈추고 이번 세션에서 다시 보이면 재개합니다. Bruma 또는 트레이에서 중지할 수 있습니다.|ペットの表示中にデスクトップ全体の打鍵とクリックを数えますか？合計だけを保存します。このセッションで非表示中は停止し、再表示時に再開します。Bruma またはトレイで停止できます。|宠物可见时，统计整个桌面的按键和点击次数吗？仅保存总数。本次会话中隐藏时暂停，再次显示时恢复。可在 Bruma 或托盘中停止。
+No se pudo activar. Podés seguir jugando dentro de Bruma.|Could not start the counter. You can still play in Bruma.|Счётчик недоступен. Играть в Bruma можно.|Nie można uruchomić licznika. Nadal możesz grać.|Falha no contador. Você ainda pode jogar.|집계에 실패했어요. 게임은 계속할 수 있어요.|集計できません。ゲームは続けられます。|无法启动计数。仍可在 Bruma 中玩游戏。
+Vista interactiva. Podés probar ropa, comidas y sobres sin gastar nada de tu partida.|Interactive preview. Try outfits, food and packs without spending your own items.|Пробуй еду, пакеты и одежду без расхода предметов.|Testuj ubrania, karmienie i paczki bez zużywania zapasów.|Teste roupas, comida e pacotes sem gastar itens.|소지품을 쓰지 않고 옷과 먹이, 팩을 체험하세요.|持ち物を消費せず服や食事、パックを試せます。|试用服装、食物和礼包，不消耗实际库存。
+Activá Mascota y confirmá la vista previa. Después, tocá al animalito en tu escritorio para cuidarlo.|Turn on Pet and confirm the preview. Then click your pet on the desktop.|Включи питомца, подтверди просмотр и нажми на него на рабочем столе.|Włącz pupila i zatwierdź podgląd. Kliknij go na pulpicie.|Ative o pet e confirme a prévia. Depois clique nele na área de trabalho.|펫을 켜고 미리 보기를 확인한 후 바탕 화면의 펫을 누르세요.|ペットをオンにしてプレビューを確定後、デスクトップのペットをクリック。|开启宠物并确认预览，然后点击桌面上的宠物。
+Cada 100 teclas o clics ganás una porción. Cada 500, un sobre. Cada nivel suma dos sobres y seis porciones a elección. El contador de escritorio es opcional y se habilita después de confirmar.|Every 100 inputs gives food and every 500 gives a pack. Each level gives two packs and six meals. Enable desktop input after confirming to dance in other apps.|Еда за 100 действий, пакет за 500. Каждый уровень даёт два пакета и шесть порций. Для танца вне Bruma включи счётчик после подтверждения.|Co 100 akcji jedzenie, co 500 paczka. Poziom daje 2 paczki i 6 porcji. Po potwierdzeniu włącz zliczanie na pulpicie, aby tańczyć w innych aplikacjach.|Comida a cada 100 ações e pacote a cada 500. Cada nível dá 2 pacotes e 6 porções. Após confirmar, ative o contador para dançar em outros apps.|입력 100회마다 음식, 500회마다 팩을 받아요. 레벨마다 팩 2개와 음식 6개를 받아요. 다른 앱에서도 춤추려면 확인 후 데스크톱 입력을 켜세요.|操作100回で食べ物、500回でパック。レベルごとに2パックと6食。他のアプリでも踊るには確定後にデスクトップ集計を有効にします。|每 100 次输入获得食物，每 500 次获得礼包。升级获两个礼包和六份食物。确认后开启桌面输入计数，即可在其他应用中跳舞。
+Revisando aplicaciones…|Checking apps…|Проверка приложений…|Sprawdzanie aplikacji…|Analisando apps…|앱 확인 중…|アプリを確認中…|正在检查应用…
+No se pudo completar la revisión.|Could not complete the scan.|Не удалось завершить проверку.|Nie udało się ukończyć analizy.|Falha na análise.|확인할 수 없습니다.|確認できませんでした。|检查未完成。
+RAM disponible|Available RAM|Доступная память|Dostępna pamięć RAM|RAM disponível|사용 가능한 RAM|使用可能な RAM|可用内存
+Gaming reduce la actividad de Bruma. Solo se pide cerrar las apps elegidas una vez. Windows y los fondos animados quedan fuera.|Gaming slows Bruma's background updates. Selected apps get one close request. Windows and live wallpapers are excluded.|Bruma снижает фоновую нагрузку. Выбранным приложениям один раз отправляется запрос на закрытие. Windows и живые обои исключены.|Bruma ogranicza pracę w tle. Wybrane aplikacje dostaną jedną prośbę o zamknięcie. Windows i żywe tapety pozostają aktywne.|Reduz a atividade do Bruma. Só solicita fechar os apps escolhidos uma vez. Windows e papéis de parede animados ficam de fora.|Bruma의 백그라운드 활동을 줄입니다. 선택한 앱에만 한 번 종료를 요청합니다. Windows 및 움직이는 배경은 제외됩니다.|Bruma の更新頻度を下げます。選択したアプリに一度だけ終了を要求します。Windows と動く壁紙は対象外です。|减少 Bruma 的后台活动。仅向所选应用发送一次关闭请求。排除 Windows 和动态壁纸。
+Cerrar al activar|Close on activation|Закрыть при включении|Zamknij po włączeniu|Fechar ao ativar|시작 시 닫기|有効時に閉じる|启用时关闭
+Sin aplicaciones compatibles|No eligible apps|Нет подходящих приложений|Brak pasujących aplikacji|Nenhum app compatível|대상 앱 없음|対象アプリなし|无符合条件的应用
+Borrar temporales|Delete temp files|Удалить временные файлы|Usuń pliki tymczasowe|Apagar temporários|임시 파일 삭제|一時ファイルを削除|删除临时文件
+Solo archivos .tmp sin uso hace más de 7 días en la carpeta temporal local.|Only unused .tmp files over 7 days old in your local temp folder.|Только файлы .tmp в локальной временной папке без обращений более 7 дней.|Tylko lokalne pliki .tmp nieużywane od ponad 7 dni.|Apenas arquivos .tmp locais sem uso há mais de 7 dias.|로컬 임시 폴더에서 7일 넘게 사용하지 않은 .tmp 파일만 삭제합니다.|ローカル一時フォルダーで7日以上未使用の .tmp ファイルのみ。|仅删除本地临时文件夹中超过 7 天未使用的 .tmp 文件。
+Se limpia la caché de Bruma. Guardá tu trabajo antes de cerrar apps.|Clears Bruma’s cache. Save your work before closing apps.|Очищает кеш Bruma. Сохрани работу перед закрытием приложений.|Czyści pamięć podręczną Bruma. Zapisz pracę przed zamknięciem aplikacji.|Limpa o cache do Bruma. Salve o trabalho antes de fechar os apps.|Bruma 캐시를 지웁니다. 앱을 닫기 전에 작업을 저장하세요.|Bruma のキャッシュを消去します。アプリを閉じる前に保存してください。|清理 Bruma 缓存。关闭应用前请保存工作。
+Salir de Gaming|Exit Gaming|Выйти из режима|Wyłącz tryb gry|Sair do modo jogo|게임 모드 종료|ゲームモード終了|退出游戏模式
+Limpiar y activar Gaming|Clean and start Gaming|Очистить и включить игровой режим|Wyczyść i włącz tryb gry|Limpar e ativar modo jogo|정리 후 게임 모드 시작|クリーンアップしてゲームモード開始|清理并开启游戏模式
+Cerrar {0} apps y borrar {1} de temporales. ¿Continuar?|Request closing {0} apps and delete {1} of temporary files? |Закрыть приложений — {0}, удалить {1} временных файлов?|Poprosić o zamknięcie {0} aplikacji i usunąć {1} plików tymczasowych?|Solicitar fechamento de {0} apps e apagar {1} de temporários?|앱 {0}개에 종료를 요청하고 임시 파일 {1}을 삭제할까요?|アプリ {0} 件に終了を要求し、一時ファイル {1} を削除しますか？|请求关闭 {0} 个应用并删除 {1} 临时文件？
+Limpiando…|Cleaning…|Очистка…|Czyszczenie…|Limpando…|정리 중…|処理中…|清理中…
+Cerradas {0}/{1} · Temporales {2}|Closed {0}/{1} · Temp files {2}|Закрыто {0}/{1} · Файлы {2}|Zamknięto {0}/{1} · Pliki {2}|Fechados {0}/{1} · Temporários {2}|종료 {0}/{1} · 임시 파일 {2}|終了 {0}/{1} · 一時ファイル {2}|已关闭 {0}/{1} · 临时文件 {2}
+Algunas apps siguen abiertas.|Some apps are still running.|Некоторые приложения работают.|Niektóre aplikacje nadal działają.|Alguns apps ainda estão abertos.|일부 앱은 열려 있습니다.|一部のアプリは実行中です。|部分应用仍在运行。
+Todas|All|Все|Wszystkie|Todas|모두|すべて|全选
+Ninguna|None|Снять все|Żadna|Nenhuma|해제|選択解除|取消全选
+Minimizar|Minimize|Свернуть|Minimalizuj|Minimizar|최소화|最小化|最小化
+Maximizar o restaurar|Maximize or restore|Развернуть или восстановить|Maksymalizuj lub przywróć|Maximizar ou restaurar|최대화 또는 복원|最大化または元に戻す|最大化或还原
+Modo de prueba. Los cambios de esta sesión son temporales.|Preview mode. Changes are temporary.|Пробный режим. Изменения временные.|Tryb testowy. Zmiany są tymczasowe.|Modo de teste. As alterações são temporárias.|미리보기의 변경 사항은 임시로 적용됩니다.|プレビュー中の変更は一時的です。|预览模式下的更改是临时的。
+Al iniciar sesión se carga la última combinación confirmada. Mantené la carpeta de Bruma en su ubicación.|Signing in loads your last saved layout. Keep the Bruma folder in place.|При входе загружается последняя раскладка. Не перемещайте папку Bruma.|Po zalogowaniu wróci ostatni układ. Nie przenoś folderu Bruma.|O login carrega o último layout salvo. Não mova a pasta Bruma.|로그인하면 마지막 구성을 불러옵니다. Bruma 폴더를 옮기지 마세요.|ログイン時に前回の設定を復元します。Bruma フォルダーは移動しないでください。|登录时会加载上次确认的布局。请勿移动 Bruma 文件夹。
+Abrí Bruma.exe otra vez o hacé clic derecho en la cabecera de Notas, la isla, el reloj o la barra y elegí «Abrir Bruma». Para salir usá Ctrl + Alt + F11.|Run Bruma.exe again or right-click Notes, the island, clock or taskbar and choose Open Bruma. Press Ctrl + Alt + F11 to exit.|Откройте Bruma.exe или щёлкните правой кнопкой по заметкам, островку, часам или панели и выберите «Открыть Bruma». Выход — Ctrl + Alt + F11.|Uruchom Bruma.exe lub kliknij prawym przyciskiem notatki, wyspę, zegar lub pasek i wybierz Otwórz Bruma. Wyjdź przez Ctrl + Alt + F11.|Abra Bruma.exe ou clique com o botão direito nas notas, ilha, relógio ou barra e escolha Abrir Bruma. Use Ctrl + Alt + F11 para sair.|Bruma.exe를 다시 실행하거나 메모, 아일랜드, 시계 또는 작업 표시줄을 우클릭해 Bruma를 여세요. 종료는 Ctrl + Alt + F11입니다.|Bruma.exe を開くか、メモ、アイランド、時計、タスクバーを右クリックして Bruma を開きます。終了は Ctrl + Alt + F11 です。|重新打开 Bruma.exe，或右键点击便笺、灵动岛、时钟或任务栏，选择打开 Bruma。按 Ctrl + Alt + F11 退出。
+Tocá una vez para un gesto o varias veces para encadenar el baile.|Tap once for a move. Keep tapping to dance.|Нажмите один раз для жеста или несколько для танца.|Kliknij raz, aby zrobić ruch, kilka razy, aby tańczyć.|Toque uma vez para um gesto ou várias para dançar.|한 번 눌러 동작을 하고 여러 번 눌러 춤을 춰요.|1回でポーズ、連打でダンス。|点击一次做动作，连续点击跳舞。
+Idioma del teclado|Keyboard language|Язык ввода|Język klawiatury|Idioma do teclado|입력 언어|入力言語|输入语言
+Estado de red|Network status|Состояние сети|Stan sieci|Status da rede|네트워크 상태|ネットワークの状態|网络状态
+Batería si está disponible|Battery if available|Батарея, если доступна|Bateria, gdy dostępna|Bateria se disponível|배터리 정보 표시|バッテリーがあれば表示|电量可用时显示
+Segundos en el reloj|Clock seconds|Секунды на часах|Sekundy na zegarze|Segundos no relógio|시계에 초 표시|秒を表示|显示秒数
+Mostrar escritorio en la esquina|Show desktop corner|Показать рабочий стол в углу|Pokaż pulpit w rogu|Mostrar área de trabalho no canto|모서리에서 바탕 화면 보기|隅でデスクトップを表示|在角落显示桌面
+Resaltar avisos de aplicaciones|Highlight app alerts|Подсветка уведомлений|Wyróżniaj alerty aplikacji|Destacar avisos de apps|앱 알림 강조|アプリ通知を強調|突出显示应用通知
+Archivos recientes|Recent files|Недавние файлы|Ostatnie pliki|Arquivos recentes|최근 파일|最近のファイル|最近的文件
+Arrastrá el título en la vista previa|Drag the title in the preview|Перетащите заголовок|Przeciągnij tytuł w podglądzie|Arraste o título na prévia|미리보기에서 제목 드래그|プレビューの見出しをドラッグ|拖动预览中的标题
+Clic en el indicador de la barra|Click the taskbar indicator|Нажмите значок на панели|Kliknij wskaźnik na pasku|Clique no indicador da barra|작업 표시줄 아이콘 클릭|タスクバーの表示をクリック|点击任务栏指示器
+Pasá el mouse por la isla y hacé clic|Hover over the island and click|Наведите на островок и нажмите|Najedź na wyspę i kliknij|Passe pela ilha e clique|아일랜드 위에 마우스를 놓고 클릭|アイランドに合わせてクリック|悬停在灵动岛上并点击
+Sensores adicionales de LibreHardwareMonitor|Additional LibreHardwareMonitor sensors|Доп. датчики LibreHardwareMonitor|Czujniki LibreHardwareMonitor|Sensores extras do LibreHardwareMonitor|LibreHardwareMonitor 추가 센서|LibreHardwareMonitor の追加センサー|LibreHardwareMonitor 额外传感器
+Avisar al 20 % y al 10 % de batería|Notify at 20% and 10% battery|Уведомлять при 20% и 10% заряда|Ostrzegaj przy 20% i 10% baterii|Avisar com 20% e 10% de bateria|배터리 20%, 10% 알림|残量20%と10%で通知|电量为 20% 和 10% 时提醒
+Pasá el mouse por «Usado hoy» para ver las categorías. Hacé clic para fijarlas.|Hover over today's usage for categories. Click to pin them.|Наведите на трафик за сегодня, чтобы увидеть категории. Нажмите для закрепления.|Najedź na dzisiejsze zużycie, by zobaczyć kategorie. Kliknij, by je przypiąć.|Passe o mouse sobre o uso diário para ver categorias. Clique para fixar.|오늘 사용량에 마우스를 올려 분류를 보고 클릭해 고정하세요.|今日の使用量にカーソルを合わせると分類が表示されます。クリックで固定。|悬停在今日用量上查看分类，点击固定。
+Desglose de Chrome y Edge|Chrome and Edge breakdown|Статистика Chrome и Edge|Podział dla Chrome i Edge|Detalhes do Chrome e Edge|Chrome 및 Edge 내역|Chrome と Edge の内訳|Chrome 和 Edge 明细
+Consumo de red|Data usage|Трафик|Zużycie danych|Uso de rede|데이터 사용량|データ使用量|流量使用情况
+Entendido|Got it|Понятно|Rozumiem|Entendi|확인|了解|知道了
+Usá seis dígitos hexadecimales.|Use six hex digits.|Введите 6 цифр HEX.|Podaj 6 cyfr HEX.|Use seis dígitos HEX.|16진수 6자리를 입력하세요.|16進数6桁を入力。|输入六位十六进制数。
+Abrir paleta de Windows|Windows color picker|Палитра Windows|Paleta Windows|Paleta do Windows|Windows 색 선택|Windows の色選択|Windows 调色板
+Usar color|Apply color|Применить|Użyj koloru|Usar cor|색 적용|色を適用|应用颜色
+Duración del temporizador|Timer length|Длительность таймера|Czas minutnika|Duração do timer|타이머 길이|タイマーの長さ|计时器时长
+Indicá minutos y segundos, desde 00:01 hasta 180:00.|Enter minutes and seconds from 00:01 to 180:00.|От 00:01 до 180:00 в минутах и секундах.|Podaj minuty i sekundy od 00:01 do 180:00.|Minutos e segundos de 00:01 a 180:00.|분과 초를 00:01부터 180:00까지 입력하세요.|00:01～180:00 の範囲で分と秒を入力。|按分和秒输入 00:01 到 180:00 的时间。
+Usar tiempo|Set time|Установить|Ustaw czas|Usar tempo|시간 설정|時間を設定|设置时间
+Arrastrá la cabecera para mover la nota. Los cambios de la vista previa se guardan al confirmar.|Drag the header to move your note. Confirm the preview to save changes.|Перетащите заголовок заметки. Подтвердите просмотр для сохранения.|Przeciągnij nagłówek notatki. Zatwierdź podgląd, by zapisać zmiany.|Arraste o cabeçalho para mover a nota. Confirme a prévia para salvar.|메모 제목을 끌어 이동하세요. 미리보기를 확정하면 저장됩니다.|見出しをドラッグしてメモを移動。確認すると保存されます。|拖动标题移动便笺。确认预览即可保存。
+Cabeza y cuello|Head and neck|Голова и шея|Głowa i szyja|Cabeça e pescoço|머리와 목|頭と首|头部和颈部
+Conjuntos|Sets|Наборы|Zestawy|Conjuntos|세트|セット|套装
+Comida × 4|Food × 4|Еда × 4|Jedzenie × 4|Comida × 4|먹이 × 4|ごはん × 4|食物 × 4
+Común|Common|Обычный|Zwykłe|Comum|일반|ノーマル|普通
+Especial|Special|Особый|Specjalne|Especial|특별|スペシャル|特别
+Estelar|Stellar|Звёздный|Gwiezdne|Estelar|별빛|スター|星光
+Completá el baño|Finish a bath|Завершите купание|Ukończ kąpiel|Complete o banho|목욕 완료하기|お風呂を完了|完成洗澡
+Dale de comer 5 veces|Feed your pet 5 times|Покормите 5 раз|Nakarm 5 razy|Alimente 5 vezes|5번 먹이 주기|5回ごはんをあげる|喂食 5 次
+Jugá en los 3 destinos|Play in all 3 places|Поиграйте во всех 3 местах|Zagraj w 3 miejscach|Brinque nos 3 lugares|세 장소에서 놀기|3か所すべてで遊ぶ|在 3 个地点玩耍
+Conseguí un conjunto|Collect a full set|Получите комплект|Zdobądź zestaw|Consiga um conjunto|세트 모으기|セットを入手|获得一套服装
+Despertalo con café o alarma|Wake your pet with coffee or an alarm|Разбудите кофе или будильником|Obudź kawą lub alarmem|Acorde com café ou alarme|커피나 알람으로 깨우기|コーヒーかアラームで起こす|用咖啡或闹钟叫醒
+Como nuevo|Squeaky clean|Чистюля|Czyścioszek|Cheirinho bom|뽀송뽀송|ぴかぴか|干干净净
+Buen provecho|Bon appétit|Приятного аппетита|Smacznego|Bom apetite|맛있게 먹어|いただきます|好胃口
+Tres paisajes|Three landscapes|Три пейзажа|Trzy krajobrazy|Três paisagens|세 풍경|3つの景色|三处风景
+De punta en blanco|Dressed up|С иголочки|Szykownie|Na moda|멋쟁이|おめかし|盛装打扮
+¡Arriba!|Rise and shine!|Подъём!|Pobudka!|Acorda!|일어나!|おはよう！|起床啦！
+Cien mil huellas|100K paw prints|100 тыс. следов|100 tys. śladów|100 mil pegadas|발자국 10만|10万の足跡|十万枚脚印
+Un millón de huellas|1M paw prints|1 млн следов|Milion śladów|1 milhão de pegadas|발자국 100만|100万の足跡|百万枚脚印
+Diez millones de huellas|10M paw prints|10 млн следов|10 milionów śladów|10 milhões de pegadas|발자국 1000만|1000万の足跡|千万枚脚印
+100.000 · 5 sobres y 1 pack|100K · 5 packs + 1 meal kit|100 тыс. · 5 наборов + 1 паёк|100 tys. · 5 paczek + 1 posiłek|100 mil · 5 pacotes + 1 refeição|10만 · 5팩 + 식사 1세트|10万 · 5パックと食事1セット|10万 · 5 包和 1 份餐盒
+1.000.000 · 15 sobres y 3 packs|1M · 15 packs + 3 meal kits|1 млн · 15 наборов + 3 пайка|1 mln · 15 paczek + 3 posiłki|1 milhão · 15 pacotes + 3 refeições|100만 · 15팩 + 식사 3세트|100万 · 15パックと食事3セット|100万 · 15 包和 3 份餐盒
+10.000.000 · 50 sobres y 10 packs|10M · 50 packs + 10 meal kits|10 млн · 50 наборов + 10 пайков|10 mln · 50 paczek + 10 posiłków|10 milhões · 50 pacotes + 10 refeições|1000만 · 50팩 + 식사 10세트|1000万 · 50パックと食事10セット|1000万 · 50 包和 10 份餐盒
+Cambiar paisaje|Change scenery|Сменить пейзаж|Zmień scenerię|Mudar paisagem|배경 바꾸기|景色を変更|更换风景
+Usás 1 pack. La comida se guarda para más tarde.|Use 1 meal kit to stock up for later.|1 паёк пополнит запасы на потом.|Zużywasz 1 zestaw. Jedzenie trafi do zapasów.|Use 1 kit e guarde a comida para depois.|식사 1세트를 사용해 먹이를 저장해요.|食事1セットを使って保存します。|消耗 1 份餐盒，食物存入储藏室。
+Un segundito…|Just a second…|Секундочку…|Chwileczkę…|Um segundo…|잠시만요…|ちょっと待ってね…|稍等一下…
+¡Pancita llena!|All full!|Сыт по горло!|Pełny brzuszek!|Barriguinha cheia!|배불러요!|おなかいっぱい！|吃饱啦！
+Conseguí más comida escribiendo o en sobres|Type or open packs for more food|Печатайте или открывайте наборы для еды|Pisz lub otwieraj paczki po jedzenie|Digite ou abra pacotes para obter comida|타이핑하거나 팩을 열어 먹이를 얻어요|入力やパックでごはんを入手|打字或开包获取更多食物
+Despertar|Wake up|Разбудить|Obudź|Acordar|깨우기|起こす|叫醒
+¡Suave y con olorcito a limpio!|Soft and fresh!|Чисто и мягко!|Miękko i świeżo!|Macio e cheiroso!|보송보송!|ふわふわ、いい香り！|香喷喷，软乎乎！
+Esperá a que vuelva|Wait for your pet to return|Дождитесь возвращения|Poczekaj, aż wróci|Espere voltar|돌아올 때까지 기다려요|戻るまで待ってね|等宠物回来
+Tu mascota|Your pet|Ваш питомец|Twój pupil|Seu pet|내 펫|あなたのペット|你的宠物
+Tocá para quitar|Tap to remove|Нажмите, чтобы снять|Kliknij, aby zdjąć|Toque para remover|눌러 해제|タップして外す|点击移除
+Ya está en tu despensa|Added to your pantry|Уже в запасах|Dodano do spiżarni|Já está na despensa|저장했어요|食料庫に追加|已放入储藏室
+Conjunto completo|Full outfit|Полный комплект|Pełny zestaw|Conjunto completo|전체 세트|全身コーデ|整套服装
+¿Qué habrá adentro?|What's inside?|Что внутри?|Co w środku?|O que será?|뭐가 들었을까?|何が入ってるかな？|里面有什么？
+Sin repetidos. Las chances se ajustan a tu colección.|No duplicates. Odds adjust to your collection.|Без повторов. Шансы зависят от коллекции.|Bez powtórek. Szanse zależą od kolekcji.|Sem repetidos. As chances variam com sua coleção.|중복 없이 보유 목록에 따라 확률이 바뀌어요.|重複なし。確率は所持品に応じて変化します。|没有重复物品。概率随收藏调整。
+Ganás sobres al subir de nivel, al escribir y al hacer clic.|Earn packs by leveling up, typing or clicking.|Получайте наборы за уровни, печать и клики.|Zdobywaj paczki za poziomy, pisanie i kliknięcia.|Ganhe pacotes subindo de nível, digitando e clicando.|레벨업, 타이핑, 클릭으로 팩을 얻어요.|レベルアップや入力、クリックでパックを入手。|升级、打字或点击即可获得补充包。
+{0} % por sobre|{0}% per pack|{0}% за набор|{0}% na paczkę|{0}% por pacote|팩당 {0}%|1パック {0}%|每包 {0}%
+Solo Windows|Windows only|Только Windows|Tylko Windows|Somente Windows|Windows만|Windows のみ|仅 Windows
+Pack de comida|Meal kit|Набор еды|Zestaw jedzenia|Kit de comida|식사 세트|食事セット|餐盒
+Mostrar escritorio|Show desktop|Показать рабочий стол|Pokaż pulpit|Mostrar área de trabalho|바탕 화면 보기|デスクトップを表示|显示桌面
+Mostrar íconos ocultos|Show hidden icons|Скрытые значки|Pokaż ukryte ikony|Mostrar ícones ocultos|숨겨진 아이콘 표시|隠れているアイコンを表示|显示隐藏图标
+Más aplicaciones|More apps|Другие приложения|Więcej aplikacji|Mais aplicativos|앱 더 보기|その他のアプリ|更多应用
+Nueva nota|New note|Новая заметка|Nowa notatka|Nova nota|새 메모|新しいメモ|新建便笺
+Mis notas|My notes|Мои заметки|Moje notatki|Minhas notas|내 메모|マイメモ|我的便笺
+Monitor de rendimiento|Performance monitor|Монитор ресурсов|Monitor wydajności|Monitor de desempenho|성능 모니터|パフォーマンスモニター|性能监视器
+Baterías Bluetooth|Bluetooth batteries|Заряд Bluetooth|Baterie Bluetooth|Baterias Bluetooth|Bluetooth 배터리|Bluetooth バッテリー|蓝牙电量
+Silenciar o activar sonido|Mute or unmute|Выключить или включить звук|Wycisz lub włącz dźwięk|Ativar ou silenciar|음소거 전환|ミュート切替|切换静音
+Sonido y configuración rápida|Sound and quick settings|Звук и быстрые настройки|Dźwięk i szybkie ustawienia|Som e ajustes rápidos|소리 및 빠른 설정|サウンドとクイック設定|声音和快速设置
+Red e Internet|Network & internet|Сеть и Интернет|Sieć i Internet|Rede e Internet|네트워크 및 인터넷|ネットワークとインターネット|网络和 Internet
+Configuración de sonido|Sound settings|Параметры звука|Ustawienia dźwięku|Configurações de som|소리 설정|サウンド設定|声音设置
+Abrir el mezclador de volumen|Open volume mixer|Микшер громкости|Otwórz mikser głośności|Abrir mixer de volume|볼륨 믹서 열기|音量ミキサーを開く|打开音量合成器
+Administrador de tareas|Task Manager|Диспетчер задач|Menedżer zadań|Gerenciador de Tarefas|작업 관리자|タスク マネージャー|任务管理器
+Ajustar fecha y hora|Adjust date and time|Настроить дату и время|Ustaw datę i godzinę|Ajustar data e hora|날짜 및 시간 조정|日時を調整|调整日期和时间
+Calendario y notificaciones|Calendar and notifications|Календарь и уведомления|Kalendarz i powiadomienia|Calendário e notificações|달력 및 알림|カレンダーと通知|日历和通知
+Configuración de notificaciones|Notification settings|Параметры уведомлений|Ustawienia powiadomień|Configurações de notificações|알림 설정|通知設定|通知设置
+Anclar aplicación…|Pin app…|Закрепить приложение…|Przypnij aplikację…|Fixar aplicativo…|앱 고정…|アプリをピン留め…|固定应用…
+Aplicaciones instaladas|Installed apps|Установленные приложения|Zainstalowane aplikacje|Aplicativos instalados|설치된 앱|インストール済みアプリ|已安装的应用
+Bluetooth y dispositivos|Bluetooth & devices|Bluetooth и устройства|Bluetooth i urządzenia|Bluetooth e dispositivos|Bluetooth 및 장치|Bluetooth とデバイス|蓝牙和设备
+Cerrar todas las ventanas|Close all windows|Закрыть все окна|Zamknij wszystkie okna|Fechar todas as janelas|모든 창 닫기|すべてのウィンドウを閉じる|关闭所有窗口
+Cerrar ventana|Close window|Закрыть окно|Zamknij okno|Fechar janela|창 닫기|ウィンドウを閉じる|关闭窗口
+Clima real · Actualizar|Refresh live weather|Обновить погоду|Odśwież pogodę|Atualizar clima|날씨 새로 고침|実際の天気を更新|刷新实时天气
+Probar todos los climas|Preview weather effects|Просмотр эффектов погоды|Podgląd efektów pogody|Testar efeitos do clima|날씨 효과 미리보기|天気の効果を試す|预览天气效果
+Datos de Open-Meteo ↗|Open-Meteo data ↗|Данные Open-Meteo ↗|Dane Open-Meteo ↗|Dados do Open-Meteo ↗|Open-Meteo 데이터 ↗|Open-Meteo データ ↗|Open-Meteo 数据 ↗
+Configuración de la barra|Taskbar settings|Параметры панели задач|Ustawienia paska zadań|Configurações da barra|작업 표시줄 설정|タスクバーの設定|任务栏设置
+Configuración de la barra de Windows|Windows taskbar settings|Панель задач Windows|Pasek zadań Windows|Barra do Windows|Windows 작업 표시줄 설정|Windows タスクバーの設定|Windows 任务栏设置
+Personalizar Bruma…|Customize Bruma…|Настроить Bruma…|Dostosuj Bruma…|Personalizar Bruma…|Bruma 맞춤 설정…|Bruma をカスタマイズ…|自定义 Bruma…
+Conexión de red|Network connection|Сетевое подключение|Połączenie sieciowe|Conexão de rede|네트워크 연결|ネットワーク接続|网络连接
+Alinear a la izquierda|Align left|Слева|Wyrównaj do lewej|Alinhar à esquerda|왼쪽 정렬|左揃え|左对齐
+Resaltar apps que piden atención|Highlight apps that need attention|Подсвечивать приложения|Wyróżniaj powiadomienia aplikacji|Destacar apps com avisos|주의가 필요한 앱 강조|注意が必要なアプリを強調|突出显示需要关注的应用
+Mostrar archivos recientes|Show recent files|Показывать последние файлы|Pokaż ostatnie pliki|Mostrar arquivos recentes|최근 파일 표시|最近のファイルを表示|显示最近文件
+Elegir color|Choose color|Выбор цвета|Wybierz kolor|Escolher cor|색 선택|色を選択|选择颜色
+Widgets|Widgets|Виджеты|Widżety|Widgets|위젯|ウィジェット|小组件
+Widget|Widget|Виджет|Widżet|Widget|위젯|ウィジェット|小组件
+Volumen|Volume|Громкость|Głośność|Volume|볼륨|音量|音量
+Brillo|Brightness|Яркость|Jasność|Brilho|밝기|明るさ|亮度
+Descarga|Download|Загрузка|Pobieranie|Download|다운로드|ダウンロード|下载
+Subida|Upload|Отдача|Wysyłanie|Upload|업로드|アップロード|上传
+Usado hoy|Used today|За сегодня|Zużycie dzisiaj|Usado hoje|오늘 사용량|今日の使用量|今日用量
+Usado|Used|Использовано|Wykorzystano|Usado|사용량|使用済み|已用
+Descargas|Downloads|Загрузки|Pobrane|Downloads|다운로드|ダウンロード|下载
+Sin clasificar|Unclassified|Без категории|Inne|Sem categoria|미분류|未分類|未分类
+Probar velocidad|Test speed|Проверить скорость|Test prędkości|Testar velocidade|속도 테스트|速度テスト|测速
+Conectado|Connected|Подключено|Połączono|Conectado|연결됨|接続済み|已连接
+Desconectado|Disconnected|Отключено|Rozłączono|Desconectado|연결 해제됨|未接続|未连接
+Disponible|Available|Доступно|Dostępne|Disponível|사용 가능|利用可能|可用
+Memoria|Memory|Память|Pamięć|Memória|메모리|メモリ|内存
+Disco|Disk|Диск|Dysk|Disco|디스크|ディスク|磁盘
+Brote de menta|Mint sprout|Мята|Mięta|Brotinho|민트 새싹|ミントの芽|薄荷芽
+Moño de fresa|Berry bow|Бант с ягодой|Kokarda|Laço de morango|딸기 리본|いちごリボン|草莓蝴蝶结
+Patito|Duckling|Утёнок|Kaczuszka|Patinho|아기 오리|アヒル|小鸭
+Boina de ciruela|Plum beret|Берет сливы|Śliwkowy beret|Boina ameixa|자두 베레모|プラムベレー|梅子贝雷帽
+Auriculares|Headphones|Наушники|Słuchawki|Fones|헤드폰|ヘッドホン|耳机
+Corona de miel|Honey crown|Медовая корона|Miodowa korona|Coroa de mel|꿀 왕관|はちみつの冠|蜂蜜王冠
+Sombrero lunar|Moon hat|Шляпа луны|Księżyc|Chapéu lunar|달 모자|月の帽子|月亮帽
+Margarita|Daisy|Ромашка|Stokrotka|Margarida|데이지|デイジー|雏菊
+Aureola|Halo|Нимб|Aureola|Auréola|후광|天使の輪|光环
+Bufanda de mar|Sea scarf|Морской шарф|Morski szal|Cachecol azul|바다 목도리|海のマフラー|海洋围巾
+Moño de coral|Coral bow|Коралловый бант|Koralowa kokarda|Laço coral|산호 리본|珊瑚リボン|珊瑚蝴蝶结
+Pañuelo lila|Lilac scarf|Сиреневый платок|Liliowa apaszka|Lenço lilás|라일락 스카프|ライラックのスカーフ|丁香方巾
+Cascabel|Jingle bell|Бубенчик|Dzwonek|Guizo|방울|鈴|铃铛
+Taza de cacao|Hot cocoa|Какао|Kakao|Chocolate quente|코코아|ココア|热可可
+Suculenta|Succulent|Суккулент|Sukulent|Suculenta|다육이|多肉植物|多肉
+Fantasmin|Little ghost|Привидение|Duszek|Fantasminha|꼬마 유령|おばけ|小幽灵
+Pollito|Chick|Цыплёнок|Kurczaczek|Pintinho|병아리|ひよこ|小鸡
+Luna dormida|Sleepy moon|Сонная луна|Śpiący księżyc|Lua sonolenta|잠든 달|眠る月|睡月
+Gorro de dormir|Nightcap|Ночной колпак|Szlafmyca|Gorro de dormir|수면 모자|ナイトキャップ|睡帽
+Cerecitas|Cherries|Вишенки|Wisienki|Cerejinhas|체리|さくらんぼ|小樱桃
+Piluso de limón|Lemon bucket hat|Панама с лимоном|Cytrynowy kapelusz|Chapéu limão|레몬 버킷햇|レモンハット|柠檬渔夫帽
+Boina marinera|Sailor cap|Бескозырка|Marynarski beret|Boina de marinheiro|선원 모자|水兵帽|水手帽
+Medalla de sol|Sun medal|Медаль солнца|Medal słońca|Medalha solar|태양 메달|太陽のメダル|太阳勋章
+Capa de viajero|Travel cloak|Плащ путника|Peleryna|Capa de viagem|여행 망토|旅人のマント|旅行斗篷
+Osito de felpa|Teddy bear|Плюшевый мишка|Pluszowy miś|Ursinho|곰 인형|テディベア|泰迪熊
+Farol de papel|Paper lantern|Фонарик|Lampion|Lanterna|종이등|ちょうちん|纸灯笼
+Pijama de luna|Moon pajamas|Лунная пижама|Piżama księżycowa|Pijama de lua|달 잠옷|月のパジャマ|月亮睡衣
+Pijama de fresas|Berry pajamas|Пижама с ягодами|Piżama truskawkowa|Pijama de morango|딸기 잠옷|いちごパジャマ|草莓睡衣
+Pijama de nubes|Cloud pajamas|Пижама с облаками|Piżama w chmury|Pijama de nuvens|구름 잠옷|雲のパジャマ|云朵睡衣
+Piloto amarillo|Yellow raincoat|Жёлтый плащ|Żółty płaszcz|Capa amarela|노란 우비|黄色のレインコート|黄色雨衣
+Traje marinero|Sailor suit|Матроска|Strój marynarza|Marinheiro|선원복|水兵服|水手服
+Jersey de pino|Pine sweater|Свитер с елью|Leśny sweter|Suéter de pinho|소나무 니트|もみの木ニット|松树毛衣
+Nube · Conejita|Nube · Bunny|Nube · Крольчонок|Nube · Królik|Nube · Coelha|Nube · 토끼|Nube · うさぎ|Nube · 兔子
+Miel · Osito|Miel · Bear|Miel · Медвежонок|Miel · Miś|Miel · Ursinho|Miel · 곰|Miel · くま|Miel · 小熊
+Nori · Calicó|Nori · Calico|Nori · Кошка|Nori · Kotka|Nori · Tricolor|Nori · 삼색이|Nori · 三毛猫|Nori · 三花猫
+Chispa · Zorrito|Chispa · Fox|Chispa · Лисёнок|Chispa · Lisek|Chispa · Raposa|Chispa · 여우|Chispa · きつね|Chispa · 狐狸
+Pastel de cereza|Cherry cake|Вишнёвый торт|Tort wiśniowy|Bolo de cereja|체리 케이크|さくらんぼケーキ|樱桃蛋糕
+Ranita de lluvia|Rain frog|Лягушонок|Żabka|Sapinho|청개구리|雨がえる|小雨蛙
+Miel de abeja|Honeybee|Пчёлка|Pszczółka|Abelhinha|꿀벌|みつばち|小蜜蜂
+Noche de magia|Magic night|Ночь чудес|Magiczna noc|Noite mágica|마법의 밤|魔法の夜|魔法之夜
+Pipo · Pingüino|Pipo · Penguin|Pipo · Пингвин|Pipo · Pingwin|Pipo · Pinguim|Pipo · 펭귄|Pipo · ペンギン|Pipo · 企鹅
+Lila · Ajolote|Lila · Axolotl|Lila · Аксолотль|Lila · Aksolotl|Lila · Axolote|Lila · 아홀로틀|Lila · ウーパールーパー|Lila · 蝾螈
+Bibi · Abejita|Bibi · Bee|Bibi · Пчела|Bibi · Pszczoła|Bibi · Abelha|Bibi · 벌|Bibi · はち|Bibi · 蜜蜂
+Mora · Caracol|Mora · Snail|Mora · Улитка|Mora · Ślimak|Mora · Caracol|Mora · 달팽이|Mora · かたつむり|Mora · 蜗牛
+Gorro de durazno|Peach cap|Персиковая шапка|Czapka brzoskwiniowa|Gorro pêssego|복숭아 모자|桃の帽子|桃子帽
+Boinita de nube|Cloud beret|Облачный берет|Beret chmurka|Boina nuvem|구름 베레모|雲のベレー|云朵贝雷帽
+Clavel de té|Tea carnation|Гвоздика|Goździk|Cravo|카네이션|カーネーション|康乃馨
+Mariposa azul|Blue butterfly|Синяя бабочка|Niebieski motyl|Borboleta azul|파란 나비|青い蝶|蓝蝴蝶
+Lacito de miel|Honey bow|Медовый бант|Miodowa kokardka|Laço de mel|꿀 리본|はちみつリボン|蜂蜜丝带
+Bufanda de mora|Berry scarf|Ежевичный шарф|Jagodowy szal|Cachecol de amora|베리 목도리|ベリーマフラー|莓果围巾
+Jardinero azul|Blue overalls|Синий комбинезон|Niebieskie ogrodniczki|Jardineira azul|파란 멜빵바지|青いオーバーオール|蓝色背带裤
+Vestido rosa|Pink dress|Розовое платье|Różowa sukienka|Vestido rosa|분홍 원피스|ピンクのドレス|粉色连衣裙
+Cárdigan limón|Lemon cardigan|Лимонный кардиган|Cytrynowy kardigan|Cardigã limão|레몬 카디건|レモンカーディガン|柠檬开衫
+Peto de hojas|Leaf overalls|Листья|Listki|Jardineira folhas|나뭇잎 멜빵바지|葉のつなぎ|树叶背带裤
+Camiseta mar|Ocean tee|Морская футболка|Morska koszulka|Camiseta mar|바다 티셔츠|海のシャツ|海洋短袖
+Pijama de osos|Bear pajamas|Мишки|Piżama w misie|Pijama de ursos|곰 잠옷|くまパジャマ|小熊睡衣
+Suéter de fresas|Berry sweater|Ягодный свитер|Sweter w truskawki|Suéter de morango|딸기 니트|いちごニット|草莓毛衣
+Vestido de tul|Tulle dress|Платье из фатина|Tiulowa sukienka|Vestido de tule|튤 드레스|チュールドレス|薄纱裙
+Chaqueta varsity|Varsity jacket|Куртка колледжа|Kurtka varsity|Jaqueta varsity|야구 점퍼|スタジャン|棒球夹克
+Piloto de rana|Frog raincoat|Плащ-лягушка|Żabi płaszcz|Capa de sapo|개구리 우비|かえるのレインコート|青蛙雨衣
+Kimono sakura|Sakura kimono|Кимоно сакура|Kimono sakura|Quimono sakura|벚꽃 기모노|桜の着物|樱花和服
+Blusa de encaje|Lace blouse|Кружевная блузка|Koronkowa bluzka|Blusa de renda|레이스 블라우스|レースブラウス|蕾丝衬衫
+Ejemplo|Sample|Пример|Przykład|Exemplo|예시|例|示例
+Prueba de las 10:24|Test at 10:24|Тест в 10:24|Test o 10:24|Teste das 10:24|10:24 테스트|10:24 のテスト|10:24 测试
+Consultando la red…|Checking the network…|Проверка сети…|Sprawdzanie sieci…|Verificando a rede…|네트워크 확인 중…|ネットワークを確認中…|正在检查网络…
+Sin prueba|No test yet|Нет теста|Brak testu|Sem teste|테스트 없음|未測定|尚未测试
+Hacer test|Test speed|Измерить|Testuj|Testar|측정|速度テスト|测速
+Iniciar test|Start test|Начать тест|Zacznij test|Iniciar teste|테스트 시작|テスト開始|开始测试
+Repetir test|Test again|Повторить|Powtórz|Repetir|다시 측정|再測定|再次测试
+Hasta 16 MB por prueba|Up to 16 MB per test|До 16 МБ на тест|Do 16 MB na test|Até 16 MB por teste|테스트당 최대 16 MB|1回最大16 MB|每次最多 16 MB
+Leyendo…|Reading…|Чтение…|Odczyt…|Lendo…|읽는 중…|読み込み中…|读取中…
+Sin sensor|No sensor|Нет датчика|Brak czujnika|Sem sensor|센서 없음|センサーなし|无传感器
+libres|free|свободно|wolne|livres|남음|空き|可用
+{0} conectados|{0} connected|Подключено {0}|Połączono {0}|Conectados {0}|{0}개 연결됨|{0} 台接続中|已连接 {0} 台
+Datos de ejemplo|Sample data|Пример данных|Dane testowe|Dados de exemplo|예시 데이터|サンプルデータ|示例数据
+¡Qué bien huele!|So fresh!|Как пахнет!|Ale pachnie!|Que cheirinho!|좋은 향기!|いい香り！|真香！

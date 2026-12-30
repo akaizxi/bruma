@@ -1,0 +1,64 @@
+﻿<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            Width="350" TextElement.Foreground="#ADE0FF" UseLayoutRounding="True"
+            SnapsToDevicePixels="True"
+            TextElement.FontFamily="Segoe UI Light"
+            TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="Grayscale">
+  <StackPanel.Resources>
+    <Style TargetType="TextBlock">
+      <Setter Property="HorizontalAlignment" Value="Right"/>
+      <Setter Property="TextAlignment" Value="Right"/>
+      <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+      <Setter Property="TextWrapping" Value="NoWrap"/>
+      <Setter Property="Background" Value="#01000000"/>
+      <Setter Property="Padding" Value="3,0"/>
+    </Style>
+    <Style TargetType="Image">
+      <Setter Property="Stretch" Value="UniformToFill"/>
+      <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality"/>
+      <Setter Property="SnapsToDevicePixels" Value="True"/>
+    </Style>
+    <DataTemplate x:Key="Nota">
+      <Border Background="#56203955" BorderBrush="#40FFFFFF" BorderThickness="1">
+        <Path Stroke="#E5F6FF" StrokeThickness="1.7" StrokeLineJoin="Round"
+              HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="None"
+              Data="M10,27 L10,6 29,1 29,22 M10,11 L29,6
+                    M10,27 A5,3.7 -20 1 1 0,30 A5,3.7 -20 1 1 10,27
+                    M29,22 A5,3.7 -20 1 1 19,25 A5,3.7 -20 1 1 29,22"/>
+      </Border>
+    </DataTemplate>
+  </StackPanel.Resources>
+  <StackPanel Margin="5,1,5,8">
+    <TextBlock x:Name="Hora" FontSize="40" Opacity="0.80" Text="01:38"></TextBlock>
+    <StackPanel x:Name="Reproduccion" Visibility="Collapsed">
+      <Border HorizontalAlignment="Right" Padding="3" Background="#421A507E" Margin="0,0,3,2">
+      <Grid x:Name="Cuadro" Width="78" Height="78" HorizontalAlignment="Right"
+            UseLayoutRounding="False" ClipToBounds="True" Background="#01000000">
+        <Grid x:Name="Saliente" Panel.ZIndex="1" IsHitTestVisible="False" Opacity="0">
+          <ContentControl x:Name="NotaAnterior" ContentTemplate="{StaticResource Nota}"
+                          HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+          <Image x:Name="Anterior"/>
+        </Grid>
+        <Grid x:Name="Entrante">
+          <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
+          <ContentControl x:Name="SinPortada" ContentTemplate="{StaticResource Nota}"
+                          HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+          <Image x:Name="Portada"/>
+        </Grid>
+      </Grid>
+      </Border>
+      <Grid x:Name="Textos" ClipToBounds="True">
+        <StackPanel x:Name="TextoAnterior" Opacity="0" IsHitTestVisible="False">
+          <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+          <TextBlock x:Name="TituloAnterior" FontSize="32" Opacity="0.80"></TextBlock>
+          <TextBlock x:Name="ArtistaAnterior" FontSize="20" Opacity="0.95" Margin="0,-2,0,0"></TextBlock>
+        </StackPanel>
+        <StackPanel x:Name="TextoNuevo">
+          <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+          <TextBlock x:Name="Titulo" FontSize="32" Opacity="0.80"></TextBlock>
+          <TextBlock x:Name="Artista" FontSize="20" Opacity="0.95" Margin="0,-2,0,0"></TextBlock>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </StackPanel>
+</StackPanel>
