@@ -2,15 +2,11 @@
   <img src="docs/bruma.png" width="80" height="80" alt="" />
   <h1>Bruma</h1>
   <p>A taskbar, media island and desktop pet for Windows 11</p>
+  <p><a href="CHANGELOG.md">3.7.1</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
   <p>
-    <a href="https://github.com/akaizxi/bruma/releases/tag/v3.7.0"><img alt="Bruma 3.7.0" src="https://img.shields.io/badge/Bruma-3.7.0-28738f" /></a>
-    <img alt="Windows 11 x64" src="https://img.shields.io/badge/Windows_11-x64-23538e" />
-    <a href="LICENSE"><img alt="GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-445269" /></a>
-  </p>
-  <p>
-    <strong><a href="https://github.com/akaizxi/bruma/releases/download/v3.7.0/Bruma-3.7.0-win-x64.zip">Download Bruma for Windows x64 (portable ZIP)</a></strong>
-    &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/download/v3.7.0/SHA256SUMS.txt">SHA-256</a>
-    &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/tag/v3.7.0">Release notes</a>
+    <strong><a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip">Download Bruma for Windows x64 (portable ZIP)</a></strong>
+    &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/SHA256SUMS.txt">SHA-256</a>
+    &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/tag/v3.7.1">Release notes</a>
   </p>
   <p>
     <strong>English</strong> · <a href="README.es.md">Español</a> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
@@ -23,15 +19,15 @@ Keep the Windows taskbar and add a pet, or turn on the Bruma taskbar, media cloc
 
 ## Run Bruma
 
-1. Download the [portable ZIP](https://github.com/akaizxi/bruma/releases/download/v3.7.0/Bruma-3.7.0-win-x64.zip) for Windows 11 x64 with .NET Framework 4.8. GitHub’s **Code → Download ZIP** option gives you the source files.
+1. Download the [portable ZIP](https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip) for Windows 11 x64 with .NET Framework 4.8. GitHub’s **Code → Download ZIP** option gives you the source files.
 2. Extract the entire folder and run `Bruma.exe`. The portable build is unsigned.
 3. Pick a language from **EN**, enable the components you want, then select **Preview** and **Confirm**.
 
-Open Bruma again from the tray. Use **Ctrl + Alt + F11** or `Restaurar.cmd` to exit and restore the Windows taskbar.
+Open Bruma again from the tray. If you linked a browser extension in a previous version, unlink it in the old folder before moving Bruma. Follow the [browser setup](browser/README.txt) to reconnect. Use **Ctrl + Alt + F11** or `Restore.cmd` to exit and restore the Windows taskbar.
 
 ## Set up your desktop
 
-- **Taskbar** groups windows by app on your primary monitor. Hover over an icon to pick a window and click the strip after the clock to show the desktop. [Taskbar shortcuts](Funciones-Windows-11.txt)
+- **Taskbar** groups windows by app on your primary monitor. Hover over an icon to pick a window and click the strip after the clock to show the desktop. [Taskbar shortcuts](docs/Shortcuts.txt)
 - **Island and media clock** share the active media session. Artwork quality depends on the player. Click the temperature on the taskbar for the hourly forecast when enabled.
 - **Widgets** let you keep notes, performance readings and Bluetooth battery levels in view. Devices need to report their charge to Windows.
 
@@ -53,22 +49,20 @@ Deleting old temporary files is optional and permanent. Only eligible `.tmp` fil
 
 - Settings, notes and pet progress live under `%LOCALAPPDATA%\BarraBruma`. Notes are plain text.
 - The weather panel uses [Open-Meteo](https://open-meteo.com/) with rounded coordinates. The fallback city for this build is London.
-- The network test runs on demand with Cloudflare. The optional [browser extension](Navegador/LEEME.txt) estimates traffic categories.
-- Classic Duo uses the public ntfy.sh service. See the [guide](LEEME.txt) before sharing an invitation.
+- The network test transfers data to and from Cloudflare only when you start it. The optional [browser extension](browser/README.txt) estimates traffic categories.
+- Classic Duo uses the public ntfy.sh service. See the [guide](docs/Guide.txt) before sharing an invitation.
 
 The editor includes English, Spanish, Russian, Polish, Portuguese, Korean, Japanese and Simplified Chinese. Some legacy panels and diagnostic messages still use Spanish.
 
 ## Build and test
 
-Use a Windows 11 x64 machine with the .NET Framework compiler and Windows metadata. Close any running copy first.
+From the repository root on Windows 11 x64, close any running copy and use the .NET Framework 4.8 compiler included with Windows.
 
 ```powershell
-.\Compilar.cmd prueba
-.\tests\Verificar.cmd
+.\Build.cmd
+.\Build.cmd test
 ```
 
-The build creates `Bruma.exe` at the root. Tests use isolated profiles, simulated inputs and offscreen WPF rendering. They do not close your apps or clean your temporary folder.
+The first command builds `Bruma.exe`. The second rebuilds the app and runs the tests under `tests\out` with simulated input and offscreen WPF rendering. Tests use temporary profiles and leave your apps and personal files alone.
 
-To report a problem or help with translations, see [Contributing](CONTRIBUTING.md).
-
-See the [credits](CREDITOS.txt) for Bloom and the references behind the pet. Sensor libraries have [separate notices](Librerias/TERCEROS.txt).
+[User guide](docs/Guide.txt) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/akaizxi/bruma/issues/new?template=bug_report.md)

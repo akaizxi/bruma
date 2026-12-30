@@ -1,5 +1,12 @@
 # Release notes
 
+## 3.7.1 · 2026-12-30
+
+- The portable ZIP contains the app, runtime libraries, optional browser tools and guides. Source and build tools are in the source ZIP.
+- File and folder names are now in English. Use `Build.cmd test` to build and run the tests.
+- Existing desktop settings and pet saves use the same locations. Custom artwork now goes in `Covers`. Bruma checks the previous folder when `Covers` is missing.
+- If you use browser traffic categories, unlink the old connector before switching folders. Run `browser/LinkBrowser.cmd` in the new folder to reconnect.
+
 ## 3.7.0 · 2026-12-30
 
 ### Desktop

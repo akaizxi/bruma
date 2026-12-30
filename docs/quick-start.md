@@ -1,8 +1,8 @@
-# Bruma 3.7.0 · Windows 11 x64
+# Bruma 3.7.1 · Windows 11 x64
 
 [English](../README.md) · [Español](../README.es.md) · [Русский](#ru) · [Polski](#pl) · [Português](#pt) · [한국어](#ko) · [日本語](#ja) · [简体中文](#zh)
 
-[Bruma-3.7.0-win-x64.zip](https://github.com/akaizxi/bruma/releases/download/v3.7.0/Bruma-3.7.0-win-x64.zip) · [SHA-256](https://github.com/akaizxi/bruma/releases/download/v3.7.0/SHA256SUMS.txt)
+[Bruma-3.7.1-win-x64.zip](https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip) · [SHA-256](https://github.com/akaizxi/bruma/releases/download/v3.7.1/SHA256SUMS.txt)
 
 <a name="ru"></a>
 ## Русский

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Bruma Web Usage",
+  "version": "1.0.1",
+  "description": "Estimates traffic by category on this computer. Does not store addresses, page contents or file names.",
+  "permissions": [
+    "webRequest",
+    "nativeMessaging",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "usage.js"
+  },
+  "incognito": "not_allowed"
+}

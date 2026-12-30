@@ -1,6 +1,9 @@
 /Bruma.exe
 /tests/out/
+/Covers/
 /Portadas/
+/browser/chrome.json
+/browser/edge.json
 *.pdb
 *.user
 *.suo

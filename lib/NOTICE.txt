@@ -1,0 +1,47 @@
+Bruma 3.7.1 · Distribution notices
+
+Bruma is distributed under GPL-3.0-only. See LICENSE at the root.
+Source for this build is available at
+https://github.com/akaizxi/bruma/tree/v3.7.1
+
+The WPF island includes modified layout, timer and interaction code
+adapted from little-systems/Bloom 3.11.0, GPL-3.0-only. The original files are
+src/App.tsx, src/App.css and CompactMediaPlayer.tsx. The modified files
+are in src/Island. Changes for this distribution are dated
+2026-12-30.
+
+Bundled libraries
+
+LibreHardwareMonitorLib 0.9.6 — MPL-2.0
+Source · https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/tree/3d331e3370efb858411f19511373eff65a218701
+Package · https://www.nuget.org/packages/LibreHardwareMonitorLib/0.9.6
+
+DiskInfoToolkit 1.1.2 — MPL-2.0
+Source · https://github.com/Blacktempel/DiskInfoToolkit/tree/25319eae5781e75bcf141e844ceab2afe94d40ea
+Package · https://www.nuget.org/packages/DiskInfoToolkit/1.1.2
+
+BlackSharp.Core 1.0.7 — MPL-2.0
+Source · https://github.com/Blacktempel/BlackSharp
+Package · https://www.nuget.org/packages/BlackSharp.Core/1.0.7
+
+RAMSPDToolkit-NDD 1.4.2 — MPL-2.0
+Source · https://github.com/Blacktempel/RAMSPDToolkit
+Package · https://www.nuget.org/packages/RAMSPDToolkit-NDD/1.4.2
+
+HidSharp 2.6.4 — Apache-2.0
+Package · https://www.nuget.org/packages/HidSharp/2.6.4
+The MPL-2.0 and Apache-2.0 license texts are in lib/licenses.
+The source links above refer to the corresponding library projects.
+
+Microsoft packages under the MIT license
+
+System.Buffers 4.6.1
+System.CodeDom 10.0.2
+System.Memory 4.6.3
+System.Numerics.Vectors 4.6.1
+System.Runtime.CompilerServices.Unsafe 6.1.2
+System.Security.AccessControl 6.0.0
+System.Security.Principal.Windows 5.0.0
+System.Threading.AccessControl 10.0.3
+
+See lib/licenses/MIT-Microsoft.txt and the package notices in that folder.

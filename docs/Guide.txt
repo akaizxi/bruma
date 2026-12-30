@@ -1,0 +1,80 @@
+﻿Bruma 3.7.1 · Windows 11 x64 · .NET Framework 4.8
+
+First run
+
+Extract the entire folder. Keep Bruma.exe.config, lib and browser next to
+Bruma.exe. This portable version is unsigned. Open Bruma.exe as your regular
+Windows user. Use EN in the title bar to switch language.
+
+If you are upgrading, exit the earlier build with Ctrl + Alt + F11.
+Disable its launch-at-sign-in option before moving it. If you installed
+the optional browser connector, unlink it from the old folder and follow
+browser/README.txt in the new one. Settings and pet progress stay in
+%LOCALAPPDATA%\BarraBruma. Back up that folder with Bruma closed.
+
+Choose your desktop
+
+Turn on the components you want in My desktop. Select a name to change
+its settings. Press Ctrl + Enter to preview over your windows, then choose
+Confirm to save or Esc to cancel. Preview.cmd opens a separate preview
+session. Adjusting the brightness in a preview may change the real display.
+
+The taskbar runs on the primary display. It hides the Windows taskbar
+while active. See docs/Shortcuts.txt for window previews, volume, brightness
+and drag-and-drop. To return to settings, use the tray icon. To exit and
+restore the Windows taskbar, press Ctrl + Alt + F11 or run Restore.cmd.
+
+Media, weather and widgets
+
+The island, clock and taskbar use the active Windows media session. For
+custom artwork, make a Covers folder beside Bruma.exe. Add a file named
+Artist - Title.png, .jpg or .jpeg and start the track again. When Covers
+is missing, Bruma still checks the older artwork folder.
+
+Click the temperature to see the hourly forecast. Bruma sends coordinates
+rounded to two decimal places to Open-Meteo about every 20 minutes. If
+Windows cannot provide a location, Bruma uses London. The displayed
+temperatures are rounded and the weather icons represent condition codes.
+Weather data from https://open-meteo.com/ under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Performance, Accessories and Network can run independently or appear in
+the taskbar or island. Sensor availability depends on the hardware and
+drivers. A network speed test transfers data to and from Cloudflare and
+can use metered data. Traffic categories are estimates. The browser
+extension is optional. Notes are stored as plain text in your profile.
+
+Pet
+
+Enable Pet and confirm the layout. Click your desktop pet to feed it,
+wash it or play a game. Drag soap over the pet, then rinse off the foam.
+Drag the top strip of a pack to open it. Open Play for Fishing, Ducklings
+and Cooking. Rewards from the editor preview stay in that preview.
+
+You earn a serving every 100 actions and a pack every 500. Each new
+level gives two packs and six servings of one dish. For activity outside
+the pet panel, choose Enable desktop input in Pet or the tray. Permission
+ends with the session. Counting pauses while the pet is hidden. Bruma
+stores totals only. Turn on Dance as I type to animate the pet.
+
+Classic Duo
+
+The shared collection is separate from individual progress. Both users
+must confirm a pet and open Classic Duo. One creates a code and shares
+it privately. The other enters it within ten minutes. Keep Bruma open
+on both computers with accurate clocks and an internet connection.
+
+The public ntfy.sh service relays encrypted updates. It can see connection
+metadata, a random channel identifier, message sizes and delivery times.
+It may retain messages temporarily. Open the shared notebook on both
+computers to sync changes. Returning to individual play pauses sync.
+Unlinking removes the shared copy from this computer only.
+
+Gaming
+
+Save your work before selecting apps. Bruma requests a normal close once.
+Some programs may ask for confirmation, remain in the tray or restart. Exit Gaming
+from the top bar or tray. Closed apps are not reopened automatically.
+Deleting temporary files is optional and permanent. Only eligible .tmp
+files directly under %LOCALAPPDATA%\Temp that have not been accessed
+or changed for more than seven days are considered.
