@@ -1,4 +1,4 @@
-﻿Bruma 3.8.0 · Windows 11 x64 · .NET Framework 4.8
+﻿Bruma 3.8.1 · Windows 11 x64 · .NET Framework 4.8
 Versión portátil sin firma digital.
 
 Primeros pasos
@@ -277,7 +277,7 @@ Ropa, amigos y sobres
   Tocá Usar para equipar una prenda y tocala de nuevo para quitarla.
   Un candado indica que el objeto sigue en los sobres. Tocá el candado para
   consultar la probabilidad. Los objetos bloqueados no se pueden vestir.
-• De las 62 piezas, 22 son prendas para el cuerpo, incluidos 4 conjuntos.
+• De las 63 piezas, 22 son prendas para el cuerpo, incluidos 4 conjuntos.
   En una nueva partida las 22 se consiguen únicamente en sobres. Amigos
   reúne a los acompañantes y los adornos que quedan al lado de la mascota.
 • Rasgá la tira de arriba en cualquier dirección o tocá Abrir sobre.
@@ -295,9 +295,21 @@ Actividad y guardado
   En la rueda o en la bandeja podés desactivarlo. Tu elección se conserva.
 • La rueda permite probar los tres bailes. Bailar con música usa la sesión
   multimedia de Windows y funciona sin barra, isla ni reloj multimedia.
-• En el reloj de la mascota elegí cuánto dura Concentración. Durante la sesión
-  Bruma consulta la aplicación activa y el título en navegadores compatibles.
-  Si reconoce un juego o una red, te recuerda la tarea. No guarda títulos.
+• En Ropa → Mascotas, elegí a Mochi para volver al perrito blanco. Canela
+  se consigue en sobres individuales. Al inicio tiene un 2 % de probabilidad.
+• Desde la rueda podés probar Pedir comida o Mandar cariño. La mascota pide
+  comida cuando su saciedad baja al 30 % o menos. Podés desactivar los
+  mensajes de cariño y el baile ocasional por separado.
+• Abrí el reloj de la mascota para usar Concentración. Elegí la duración
+  o Manual. Desplazate hacia abajo para elegir juegos, redes sociales,
+  YouTube, streaming y Discord. Ver regaño muestra la carrera sin cerrar nada.
+• Guardá tu trabajo antes de empezar. Con Avisar y cerrar la mascota corre
+  hasta la aplicación elegida y solicita un cierre normal. Si cambiás de
+  ventana antes de que llegue, cancela el cierre. Discord puede quedar en
+  la bandeja. Solo avisar mantiene abiertas las aplicaciones.
+• Para cerrar una pestaña activa compatible, vinculá Bruma Focus siguiendo
+  browser/README.txt. Sin la extensión el navegador solo recibe recordatorios
+  según el título de la ventana activa. Bruma descarta ese título.
 • Cada 100 acciones ganás una porción. Cada 500, un sobre. Los logros locales
   dan premios extra por 100 mil, un millón y diez millones de acciones.
 

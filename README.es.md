@@ -2,7 +2,7 @@
   <img src="docs/bruma.png" width="80" height="80" alt="" />
   <h1>Bruma</h1>
   <p>Barra de tareas, isla multimedia y mascota para el escritorio de Windows 11</p>
-  <p><a href="CHANGELOG.md">3.8.0</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
+  <p><a href="CHANGELOG.md">3.8.1</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
   <p>
     <a href="README.md">English</a> · <strong>Español</strong> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
   </p>
@@ -13,7 +13,7 @@
 >
 > **No ejecutes el archivo detectado ni lo restaures de la cuarentena.** Bruma es de código abierto. Podés [inspeccionar el código de 3.7.1](https://github.com/akaizxi/bruma/tree/v3.7.1) sin ejecutar la aplicación. [Cómo revisar la alerta y los archivos](SECURITY.md#es).
 
-**3.8.0 en desarrollo.** Esta rama contiene el código fuente y las pruebas. Todavía no se publicó un ejecutable para esta versión.
+**3.8.1 en desarrollo.** Esta rama contiene el código fuente y las pruebas. Todavía no se publicó un ejecutable para esta versión.
 
 Podés dejar la barra de Windows y sumar una mascota, o armar el escritorio con la barra, la isla, el reloj multimedia y los widgets de Bruma. La vista previa te permite probar la combinación sobre tus ventanas.
 
@@ -25,10 +25,10 @@ Bruma está diseñada para PC y notebooks con Windows 11 x64 y .NET Framework 4.
 
 | Vista de prueba | RAM media | Pico observado | Tiempo de CPU |
 | --- | ---: | ---: | ---: |
-| Mascota en reposo | 43,0 MiB | 44,7 MiB | 0,11 s |
-| Mascota bailando | 43,2 MiB | 44,7 MiB | 0,48 s |
-| Ajustes de mascota | 53,8 MiB | 56,9 MiB | 2,61 s |
-| Editor en la ficha Mascota | 70,7 MiB | 73,1 MiB | 3,52 s |
+| Mascota en reposo | 42,5 MiB | 44,1 MiB | 0,25 s |
+| Mascota bailando | 42,4 MiB | 43,9 MiB | 0,17 s |
+| Ajustes de mascota | 54,5 MiB | 55,0 MiB | 2,66 s |
+| Editor en la ficha Mascota | 70,4 MiB | 71,6 MiB | 3,39 s |
 
 Cada fila corresponde a un proceso de prueba nuevo que dibujó 180 fotogramas fuera de pantalla en seis segundos. La media usa el conjunto de trabajo del proceso durante los últimos cinco segundos. El pico y el tiempo de CPU cubren los seis. La prueba usa datos simulados. El escritorio completo, los sensores, el conteo de actividad, la red y los reproductores reales quedan fuera de la medición. Falta medir el mínimo de RAM total del equipo.
 
@@ -59,10 +59,13 @@ El contador de escritorio viene marcado en la vista previa. Suma teclas y clics 
 ![Ajustes, Concentración y Dúo](docs/pet-controls.es.png)
 
 - **Rueda**. Probá Balanceo, Saltitos y Maracas. Bailar con música es opcional y funciona con la mascota sola. Usa el estado de reproducción que Windows recibe del reproductor. Si la aplicación omite el tipo de contenido, también puede reaccionar a un video.
-- **Reloj**. Iniciá Concentración durante 15, 25, 45 o 60 minutos. Mientras dure, Bruma comprueba la aplicación activa y, en navegadores compatibles, el título de la ventana para reconocer algunas redes y YouTube. Muestra recordatorios sin guardar títulos ni cerrar pestañas o juegos.
+- Desde el **reloj de la mascota**, elegí Concentración, las categorías y el tiempo. Podés dejarlo en Manual. Con **Solo avisar** la mascota te regaña. Con **Avisar y cerrar** corre hacia la ventana seleccionada y solicita el cierre. Guardá antes de empezar. Si cambiás de ventana durante la carrera, se cancela el pedido. Discord puede quedar en la bandeja según tus preferencias.
+- Para cerrar la pestaña activa de Chrome o Edge, vinculá [Bruma Focus](browser/README.txt). Las pestañas fijadas y privadas quedan fuera. Sin extensión, Bruma solo puede mostrar recordatorios según el título de la ventana del navegador. Los títulos se descartan.
 - **Dúo**. Creá una invitación o pegá el código de la otra persona. Para sincronizar, ambos deben abrir Dúo. Se conserva la partida individual.
 
-![Balanceo, saltitos, maracas y saludo de Dúo](docs/motion.png)
+Mochi vuelve con sus orejas negras y su baile por pulsaciones. Tu partida conserva la mascota que elegiste. Podés volver a Mochi desde **Ropa → Mascotas**. Canela, el perrito marrón, se consigue en sobres individuales con un 2 % inicial. En la rueda podés probar cómo pide comida y cómo manda un corazón.
+
+![Mochi baila con música, da saltitos, pide comida y manda un corazón](docs/motion.png)
 
 ## Gaming
 

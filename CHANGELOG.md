@@ -1,6 +1,13 @@
 # Release notes
 
-## 3.8.0 · Unreleased
+## 3.8.1 · Unreleased
+
+- Restored Mochi’s original drawing and typing cycle. Canela is a separate solo pack reward. Saved pet selections and owned clothes carry over.
+- Restored Focus warnings, runs, close requests and game selection in the pet clock. The optional Chrome and Edge extension handles individual tabs.
+- Added per-pet poses for music, idle steps, food requests, bathing and affectionate greetings. The gear controls messages and occasional dances.
+- Brought back shared pack opening and the latest care update in Duo. The Steam achievement adapter is optional. Standard builds keep local achievements.
+
+## 3.8.0 · Development build
 
 - Pet controls now open in the pet window. Focus runs on a timer and Duo uses the existing shared save.
 - Desktop counting defaults to on for visible pets. The preview shows the switch and remembers an opt-out.
