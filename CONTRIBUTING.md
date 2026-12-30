@@ -1,5 +1,7 @@
 # Contributing
 
+Contact `@akaizxi` on Discord to discuss a contribution. Mention the feature, fix or translation you have in mind.
+
 Build and test on Windows 11 x64 as described in [README](README.md). Include the Windows build, display scaling, steps to reproduce and expected behavior when reporting a bug. Crop screenshots to the relevant window and omit personal paths, invitation codes and notes.
 
 ## Project layout

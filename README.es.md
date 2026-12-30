@@ -4,14 +4,20 @@
   <p>Barra de tareas, isla multimedia y mascota para el escritorio de Windows 11</p>
   <p><a href="CHANGELOG.md">3.7.1</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
   <p>
+    <a href="README.md">English</a> · <strong>Español</strong> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
+  </p>
+</div>
+
+> [!WARNING]
+> **Microsoft Defender puso en cuarentena `Bruma.exe` de Bruma 3.3** al detectarlo como troyano en una PC. El aviso corresponde a una versión anterior. No se confirmó que fuera un falso positivo.
+>
+> Si Defender detecta una amenaza en tu descarga, **dejá el archivo en cuarentena y no lo ejecutes**. Bruma es de código abierto. Podés [revisar el código de la versión 3.7.1](https://github.com/akaizxi/bruma/tree/v3.7.1) y [comprobar los archivos](SECURITY.md#es).
+
+<p align="center">
     <strong><a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip">Descargar Bruma para Windows x64 (ZIP portátil)</a></strong>
     &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/SHA256SUMS.txt">SHA-256</a>
     &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/tag/v3.7.1">Novedades</a>
   </p>
-  <p>
-    <a href="README.md">English</a> · <strong>Español</strong> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
-  </p>
-</div>
 
 Podés dejar la barra de Windows y sumar una mascota, o armar el escritorio con la barra, la isla, el reloj multimedia y los widgets de Bruma. La vista previa te permite probar la combinación sobre tus ventanas.
 
@@ -60,4 +66,8 @@ El editor permite elegir entre ocho idiomas. Algunas ventanas y mensajes de diag
 
 En Windows 11 x64 con .NET Framework 4.8, cerrá Bruma y ejecutá `.\Build.cmd` desde la raíz del repositorio. Con `.\Build.cmd test` también se ejecutan las pruebas en perfiles temporales.
 
-[Guía de uso](docs/Guide.es.txt) · [Cómo contribuir](CONTRIBUTING.md) · [Informar un error](https://github.com/akaizxi/bruma/issues/new?template=bug_report.md)
+## Contribuciones
+
+Para contribuir a Bruma, contactá a `@akaizxi` por Discord. Consultá la [guía de contribuciones](CONTRIBUTING.md) para preparar y probar cambios.
+
+[Guía de uso](docs/Guide.es.txt) · [Informar un error](https://github.com/akaizxi/bruma/issues/new?template=bug_report.md)

@@ -4,14 +4,20 @@
   <p>A taskbar, media island and desktop pet for Windows 11</p>
   <p><a href="CHANGELOG.md">3.7.1</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
   <p>
+    <strong>English</strong> · <a href="README.es.md">Español</a> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
+  </p>
+</div>
+
+> [!WARNING]
+> **Microsoft Defender Antivirus** quarantined `Bruma.exe` from Bruma 3.3 as a Trojan on one PC. That report concerns an earlier version. A false positive has not been confirmed.
+>
+> If Defender flags your download, **leave it in quarantine and do not run it**. Bruma is open source. You can [inspect the 3.7.1 source](https://github.com/akaizxi/bruma/tree/v3.7.1) and [check the file hashes](SECURITY.md).
+
+<p align="center">
     <strong><a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip">Download Bruma for Windows x64 (portable ZIP)</a></strong>
     &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/SHA256SUMS.txt">SHA-256</a>
     &nbsp;·&nbsp; <a href="https://github.com/akaizxi/bruma/releases/tag/v3.7.1">Release notes</a>
   </p>
-  <p>
-    <strong>English</strong> · <a href="README.es.md">Español</a> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
-  </p>
-</div>
 
 Keep the Windows taskbar and add a pet, or turn on the Bruma taskbar, media clock, island and widgets together. Preview a layout over your windows before you save it.
 
@@ -65,4 +71,8 @@ From the repository root on Windows 11 x64, close any running copy and use the .
 
 The first command builds `Bruma.exe`. The second rebuilds the app and runs the tests under `tests\out` with simulated input and offscreen WPF rendering. Tests use temporary profiles and leave your apps and personal files alone.
 
-[User guide](docs/Guide.txt) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/akaizxi/bruma/issues/new?template=bug_report.md)
+## Contributing
+
+To contribute to Bruma, contact `@akaizxi` on Discord. See the [contribution guide](CONTRIBUTING.md) for build, testing and translation instructions.
+
+[User guide](docs/Guide.txt) · [Report a bug](https://github.com/akaizxi/bruma/issues/new?template=bug_report.md)
