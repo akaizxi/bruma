@@ -57,3 +57,60 @@ jobs:
           gh release create v3.7.1 Bruma-3.7.1-win-x64.zip Bruma-3.7.1-source.zip SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "42bb4862140eb9d087d7d049b47cef229dbc0990" \
             --title "Bruma 3.7.1" --notes-file notes.md
+
+  release-notes:
+    if: github.repository == 'akaizxi/bruma' && github.event.before == '3071afa015ae330dd050b8e30578276353e25038' && github.event.head_commit.message == 'Add the Defender notice and Discord contact to the 3.7.1 release notes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Update only the 3.7.1 release description
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v3.7.1" > release.json
+          cat > expected.md <<'PREVIOUS'
+          **Windows 11 x64 · .NET Framework 4.8**
+
+          Download **Bruma-3.7.1-win-x64.zip**, extract the entire folder and open `Bruma.exe`. This portable build is unsigned. Press **Ctrl + Alt + F11** to exit and restore the Windows taskbar.
+
+          ### Changes
+
+          - The Windows ZIP now contains only runtime files, optional browser tools and user guides.
+          - File and folder names are in English. Run `Build.cmd test` from the source folder to compile and test.
+          - Existing pet saves and preferences stay in the same location.
+
+          **Updating the optional extension** · Unlink the browser connector in the old folder first. In the new copy, follow `browser/README.txt` and run `browser/LinkBrowser.cmd`.
+
+          [English guide](https://github.com/akaizxi/bruma/blob/v3.7.1/README.md) · [Guía en español](https://github.com/akaizxi/bruma/blob/v3.7.1/README.es.md) · [Changelog](https://github.com/akaizxi/bruma/blob/v3.7.1/CHANGELOG.md)
+
+          ### Español
+
+          Descargá **Bruma-3.7.1-win-x64.zip**, extraé la carpeta completa y abrí `Bruma.exe`. La versión portátil se distribuye sin firma digital. Conserva tus partidas y ajustes. Si usabas la extensión, desvinculala desde la carpeta anterior y volvé a conectarla desde `browser/LinkBrowser.cmd`.
+          PREVIOUS
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          release = json.loads(Path("release.json").read_text())
+          if release["id"] != 504171415 or release["tag_name"] != "v3.7.1":
+              raise SystemExit("Unexpected release")
+          if release["body"].replace("\r\n", "\n").strip() != Path("expected.md").read_text().strip():
+              raise SystemExit("The release notes changed. Review them first.")
+          PY
+          cat > notice.md <<'NOTICE'
+          > [!WARNING]
+          > **Microsoft Defender Antivirus** quarantined `Bruma.exe` from version **3.3** as a Trojan on one PC. That report is for an earlier version. If Defender flags this download, **leave the file in quarantine and do not run it**. Bruma is open source. [Inspect the 3.7.1 source](https://github.com/akaizxi/bruma/tree/v3.7.1) · [Verify the files](https://github.com/akaizxi/bruma/blob/main/SECURITY.md)
+          >
+          > **Microsoft Defender** detectó como troyano el ejecutable de **Bruma 3.3** y lo puso en cuarentena en una PC. Si recibís una alerta, **dejá el archivo en cuarentena y no lo ejecutes**. Bruma es de código abierto. [Revisá el código de 3.7.1](https://github.com/akaizxi/bruma/tree/v3.7.1) · [Comprobá los archivos](https://github.com/akaizxi/bruma/blob/main/SECURITY.md#es)
+          NOTICE
+          {
+            cat notice.md
+            echo
+            cat expected.md
+            echo
+            echo '[Contributions / Contribuciones](https://github.com/akaizxi/bruma/blob/main/CONTRIBUTING.md) · Discord `@akaizxi`'
+          } > notes.md
+          gh release edit v3.7.1 --repo "$GITHUB_REPOSITORY" --notes-file notes.md
