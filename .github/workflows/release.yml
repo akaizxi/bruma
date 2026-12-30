@@ -9,7 +9,7 @@ permissions: {}
 
 jobs:
   publish:
-    if: github.repository == 'akaizxi/bruma' && github.event.before == 'bb3ac7662ee5aec25582bc47b6632292fe7c159e' && github.event.head_commit.message == 'Release Bruma 3.7.0'
+    if: github.repository == 'akaizxi/bruma' && github.event.before == '1d98ab650c9f3e8b251e27d0759e20e447d3d269' && github.event.head_commit.message == 'Release Bruma 3.7.1'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -19,13 +19,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base="https://raw.githubusercontent.com/akaizxi/bruma/bb3ac7662ee5aec25582bc47b6632292fe7c159e"
-          for file in Bruma-3.7.0-win-x64.zip Bruma-3.7.0-source.zip; do
+          base="https://raw.githubusercontent.com/akaizxi/bruma/1d98ab650c9f3e8b251e27d0759e20e447d3d269"
+          for file in Bruma-3.7.1-win-x64.zip Bruma-3.7.1-source.zip; do
             curl --proto '=https' --fail --silent --show-error --retry 3 "$base/$file" --output "$file"
           done
           cat > SHA256SUMS.txt <<'CHECKSUMS'
-          9f79a756463b8667c26af6fde91f8e4ef167f1fdec1256bf4fd6cdadd37c7713  Bruma-3.7.0-win-x64.zip
-          93f75c4e9671f256edf0d3f3ad2ac3bfa28e57dbe68b9d4b9113734adeb0826c  Bruma-3.7.0-source.zip
+          f9fe08574d116d56c55fb3383895f5a1d5cc6436d1abc690de5242934a1be035  Bruma-3.7.1-win-x64.zip
+          f93bf528a3a73936e4303b0c65647c21dcd98448b82bb626096394b745bd3a30  Bruma-3.7.1-source.zip
           CHECKSUMS
           sha256sum --check --strict SHA256SUMS.txt
 
@@ -38,20 +38,22 @@ jobs:
           cat > notes.md <<'NOTES'
           **Windows 11 x64 · .NET Framework 4.8**
 
-          Download **Bruma-3.7.0-win-x64.zip**, extract the entire folder and open `Bruma.exe`. This portable build is unsigned. Press **Ctrl + Alt + F11** to exit and restore the Windows taskbar.
+          Download **Bruma-3.7.1-win-x64.zip**, extract the entire folder and open `Bruma.exe`. This portable build is unsigned. Press **Ctrl + Alt + F11** to exit and restore the Windows taskbar.
 
-          ### What's new
+          ### Changes
 
-          - Select which apps to close in Gaming and compare available memory before and after.
-          - Choose from eight editor languages.
-          - Play Fishing, Ducklings and Cooking to earn food and XP. Desktop activity counting resumes after a full-screen game if enabled for the session.
+          - The Windows ZIP now contains only runtime files, optional browser tools and user guides.
+          - File and folder names are in English. Run `Build.cmd test` from the source folder to compile and test.
+          - Existing pet saves and preferences stay in the same location.
 
-          [English guide](https://github.com/akaizxi/bruma/blob/v3.7.0/README.md) · [Guía en español](https://github.com/akaizxi/bruma/blob/v3.7.0/README.es.md) · [Changes and limits](https://github.com/akaizxi/bruma/blob/v3.7.0/CHANGELOG.md)
+          **Updating the optional extension** · Unlink the browser connector in the old folder first. In the new copy, follow `browser/README.txt` and run `browser/LinkBrowser.cmd`.
+
+          [English guide](https://github.com/akaizxi/bruma/blob/v3.7.1/README.md) · [Guía en español](https://github.com/akaizxi/bruma/blob/v3.7.1/README.es.md) · [Changelog](https://github.com/akaizxi/bruma/blob/v3.7.1/CHANGELOG.md)
 
           ### Español
 
-          Descargá **Bruma-3.7.0-win-x64.zip**, extraé toda la carpeta y abrí `Bruma.exe`. Esta versión portátil se distribuye sin firma digital. En **EN** podés elegir español. Para salir y restaurar la barra de Windows, presioná **Ctrl + Alt + F11**.
+          Descargá **Bruma-3.7.1-win-x64.zip**, extraé la carpeta completa y abrí `Bruma.exe`. La versión portátil se distribuye sin firma digital. Conserva tus partidas y ajustes. Si usabas la extensión, desvinculala desde la carpeta anterior y volvé a conectarla desde `browser/LinkBrowser.cmd`.
           NOTES
-          gh release create v3.7.0 Bruma-3.7.0-win-x64.zip Bruma-3.7.0-source.zip SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" --target "a260181b28b8964e22387fc42b8906b3be47aa05" \
-            --title "Bruma 3.7.0" --notes-file notes.md
+          gh release create v3.7.1 Bruma-3.7.1-win-x64.zip Bruma-3.7.1-source.zip SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "42bb4862140eb9d087d7d049b47cef229dbc0990" \
+            --title "Bruma 3.7.1" --notes-file notes.md
