@@ -1,0 +1,2 @@
+9f79a756463b8667c26af6fde91f8e4ef167f1fdec1256bf4fd6cdadd37c7713  Bruma-3.7.0-win-x64.zip
+93f75c4e9671f256edf0d3f3ad2ac3bfa28e57dbe68b9d4b9113734adeb0826c  Bruma-3.7.0-source.zip
