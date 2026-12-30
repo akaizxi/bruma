@@ -1,19 +1,17 @@
-# Bruma 3.7.0 · Windows 11 x64
+# Bruma 3.7.1 · Windows 11 x64
 
-**[Download the portable app](https://github.com/akaizxi/bruma/raw/refs/heads/downloads/Bruma-3.7.0-win-x64.zip)** · [Source ZIP](https://github.com/akaizxi/bruma/raw/refs/heads/downloads/Bruma-3.7.0-source.zip) · [SHA-256](SHA256SUMS.txt)
+**[Download the portable ZIP](https://github.com/akaizxi/bruma/raw/refs/heads/downloads/Bruma-3.7.1-win-x64.zip)** · [Source ZIP](https://github.com/akaizxi/bruma/raw/refs/heads/downloads/Bruma-3.7.1-source.zip) · [Checksums](SHA256SUMS.txt) · [Release history](https://github.com/akaizxi/bruma/releases)
 
-Extract the whole folder and run `Bruma.exe`. The portable app requires .NET Framework 4.8 and is unsigned. Use **Ctrl + Alt + F11** to close Bruma and restore the Windows taskbar.
+Extract the entire folder and run `Bruma.exe`. Keep `lib` and `Bruma.exe.config` next to the executable. The app requires .NET Framework 4.8 and is unsigned. Press **Ctrl + Alt + F11** to exit and restore the Windows taskbar.
 
-[English guide](https://github.com/akaizxi/bruma/blob/main/README.md) · [Guía en español](https://github.com/akaizxi/bruma/blob/main/README.es.md) · [Release notes](https://github.com/akaizxi/bruma/blob/main/CHANGELOG.md) · [Source at 3.7.0](https://github.com/akaizxi/bruma/tree/a260181b28b8964e22387fc42b8906b3be47aa05) · [License](LICENSE)
+If you enabled the optional browser extension in an earlier version, disconnect it in the old folder before switching. Follow the [browser setup guide](https://github.com/akaizxi/bruma/blob/main/browser/README.txt) to reconnect.
 
-## Español
+[English guide](https://github.com/akaizxi/bruma/blob/main/README.md) · [Guía en español](https://github.com/akaizxi/bruma/blob/main/README.es.md) · [Source for this build](https://github.com/akaizxi/bruma/tree/42bb4862140eb9d087d7d049b47cef229dbc0990) · [License](LICENSE)
 
-[Descargá el ZIP portátil](https://github.com/akaizxi/bruma/raw/refs/heads/downloads/Bruma-3.7.0-win-x64.zip), extraé toda la carpeta y abrí `Bruma.exe`. Necesitás .NET Framework 4.8. Esta versión se distribuye sin firma digital. Con **Ctrl + Alt + F11** podés salir y recuperar la barra de Windows.
-
-## Verify the portable ZIP with PowerShell
+## Verify the portable ZIP
 
 ```powershell
-Get-FileHash .\Bruma-3.7.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Bruma-3.7.1-win-x64.zip -Algorithm SHA256
 ```
 
-Compare the result with the first line of [SHA256SUMS.txt](SHA256SUMS.txt).
+Compare the result with the corresponding entry in [SHA256SUMS.txt](SHA256SUMS.txt).
