@@ -10,7 +10,7 @@ namespace Bruma.Jardin {
         internal readonly string Juguete,Invitar,Juego;
         internal readonly int[] Menu;
         internal static readonly string[] Platos={"Manzana","Galletita","Pollo","Croquetas","Heno","Hojas","Zanahoria","Pescado","Frutos rojos","Huevo","Paté"};
-        internal static readonly int[] Animales={-1,32,33,34,35};
+        internal static readonly int[] Animales={-1,32,33,34,35,Armario.Canela};
         static readonly Rutina[] todos={
             new Rutina("Pelota","Tocá el paisaje para tirar la pelota","¡A buscar la pelota!",1,3,2),
             new Rutina("Túnel","Tocá el paisaje para poner el túnel","¡Saltitos por el túnel!",4,5,6),
@@ -69,7 +69,7 @@ namespace Bruma.Jardin {
             }
         }
         internal static void Objeto(Pincel b,int animal,double x,double y,double s,double giro){
-            if(animal<0){Paseo.Pelota(b,x,y,s,giro);return;}
+            if(Armario.Dog(animal)){Paseo.Pelota(b,x,y,s,giro);return;}
             b.Mover(x,y,s,giro);
             const string t="533643";
             if(animal==34){

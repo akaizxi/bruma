@@ -81,8 +81,8 @@ namespace Bruma.Jardin{
     }
     internal static void Icono(Pincel b,int id,double t=0){
         if(id>=Armario.Comida){Rutina.Plato(b,id-Armario.Comida);return;}
-        if(id>=50){Coleccion.Icono(b,id);return;}
-        if(Armario.Conjunto(id)||id<0||id>=32&&id<36){
+        if(id>=50&&id!=Armario.Canela){Coleccion.Icono(b,id);return;}
+        if(Armario.Conjunto(id)||Armario.Dog(id)||id>=32&&id<36){
             b.Mover(-35,-36,.4);
             var p=Baile.Quieto;
             if(Armario.Conjunto(id)){p.Dibujar(b,0,false,34,id);Ajuste.Cabeza(b,p,34,id);}

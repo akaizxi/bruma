@@ -20,10 +20,50 @@ namespace Bruma.Jardin {
         }
         return Idioma.T(d.Nota);
     }
+    static string RecentCare(long entry){
+        string[] labels={"Comer","Comer","Comer","Sobres","Ropa","Baño","Jugar",Paseo.Rutas[0],Paseo.Rutas[1],Paseo.Rutas[2]};
+        long index=entry%100;
+        if(entry<=0||index>=labels.Length||entry/100>DateTime.MaxValue.Ticks/10000)return "";
+        var moment=new DateTime(entry/100*10000,DateTimeKind.Utc).ToLocalTime();
+        return Idioma.T("Tu compañero")+"  ·  "+Idioma.T(labels[index])+"  ·  "+moment.ToString("g");
+    }
+    void OpenSharedPack(int side,double from){
+        if(Pagina!=8||pair==null||!pair.Juntos||Sobre==null||Sobre.Premio>=0||pair.Datos.Sobres<1)return;
+        int item=pair.Sobre();
+        if(item<0){Ir(8);Mostrar("No se pudo guardar.");return;}
+        inicio=Pet.Tiempo;mostrado=false;Sobre.Desde=from;Sobre.T=0;
+        Sobre.Premio=item;Sobre.Lado=side;Sobre.Disponible=false;Cuerpo();
+    }
+    void SharedPack(){
+        var body=U.Pila();
+        int item=Sobre.Premio;
+        if(item<0){
+            Sobre.Disponible=pair.Datos.Sobres>0&&!pair.Datos.Completa;
+            if(Sobre.Disponible){
+                body.Children.Add(U.Margen(U.Texto("Deslizá el dedo o el mouse por la línea de arriba para rasgar el sobre.",15,U.Sec),0,10,0,18));
+                body.Children.Add(U.Boton("Abrir sobre",()=>OpenSharedPack(1,0)));
+            }
+        }else if(!mostrado){
+            contenido.Children.Add(Arriba(U.Texto("¿Qué habrá adentro?",18,U.Verde,true,true),52));return;
+        }else{
+            body.Children.Add(U.Margen(U.Texto(Bruma.Armario.Nombre(item),22,U.Verde,true,true),0,16,0,16));
+            body.Children.Add(U.Boton("Usar ahora",delegate{
+                if(pair.Juntos&&!pair.Datos.Puestos.Contains(item))pair.Equipar(item);
+                Ir(8);
+            }));
+        }
+        body.Children.Add(U.Margen(U.Boton("Volver",()=>Ir(8),false),0,9));
+        Sheet(body);
+    }
     void Together(){
         var d=pair==null?null:pair.Dos;
         var body=U.Pila();
         lastVersion=d==null?0:d.Version;
+        if(Sobre!=null){
+            if(d==null||!d.Activa){Ir(8);return;}
+            nivel.Text=Idioma.T("Dúo");nombre.Text=Bruma.Armario.Nombre(pair.Datos.Puestos[4]);
+            SharedPack();return;
+        }
         connection=U.Texto(d==null?"":Status(d),12,U.Verde,true);
         connection.MaxWidth=226;
         body.Children.Add(Linea(Heading("Dúo"),connection));
@@ -76,7 +116,7 @@ namespace Bruma.Jardin {
                 int id=i;
                 var food=Rutina.De(state.Puestos[4]).Menu[i];
                 feed[i]=U.Pulso(U.Pila(U.Dibujo(Armario.Comida+food,74,52,.61),U.Texto(Rutina.Platos[food],12,U.Tinta,true,true)),Rutina.Platos[food],delegate{
-                    if(Pagina==8&&pair.Juntos&&pair.Dar(id)){Pet.Greet();Cuerpo();}else Mostrar(pair.Fallo?"No se pudo guardar.":"¡Pancita llena!");
+                    if(Pagina==8&&pair.Juntos&&pair.Dar(id)){Pet.Comer(id);Cuerpo();}else Mostrar(pair.Fallo?"No se pudo guardar.":"¡Pancita llena!");
                 },miel,"FCE3B8",13,4);
             }
             body.Children.Add(U.Repartir(3,feed));
@@ -84,9 +124,12 @@ namespace Bruma.Jardin {
                 U.Boton("Baño",delegate{if(pair.Cuidar(0))Pet.Agua=Pet.Tiempo;Cuerpo();},false,31,12),
                 U.Boton("Jugar",delegate{if(pair.Cuidar(1))Pet.Greet();Cuerpo();},false,31,12),
                 U.Boton(Idioma.T("Sobres")+" ×"+state.Sobres,delegate{
-                    int piece=pair.Sobre();
-                    if(piece>=0){Pet.Greet();Cuerpo();Mostrar(Bruma.Armario.Nombre(piece));}
+                    if(!pair.Juntos||pair.Datos.Sobres==0||pair.Datos.Completa)return;
+                    Sobre=new Envoltorio{Disponible=true,Confirmar=OpenSharedPack};
+                    foreach(var view in fondo.Children.OfType<Viewbox>())view.Child=null;
+                    fondo.Children.Clear();fondo.Background=U.B("292857");fondo.Children.Add(Arriba(Sobre,0));Cuerpo();
                 },state.Sobres>0,31,12)));
+            if(d.Otro>0)body.Children.Add(U.Margen(U.Texto(RecentCare(d.Otro),12,U.Verde,true,true),0,5,0,5));
             if(state.Piezas.Count!=0){
                 var items=state.Piezas.Select(id=>(FrameworkElement)U.Boton(Bruma.Armario.Nombre(id),delegate{pair.Equipar(id);Cuerpo();},state.Puestos.Contains(id),33,11)).ToArray();
                 body.Children.Add(U.Repartir(3,items));

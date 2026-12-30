@@ -71,7 +71,7 @@ namespace Bruma.Jardin {
         internal Rutina Ficha{get{return Rutina.De(Animal);}}
         internal static double EscalaDe(int[] puestos){
             int n=puestos[0];
-            return puestos[4]>=0||n>=0&&n!=7&&n!=1?1.09:1.232;
+            return !Armario.Dog(puestos[4])||n>=0&&n!=7&&n!=1?1.09:1.232;
         }
         internal void Pintar(Pincel b,Pose jugando=null,int[] prueba=null,bool sombra=true){
             double run=Tiempo-RunAt;
@@ -94,9 +94,9 @@ namespace Bruma.Jardin {
         double x=110-k*88.5,y=199-k*160-salto;
         if(sombra&&jugando==null)b.E(110,199,42-6*feliz,5.3,"25302322");
             b.Mover(x,y,k);
-        if(Greeting&&TurningBack&&jugando==null)Back(b,f,ropa);
-        else f.Dibujar(b,ojos,jugando!=null,ropa[4],ropa[3],ropa[1]);
-        if(jugando==null)Props(b,f);
+        if(jugando==null&&Greeting&&TurningBack)f.BackView(b,ropa[4],ropa[3]);
+        else f.Dibujar(b,ojos,jugando!=null,ropa[4],ropa[3],ropa[1],jugando==null&&Beat>.45&&current==0);
+        if(jugando==null)Props(b,f,ropa[4]);
             Ajuste.Cabeza(b,f,ropa[4],n);
             if(!mueve&&c<1.5)Pose.Bocadito(b,Rutina.De(ropa[4]).Menu[Fruta],ropa[4],c);
         b.Fin();

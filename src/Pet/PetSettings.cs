@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -68,6 +69,13 @@ namespace Bruma.Jardin {
         }
         body.Children.Add(U.Repartir(3,choices));
         body.Children.Add(U.Caja(U.Texto("El contador solo guarda totales. Se pausa al ocultar la mascota.",12,U.Verde),U.Menta,11,8));
+        body.Children.Add(Toggle("Mensajes de cariño",settings.PositiveNotes,delegate{settings.PositiveNotes=!settings.PositiveNotes;changed();}));
+        body.Children.Add(Toggle("Baile ocasional",settings.IdleSteps,delegate{settings.IdleSteps=!settings.IdleSteps;changed();}));
+        body.Children.Add(U.Repartir(2,U.Boton("Pedir comida",delegate{
+            if(!Pet.Free){Mostrar("Un segundito…");return;}Pet.Preview(3);Mostrar("¿Comemos algo?");
+        },false,32,13),U.Boton("Mandar cariño",delegate{
+            if(!Pet.Free){Mostrar("Un segundito…");return;}Pet.Greet();Mostrar("Que tengas un lindo día");
+        },false,32,13)));
         Sheet(body);
     }
     void UpdateSheet(){
@@ -82,24 +90,72 @@ namespace Bruma.Jardin {
         if(lastVersion!=d.Version){Cuerpo();return;}
         if(connection!=null)connection.Text=Status(d);
     }
+    bool editGames;
+    void SaveRules(){
+        var panel=contenido.Children.OfType<ScrollViewer>().FirstOrDefault();
+        double y=panel==null?0:panel.VerticalOffset;
+        if(!focus.session.Prueba&&!focus.Rules.Guardar())Mostrar("No se pudo guardar.");
+        Cuerpo();
+        panel=contenido.Children.OfType<ScrollViewer>().FirstOrDefault();
+        if(panel!=null&&y>0)panel.ScrollToVerticalOffset(y);
+    }
     void FocusPage(){
         started=focus.Active;
+        var config=focus.Rules;
         var body=U.Pila(Heading("Concentración"));
-        countdown=U.Texto(started?focus.Label:settings.PetMinutes+" min",25,U.Verde,true,true);
-        body.Children.Add(U.Margen(U.Caja(countdown,U.Menta,16,8),0,2,0,8));
-        if(!started){
-            var durations=new FrameworkElement[4];int n=0;
-            foreach(int minutes in new[]{15,25,45,60}){
-                int value=minutes;
-                durations[n++]=U.Boton(minutes+" min",delegate{settings.PetMinutes=value;save();Cuerpo();},settings.PetMinutes==minutes,30,13);
+        if(!started&&editGames){
+            body.Children.Add(U.Repartir(2,U.Boton("Volver",delegate{editGames=false;Cuerpo();},false,32),
+                U.Boton("Agregar juego",delegate{
+                    var picker=new Microsoft.Win32.OpenFileDialog{Filter="Windows (*.exe)|*.exe",CheckFileExists=true};
+                    focus.Picking=true;
+                    try{
+                        if(picker.ShowDialog()!=true)return;
+                        if(!OpcionesFoco.Seguro(picker.FileName)||config.Juegos.Count>=80){Mostrar("No disponible");return;}
+                        if(!config.Juegos.Contains(picker.FileName,StringComparer.OrdinalIgnoreCase))config.Juegos.Add(picker.FileName);
+                        config.Omitir.RemoveAll(n=>string.Equals(n,System.IO.Path.GetFileNameWithoutExtension(picker.FileName),StringComparison.OrdinalIgnoreCase));
+                        config.Grupos|=1;SaveRules();
+                    }finally{focus.Picking=false;}
+                },true,32)));
+            foreach(var entry in config.Juegos.ToArray()){
+                string file=entry;
+                var remove=U.Boton(System.IO.Path.GetFileNameWithoutExtension(file)+"   ×",delegate{config.Juegos.Remove(file);SaveRules();},false,30);
+                remove.ToolTip=file;body.Children.Add(remove);
             }
-            body.Children.Add(U.Repartir(4,durations));
+            foreach(string game in OpcionesFoco.Lista[0]){
+                string item=game;
+                bool on=!config.Omitir.Contains(item,StringComparer.OrdinalIgnoreCase);
+                body.Children.Add(Toggle(item,on,delegate{
+                    if(on)config.Omitir.Add(item);else config.Omitir.RemoveAll(n=>string.Equals(n,item,StringComparison.OrdinalIgnoreCase));
+                    SaveRules();
+                }));
+            }
+            Sheet(body);return;
         }
-        body.Children.Add(U.Margen(U.Texto("Te aviso si abrís juegos, redes o YouTube. Solo reviso la ventana activa durante la sesión.",13,U.Sec),2,1,2,9));
-        body.Children.Add(U.Boton(started?"Terminar sesión":"Empezar",delegate{
-            if(started)focus.Stop();else focus.Start(settings.PetMinutes);
-            Pet.Tocar();Cuerpo();
-        },true,38));
+        int minutes=config.Minutos;
+        countdown=U.Texto(started?focus.Label:minutes==0?Idioma.T("Manual"):minutes+" min",21,U.Verde,true,true);
+        if(started){
+            body.Children.Add(U.Margen(U.Caja(countdown,U.Menta,16,9),0,4,0,10));
+            body.Children.Add(U.Texto(config.Estricto?"Avisar y cerrar":"Solo avisar",15,U.Verde,true));
+            body.Children.Add(U.Margen(U.Texto(string.Join(" · ",Enumerable.Range(0,5).Where(config.Grupo).Select(i=>Idioma.T(OpcionesFoco.GruposWeb[i]))),13,U.Sec),0,4,0,9));
+            body.Children.Add(U.Boton("Terminar sesión",delegate{focus.Stop();Cuerpo();}));
+            if(!string.IsNullOrEmpty(focus.session.Nota))body.Children.Add(U.Texto(focus.session.Nota,12,U.Sec));
+        }else{
+            body.Children.Add(U.Repartir(4,new[]{15,25,45,50,60,90,0}.Select(n=>(FrameworkElement)U.Boton(n==0?"Manual":n+" min",delegate{
+                config.Minutos=settings.PetMinutes=n;save();SaveRules();
+            },minutes==n,27,12)).Concat(new FrameworkElement[]{U.Boton("Ver regaño",delegate{if(focus.Trial!=null)focus.Trial();},false,27,11)}).ToArray()));
+            body.Children.Add(U.Repartir(2,U.Boton("Solo avisar",delegate{config.Estricto=false;SaveRules();},!config.Estricto,29,12),
+                U.Boton("Avisar y cerrar",delegate{config.Estricto=true;SaveRules();},config.Estricto,29,12)));
+            body.Children.Add(U.Margen(U.Texto(config.Estricto?"Guardá tu progreso. Se pedirá cerrar la ventana o pestaña activa elegida.":"Te aviso si abrís juegos, redes o YouTube. Solo reviso la ventana activa durante la sesión.",12,U.Sec),1,0,0,6));
+            body.Children.Add(U.Boton("Empezar",delegate{
+                if(config.Grupos==0){Mostrar("Elegí una categoría");return;}
+                settings.PetMinutes=config.Minutos;save();focus.Start(config.Minutos);Pet.Tocar();Cuerpo();
+            },true,33));
+            var fields=Enumerable.Range(0,5).Select(i=>(FrameworkElement)Toggle(OpcionesFoco.GruposWeb[i],config.Grupo(i),delegate{config.Grupos^=1<<i;SaveRules();})).ToList();
+            fields.Add(U.Boton("Elegir juegos",delegate{editGames=true;Cuerpo();},false,30,12));
+            body.Children.Add(U.Repartir(2,fields.ToArray()));
+            body.Children.Add(U.Boton("Vincular Bruma Focus",delegate{if(focus.Link!=null)focus.Link();},false,32,13));
+            body.Children.Add(U.Margen(U.Texto("Chrome y Edge requieren la extensión para cerrar pestañas.",12,U.Sec),0,5));
+        }
         Sheet(body);
     }
  }

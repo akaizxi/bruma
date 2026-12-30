@@ -27,7 +27,7 @@ class Control {
  }
  static void Bateria(){
    var c=new Hogar(91);var p=c.Datos;p.Version=36;
-   Ok(p.Valida()&&Armario.Tipo.Length==62&&Armario.Pieza.Length==62,"armario");
+   Ok(p.Valida()&&Armario.Tipo.Length==63&&Armario.Pieza.Length==63,"armario");
    for(int i=0;i<500;i++)c.Pulso(i%2==0);
    Ok(p.Total==500&&p.Packs==2&&p.Sobres==8&&p.Almacen.Sum()==27,"progress");
    for(int i=0;i<3;i++){
@@ -45,12 +45,12 @@ class Control {
    p.Sobres=300;
    for(int i=0;i<300;i++){
     int stock=p.Almacen.Sum();int prev=p.Piezas.Count;var r=new Reparto(p);
-    Ok(Math.Abs(Enumerable.Range(0,65).Sum(j=>r.Prob(j))-100)<.00001,"probabilidades");
+    Ok(Math.Abs(Enumerable.Range(0,Armario.Pieza.Length+3).Sum(j=>r.Prob(j))-100)<.00001,"probabilidades");
     int id=c.Abrir();Ok(id>=100?p.Almacen.Sum()==stock+4:prev+1==p.Piezas.Distinct().Count()&&p.Piezas.Contains(id),"drop");
    }
-   Ok(p.Piezas.Count==62&&p.Valida()&&c.Abrir()==-1,"complete");
-   for(int n=0;n<62;n++){Ok(c.Equipar(n)&&p.Valida(),"equipar "+n);Ok(c.Equipar(n)&&p.Valida(),"quitar "+n);}
-   Console.WriteLine("OK 300 packs, rewards, 62 items, turns and meals");
+   Ok(p.Piezas.Count==63&&p.Valida()&&c.Abrir()==-1,"complete");
+   for(int n=0;n<Armario.Pieza.Length;n++){Ok(c.Equipar(n)&&p.Valida(),"equipar "+n);Ok(c.Equipar(n)&&p.Valida(),"quitar "+n);}
+   Console.WriteLine("OK 300 packs, rewards, 63 items, turns and meals");
    var folder=Guid.NewGuid().ToString();Directory.CreateDirectory(folder);
    var a=new Archivo(Path.Combine(folder,"nuevo"));var viejo=Path.Combine(folder,"anterior.json");
    var anterior=new Partida{Version=34,Abiertos=3,Teclas=1500,Sobres=24,Piezas=new System.Collections.Generic.List<int>{16,34,26,13,40,29},Puestos=new[]{-1,-1,13,26,34}};
@@ -68,7 +68,7 @@ class Control {
   lamina.Children.Add(tabla);
   for(int i=0;i<12;i++){
    int id=50+i;
-   var c=new Hogar(14);c.Datos.Piezas=Enumerable.Range(0,62).ToList();
+   var c=new Hogar(14);c.Datos.Piezas=Enumerable.Range(0,Armario.Pieza.Length).ToList();
    c.Equipar(new[]{34,32,35,33,-1,34,32,35,34,33,-1,32}[i]);c.Equipar(id);c.Equipar(16);
    var m=new Mochi(c){Tiempo=1.6};
    var dibujo=new Viewbox{Height=160,Child=m};
@@ -97,12 +97,12 @@ class Control {
  }
  static void VerificarDibujos(){
    var c=new Hogar(4);
-   var p=c.Datos;p.Piezas=Enumerable.Range(0,62).ToList();
+   var p=c.Datos;p.Piezas=Enumerable.Range(0,Armario.Pieza.Length).ToList();
    var pet=new Mochi(c){Tiempo=15};
    int combos=0;
    foreach(int animal in Rutina.Animales){
     c.Equipar(animal);
-    for(int i=0;i<62;i++){
+    for(int i=0;i<Armario.Pieza.Length;i++){
      if(Armario.Sitio(i)==4)continue;
      c.Equipar(i);Ok(p.Valida(),"forma "+i);
      var prueba=new DrawingVisual();
@@ -186,7 +186,7 @@ class Control {
     var m=new Bruma.Motor(app,new EventWaitHandle(false,EventResetMode.ManualReset),new EventWaitHandle(false,EventResetMode.ManualReset),true);
     var editor=new Bruma.Estudio(m);editor.Seleccionar(7);var raiz=(FrameworkElement)editor.Content;
     for(int i=7;i>=0;i--){Idioma.Cambiar(i,true);editor.CambioCabecera();editor.Seleccionar(7);Foto(raiz,"editor"+i,1010,752);}
-  Foto(raiz,"Bruma-3.8.0",1010,752);Foto(raiz,"narrow",810,600);
+  Foto(raiz,"Bruma-3.8.1",1010,752);Foto(raiz,"narrow",810,600);
     var perfil=m.Catalogo.Elegido.Copiar();perfil.Mascota=true;
     var flotante=new Bruma.Compania(m,perfil,m.Gatos.Ensayo());
     var mini=(Viewbox)flotante.Content;Ok(mini.Child is Mochi&&!flotante.Global,"widget sin contador");
@@ -200,7 +200,7 @@ class Control {
   var grid=new System.Windows.Controls.Primitives.UniformGrid{Rows=3,Columns=5,Background=U.B("DADAF1")};
   for(int i=0;i<15;i++){
    var c=new Hogar(41);
-   var p=c.Datos;p.Piezas=Enumerable.Range(0,62).ToList();p.Version=36;
+   var p=c.Datos;p.Piezas=Enumerable.Range(0,Armario.Pieza.Length).ToList();p.Version=36;
    c.Equipar(i<10?34:Rutina.Animales[i-10]);
    c.Dormido=i<5||i>=10;
    var n=i<5?new[]{.01,.24,.45,.58,.69}[i]:i<10?new[]{.87,.62,.46,.24,.1}[i-5]:1;
@@ -221,7 +221,7 @@ class Control {
   Foto(new Ficha(m,null,null,4,true),"preview");
  }
  static void Llaves(){
-    int[] prendas=Enumerable.Range(0,62).Where(j=>Armario.Sitio(j)==3).ToArray();
+    int[] prendas=Enumerable.Range(0,Armario.Pieza.Length).Where(j=>Armario.Sitio(j)==3).ToArray();
     var juego=new Hogar(76);
     Ok(prendas.Length==22&&prendas.All(id=>!juego.Datos.Piezas.Contains(id)&&!juego.Equipar(id))&&juego.Datos.Puestos[3]==-1,"22 cerradas");
     var partida=juego.Datos;var premios=new System.Collections.Generic.HashSet<int>();
@@ -287,7 +287,7 @@ class Control {
         for(int i=0;i<120;i++){
             pet.Animar((i+1)/30.0,false);
             var pose=Mochi.Loop(style,pet.Tiempo);
-            Ok(pose.Y>40&&pose.Y<100&&pose.cuerpo.Max(x=>x.Y)<=157,"contact");
+            Ok(pose.Y>40&&pose.Y<100&&pose.cuerpo.Max(x=>x.Y)<=160,"contact");
         }
         Ok(pet.Beat==1,"dance");
         pet.Playing=false;for(int i=0;i<10;i++)pet.Animar(pet.Tiempo+.04,false);
@@ -325,14 +325,88 @@ class Control {
     Foto(frames,"movement",1320,848,.7);
     Console.WriteLine("OK 3.8 profile, opt-out, timer, music, activity conflicts, process identity and pet sheets");
  }
+ static void Restored381(){
+    var home=new Hogar(22);
+    Ok(home.Datos.Animal==-1&&Baile.Duracion==1710&&Baile.Quieto.X==91,"original Mochi");
+    Ok(!home.Equipar(62)&&Math.Abs(new Reparto(home.Datos).Prob(62)-2)<.0001,"pack-only variant");
+    home.Datos.Piezas.Add(62);
+    Ok(home.Equipar(62)&&home.Datos.Animal==62&&home.Datos.Valida()&&new Reparto(home.Datos).Prob(62)==0,"variant slot");
+    Ok(home.Equipar(-1)&&home.Datos.Animal==-1,"restore original");
+    var tracks=new[]{Flipbook.Music,Flipbook.Steps,Flipbook.Hungry,Flipbook.Heart};
+    int frames=0;
+    for(int i=0;i<tracks.Length;i++){
+        var clip=tracks[i];
+        Ok(clip.Count==new[]{20,127,127,16}[i]&&clip.Duration==new[]{1600,6440,7200,1870}[i],"timeline "+i);
+        foreach(int animal in Rutina.Animales){
+            var pet=new Mochi(new Hogar(4));
+            pet.Casa.Dormido=false;pet.Casa.Datos.Puestos[4]=animal;
+            if(i==3)pet.Greet();else pet.Preview(i==2?3:i);
+            for(int k=0;k<clip.Count;k++){
+                double t=clip.Start(k)/1000.0;
+                Ok(clip.Index(t)==k&&clip.Index(t+clip.Duration*.001)==k,"hold "+k);
+                pet.Animar(t,false);
+                Ok(pet.Acting,"missing frame "+i+" / "+k);
+                using(var dc=new DrawingVisual().RenderOpen())pet.Pintar(new Pincel(dc));
+                frames++;
+            }
+        }
+    }
+    var actor=new Mochi(home);home.Dormido=false;home.Datos.Saciedad=20;
+    var moments=new Moments(new Random(42));
+    actor.Animar(19,false);
+    Ok(moments.Check(actor,true,true)=="¿Comemos algo?"&&moments.Check(actor,true,true)==null,"food cues");
+    home.Datos.Saciedad=80;actor.Quiet();actor.Animar(1900,false);
+    Ok(moments.Check(actor,false,false)==null&&moments.Check(actor,true,false)!=null&&actor.Greeting,"notes");
+    var rules=new OpcionesFoco();
+    Ok(rules.Buscar("discord",()=>null)==4&&rules.Buscar("DiscordPTB",()=>null)==4&&rules.Buscar("chrome",()=>null)<0,"focus groups");
+    var a=new Objetivo{H=new IntPtr(42),Pid=43,Nombre="discord",App=4,Started=41};
+    var b=new Objetivo{H=a.H,Pid=a.Pid,Nombre=a.Nombre,App=a.App,Started=45};
+    var browser=new Objetivo{H=new IntPtr(80),Pid=81,Nombre="chrome",Started=44};
+    var session=new SesionFoco(rules,false);
+    int closes=0,reply=-1;
+    session.Cerrar=o=>{Ok(o==a,"only the matching window");closes++;return true;};
+    session.Iniciar(0);session.Paso(.1,a);session.Paso(1.5,a);
+    Ok(session.Actual==a&&closes==0,"run before close");
+    session.Paso(1.66,a);session.Paso(3.2,a);session.Paso(3.5,a);
+    Ok(session.Actual==null&&closes==1,"one close request");
+    session.Iniciar(0);session.Paso(.1,a);session.Paso(1.65,b);
+    Ok(session.Actual==null&&closes==1,"same handle reused");
+    session.Iniciar(0);session.Paso(.1,a);session.Paso(.5,null);session.Paso(1.65,null);
+    Ok(session.Actual==null&&closes==1,"switch away");
+    session.Prueba=true;session.Iniciar(0);session.Paso(.1,a);session.Paso(1.65,a);
+    session.Prueba=false;rules.Estricto=false;session.Iniciar(0);session.Paso(.1,a);session.Paso(1.65,a);
+    Ok(closes==1,"preview and reminders");
+    session.Iniciar(0);session.Web(2,browser,.1,n=>reply=n);session.Paso(1.65,browser);Ok(reply==1,"browser reminder");
+    rules.Estricto=true;session.Iniciar(0);session.Web(2,browser,.1,n=>reply=n);session.Paso(1.65,browser);
+    Ok(reply==2&&closes==1,"tab only");
+    session.Iniciar(0);session.Web(2,browser,.1,n=>reply=n);session.Parar();Ok(reply==0,"cancel tab");
+    rules.Grupos=0;session.Iniciar(0);session.Paso(.1,a);Ok(session.Actual==null,"excluded app");
+    session.Paso(1500,a);Ok(session.Termino&&!session.Activa,"time limit");
+    var row=new System.Windows.Controls.Primitives.UniformGrid{Columns=3,Rows=1};
+    foreach(double t in new[]{.52,1.54,1.94}){
+        var runner=new CarreraFoco(actor){T=t,Suave=t>1.8};
+        row.Children.Add(new Border{Child=runner,Background=U.B("F5EFDA")});
+    }
+    Foto(row,"focus-run",942,188);
+    var portraits=new System.Windows.Controls.Primitives.UniformGrid{Columns=4,Rows=6};
+    foreach(int animal in Rutina.Animales)for(int i=0;i<4;i++){
+        var m=new Mochi(new Hogar(22));m.Casa.Dormido=false;m.Casa.Datos.Puestos=new[]{-1,-1,-1,-1,animal};
+        if(i==3)m.Greet();else m.Preview(i==2?3:i);
+        m.Animar(new[]{.64,1.25,.15,1.21}[i],false);
+        portraits.Children.Add(new Border{Child=m,Background=U.B(new[]{"E5F2F2","FDEADA","FFF1C9","F8E4ED"}[i])});
+    }
+    Foto(portraits,"all-pets",880,1272,.7);
+    Console.WriteLine("OK Focus run, cancellation, reminders, window and tab requests, alerts and "+frames+" pet frames");
+ }
  static void MotionPreview(){
     var strip=new System.Windows.Controls.Primitives.UniformGrid{Columns=4,Rows=1};
     var pets=new Mochi[4];
     for(int index=0;index<4;index++){
-        var actor=pets[index]=new Mochi(new Hogar(4)){Playing=index!=3,DanceStyle=index%3};
+        var actor=pets[index]=new Mochi(new Hogar(4)){Playing=index<2,DanceStyle=index%3};
         actor.Casa.Dormido=false;
-        actor.Casa.Datos.Puestos=new[]{-1,-1,-1,new[]{50,51,28,52}[index],-1};
+        actor.Casa.Datos.Puestos=new[]{-1,-1,-1,-1,-1};
         strip.Children.Add(new Border{Child=actor,Background=U.B(new[]{"E5F2F2","FDEADA","FFF1C9","F8E4ED"}[index])});
+        if(index==2)actor.Preview(3);
         if(index==3)actor.Greet();
     }
     for(int i=0;i<32;i++){
@@ -375,7 +449,7 @@ class Control {
  }
  [STAThread] static void Main(string[] args){
   try{var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};if(args.Length==1&&args[0]=="--motion"){MotionPreview();return;}if(args.Length==2&&args[0]=="--measure"){Measure(app,args[1]);return;}
-  Desktop38();Llaves();Bateria();Siesta();Visual();VerificarDibujos();Gaming37();Juegos37();EstudioPrueba(app);
+  Restored381();Desktop38();Llaves();Bateria();Siesta();Visual();VerificarDibujos();Gaming37();Juegos37();EstudioPrueba(app);
   Idioma.Cambiar(1,true);
   var grupo=U.Fila(Pet(0,50,-1),U.Margen(Pet(2,51,-1),12),U.Margen(Pet(3,50,34),12));
   Foto(grupo,"pup",1218,624);

@@ -6,7 +6,7 @@ namespace Bruma.Jardin {
     internal static class Atelier {
         const string negro="000000",blanco="FFF9EB",tinta="3C3040";
         static readonly string[] piel={"FFF9F6","E9AD73","FFFCF4","F59452"};
-        internal static string Pelo(int id){return id<Armario.Animal?"F4BC6B":piel[id-Armario.Animal];}
+        internal static string Pelo(int id){return id==Armario.Canela?"F4BC6B":id<Armario.Animal?"FFFFFF":piel[id-Armario.Animal];}
         internal static void Colita(Pincel b,Pose p,int id,string pelo){
             double lado=p.cola.X<p.X?-1:1;
             b.Mover(p.cola.X,p.cola.Y,lado,0,1);

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Bruma Focus",
+  "version": "3.8.1",
+  "description": "Let your pet warn you or request closing the active tab during an enabled Bruma Focus session.",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://*.instagram.com/*",
+    "https://*.tiktok.com/*",
+    "https://*.facebook.com/*",
+    "https://*.x.com/*",
+    "https://*.twitter.com/*",
+    "https://*.reddit.com/*",
+    "https://*.threads.com/*",
+    "https://*.threads.net/*",
+    "https://*.youtube.com/*",
+    "https://*.youtu.be/*",
+    "https://*.netflix.com/*",
+    "https://*.twitch.tv/*",
+    "https://*.disneyplus.com/*",
+    "https://*.primevideo.com/*",
+    "https://*.max.com/*",
+    "https://*.discord.com/*",
+    "https://*.discord.gg/*"
+  ],
+  "background": {
+    "service_worker": "focus.js"
+  },
+  "incognito": "not_allowed"
+}

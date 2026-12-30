@@ -34,6 +34,7 @@ namespace Bruma
             if(Prueba||EnVista||Activo==null)return;
             if(estudio!=null){
                 var e=estudio.Editando;
+                e.PositiveNotes=Activo.PositiveNotes;e.IdleSteps=Activo.IdleSteps;
                 e.DesktopCount=Activo.DesktopCount;e.MusicDance=Activo.MusicDance;
                 e.DanceStyle=Activo.DanceStyle;e.Teclea=Activo.Teclea;e.PetMinutes=Activo.PetMinutes;
             }

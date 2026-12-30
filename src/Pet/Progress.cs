@@ -10,7 +10,7 @@ namespace Bruma.Jardin {
     public long Teclas,Clics,XPJuegos;
     public int Partidas;
     internal long Experiencia{get{return Total+XPJuegos;}}
-    public int[] Puestos={-1,-1,16,-1,34};
+    public int[] Puestos={-1,-1,16,-1,-1};
     public List<int> Piezas=new List<int>{16,34};
     public int[] Almacen=Enumerable.Repeat(2,11).ToArray();
     public bool Nocturno=true;

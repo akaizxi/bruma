@@ -109,16 +109,19 @@ namespace Bruma.Jardin {
   static readonly Point[] desperezarD=P(119,94,141,77,149,78,153,87,146,95,124,111);
   internal void TroncoEnCama(Pincel b,int id,int traje,int cuello,double estirar,double plegar){
    string pelo=Atelier.Pelo(id);
-   if(id<0)b.E(cola.X,cola.Y,10,7,"D47735","38242C",4);else Atelier.Colita(b,this,id,pelo);
+   if(id==Armario.Canela)b.E(cola.X,cola.Y,10,7,"D47735","38242C",4);else if(id<0)b.E(cola.X,cola.Y,6.2,5.45,"000000");else Atelier.Colita(b,this,id,pelo);
    Trazo(b,cuerpo,false,0,pelo,traje,cuello,id==34?2:0);
 
    Trazo(b,Unir(Unir(brazoI,recogerI,plegar),desperezarI,estirar),false,1,pelo);
    Trazo(b,Unir(Unir(brazoD,recogerD,plegar),desperezarD,estirar),false,-1,pelo);
   }
   internal void CaraEnCama(Pincel b,int id,double cerrado,double apoyo,double tic){
-   if(id>=0)Atelier.Orejas(b,this,id,Atelier.Pelo(id),apoyo,tic);
+   if(!Armario.Dog(id))Atelier.Orejas(b,this,id,Atelier.Pelo(id),apoyo,tic);
    Trazo(b,cabeza,false,0,Atelier.Pelo(id),-1,-1,id==34?1:0);
-   if(id<0)Canela(b);else Atelier.Cara(b,this,id);
+   if(id==Armario.Canela)Canela(b);else if(id<0){
+    b.Mover(60,37,1,-14*apoyo-tic*8);b.Mover(-60,-37);Trazo(b,izq,true);b.Fin();b.Fin();
+    b.Mover(115,36,1,13*apoyo+tic*7);b.Mover(-115,-36);Trazo(b,der,true);b.Fin();b.Fin();
+   }else Atelier.Cara(b,this,id);
    b.Alfa(apoyo*.74);b.E(65,79,6.1,2.7,"FFB2A3");b.E(114,77,6.1,2.7,"FFB2A3");b.Fin();
    for(int i=0;i<3;i++){
     var p=cara[i];

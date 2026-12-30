@@ -7,102 +7,123 @@ namespace Bruma.Jardin {
     internal bool Playing,Busy;
     internal int DanceStyle;
     internal double Beat,DemoUntil=-1;
-    double phase,greet=-10;
-    internal bool Greeting {get{return Tiempo-greet<1.55 && !Casa.Dormido && Sueno==0;}}
-    internal void Greet(){if(!Casa.Dormido&&Sueno==0&&Tiempo-Bocado>1.6)greet=Tiempo;}
-    internal void TryDance(){greet=-10;phase=0;DemoUntil=Tiempo+3.2;}
+    double phase,greet=-10,begin;
+    int current,oneShot=-1;
+    internal bool Greeting{get{return Tiempo-greet<Flipbook.Heart.Duration*.001&&!Casa.Dormido&&Sueno==0;}}
+    internal bool Acting{get{return Greeting||Beat>0||Tiempo<DemoUntil;}}
+    internal bool Free{get{return !Casa.Dormido&&Sueno<=0&&Tiempo-Bocado>1.86&&!Busy;}}
+    internal void Greet(){
+        if(!Free)return;
+        greet=Tiempo;DemoUntil=-1;Beat=0;
+    }
+    internal void TryDance(){Preview(DanceStyle);}
+    internal void Preview(int style){
+        if(!Free)return;
+        greet=-10;phase=0;begin=Tiempo;current=oneShot=style;
+        DemoUntil=Tiempo+Track(style).Duration*.001;Beat=1;
+    }
+    internal void Quiet(){
+        Playing=false;greet=-10;DemoUntil=-1;Beat=phase=0;oneShot=-1;
+    }
+    internal static Flipbook Track(int style){
+        return style==0?Flipbook.Music:style==1?Flipbook.Steps:Flipbook.Hungry;
+    }
     void MusicStep(double dt,bool playingGame){
-        bool free=!Casa.Dormido&&Sueno==0&&!playingGame&&!Busy&&Tiempo-Bocado>1.86;
-        if(!free){greet=-10;DemoUntil=-1;Beat=0;}
-        bool on=free&&!Greeting&&(Playing||Tiempo<DemoUntil);
-        Beat=L(Beat+(on?5:-4)*dt);
-        if(Beat>0)phase+=dt;else phase=0;
+        if(!Free||playingGame){
+            greet=-10;DemoUntil=-1;Beat=0;oneShot=-1;return;
+        }
+        if(Greeting){Beat=0;return;}
+        bool preview=Tiempo<DemoUntil;
+        bool on=Playing||preview;
+        int target=preview?oneShot:DanceStyle;
+        if(on&&(Beat<=0||target!=current)){
+            current=target;begin=Tiempo;phase=0;
+        }
+        if(on)phase=Tiempo-begin;
+        Beat=L(Beat+(on?8:-6)*dt);
+        if(Beat==0)oneShot=-1;
     }
-    static Pose Step(double x,double y,double tilt,double left,double right,double foot,double look){
-        var pose=Baile.Crear(x,y,tilt,left,right,foot);
-        for(int i=0;i<3;i++)pose.cara[i].X+=look;
-        pose.izq[3].Y+=look*.64;pose.der[3].Y-=look*.64;
-        return pose;
-    }
-    // Contacts, passing positions and holds. The feet alternate support on the same baseline.
-    static readonly Pose[][] loops={
-      new[]{
-        Step(0,2,0,.3,.3,0,0),Step(-6,4,-.08,.12,.75,.1,-3),Step(-10,-3,-.14,.25,1,.92,-6),
-        Step(-9,-4,-.1,.2,1,1,-6),Step(-4,2,-.03,.12,.5,.45,-4),Step(-5,4,.03,.3,.35,0,-2),
-        Step(-9,-1,-.09,.35,.83,.72,-5),Step(-10,-2,-.12,.22,.9,.9,-6),Step(-4,2,-.04,.05,.42,.22,-3),Step(0,3,0,.1,.1,0,0),
-        Step(4,1,.05,.68,.08,-.22,3),Step(8,-3,.11,.92,.23,-.9,5),Step(9,-4,.14,1,.24,-1,6),
-        Step(6,2,.08,.6,.1,-.42,4),Step(4,4,0,.35,.3,0,1),Step(7,0,.11,.82,.2,-.6,5),
-        Step(10,-2,.12,.96,.22,-.96,7),Step(9,-2,.1,.9,.16,-.84,6),Step(6,1,.06,.52,.22,-.36,2),Step(2,3,.03,.3,.3,0,0)
-      },
-      new[]{
-        Step(0,4,.02,0,0,0,0),Step(-5,2,-.12,.12,.05,.52,-2),Step(-7,-5,-.12,.56,.27,1,-5),
-        Step(-6,-4,-.08,.5,.24,.9,-6),Step(-1,2,-.01,.11,.11,.1,-1),Step(4,4,.1,.03,.12,-.3,3),
-        Step(7,-5,.13,.27,.56,-1,5),Step(6,-4,.08,.24,.5,-.84,6),Step(2,1,.01,.07,.09,0,1),
-        Step(0,5,.02,.15,.15,0,0),Step(0,-4,0,.75,.75,0,0),Step(0,-2,0,.52,.52,0,0)
-      },
-      new[]{
-        Step(0,2,0,0,0,0,0),Step(-3,4,-.04,.12,.12,0,-1),Step(-4,-4,-.06,.97,.98,.64,-2),
-        Step(-3,-3,-.03,1,1,.5,-1),Step(0,2,0,0,0,0,0),Step(3,4,.04,.12,.12,0,1),
-        Step(4,-4,.06,.98,.97,-.64,2),Step(3,-3,.03,1,1,-.5,1)
-      }
-    };
+    int HeartIndex{get{return Flipbook.Heart.Index(Tiempo-greet);}}
+    bool TurningBack{get{int f=Flipbook.Heart[HeartIndex,0];return f==2||f==3;}}
     internal static Pose Loop(int style,double time){
-        var frames=loops[style];
-        double pos=(time/(style==0?.08:style==1?.09:.112))%frames.Length;
-        int i=(int)pos;
-        return Pose.Mezclar(frames[i],frames[(i+1)%frames.Length],Suave(pos-i));
+        int i=Track(style).Index(time);
+        return style==0?Pose.Dance(i):style==1?Pose.Shuffle(i):Pose.Request(i);
     }
-    double Turn {get{return 2*Math.PI*Suave((Tiempo-greet)/.89);}}
-    bool TurningBack {get{return Math.Cos(Turn)<-.25;}}
-    Pose Perform(Pose pose,ref double eyes){
+    Pose Perform(Pose original,ref double eyes){
         if(Greeting){
             double t=Tiempo-greet;
-            double s=Math.Sin(Turn),hop=Math.Sin(Math.Min(1,t/.89)*Math.PI);
-            var spin=Step(s*5,-8*hop,.09*s,.2,.2,s,-16*s);
-            foreach(var part in new[]{spin.cabeza,spin.izq,spin.der,spin.cara,spin.cuerpo,spin.brazoI,spin.brazoD})
-                for(int i=0;i<part.Length;i++)part[i].X=89+(part[i].X-89)*(1-.22*s*s);
-            eyes=Gesto(t-.83,.1,.35,.21);
-            return Pose.Mezclar(pose,spin,Gesto(t,.1,1.18,.27));
+            eyes=0;
+            return Pose.Mezclar(original,Pose.Turn(HeartIndex),Gesto(t,.057,1.68,.133));
         }
-        if(Beat<=0)return pose;
-        eyes*=1-Beat;
-        return Pose.Mezclar(pose,Loop(DanceStyle,phase),Suave(Beat));
+        if(Beat<=0)return original;
+        eyes=current==0?Flipbook.Music[Flipbook.Music.Index(phase),7]*Beat:eyes*(1-Beat);
+        return Pose.Mezclar(original,Loop(current,phase),Suave(Beat));
     }
-    static void Back(Pincel b,Pose f,int[] outfit){
-        f.BackView(b,outfit[4],outfit[3]);
-    }
-    void Props(Pincel b,Pose pose){
+    void Props(Pincel b,Pose pose,int animal){
         if(Greeting){
-            double t=Tiempo-greet-.72;
-            if(t>0){
-                double u=Suave(t/.83);
-                b.Alfa(Gesto(t,.13,.4,.3));b.Corazon(110+33*u,113-62*u,1.15+.54*u,"FF7977");b.Fin();
+            int index=HeartIndex;
+            if(index<10)return;
+            double opacity=Gesto(Tiempo-greet-.7,.12,.86,.18);
+            pose.Plead(b,opacity);
+            if(index>=12){
+                double x=89+Flipbook.Heart[index,3],y=73+Flipbook.Heart[index,4];
+                b.Alfa(opacity);b.Corazon(x,y,index==12?.67:1.64,"FA7583");
+                if(index==13){
+                    b.Linea(x+16,y-22,x+20,y-27,"E35F68",3);
+                    b.Linea(x+23,y-13,x+30,y-16,"E35F68",3);
+                }
+                b.Fin();
             }
-        }else if(DanceStyle==2&&Beat>0){
+        }else if(Beat>0&&current>=2){
+            int i=Flipbook.Hungry.Index(phase);
+            bool high=Flipbook.Hungry[i,4]==1;
             b.Alfa(Suave(Beat));
             foreach(int side in new[]{-1,1}){
                 var hand=side<0?pose.brazoI:pose.brazoD;
                 var tip=Pose.Entre(hand[2],hand[3],.5);
-                double lift=L((121-tip.Y)/28);
-                b.Mover(tip.X,tip.Y,.88,side*(140-lift*109));
-                b.Linea(0,1,0,-18,Pincel.T,7);b.Linea(0,1,0,-18,"FFCF66",3);
-                b.E(0,-23,10,13,"FFB44B",Pincel.T,3.3);
-                b.Forma("M-9 -21 Q0 -16 9 -21",null,"FFF1AD",4);
-                b.E(-3,-28,2.1,3,"FFFFCC");b.Fin();
+                if(current==3){
+                    int food=Rutina.De(animal).Menu[Flipbook.Hungry[i,5]==0?2:0];
+                    b.Mover(tip.X+side*10,tip.Y+(high?-9:7),.49,side*(high?28:57));
+                    Rutina.Plato(b,food);b.Fin();
+                }else{
+                    b.Mover(tip.X,tip.Y,.73,side*(high?41:145));
+                    b.Linea(0,1,0,-18,Pincel.T,7);b.Linea(0,1,0,-18,"FFCF66",3);
+                    b.E(0,-23,10,13,"FFB44B",Pincel.T,3.3);
+                    b.Forma("M-9 -21 Q0 -16 9 -21",null,"FFF1AD",4);
+                    b.E(-3,-28,2.1,3,"FFFFCC");b.Fin();
+                }
             }
             b.Fin();
         }
     }
  }
- internal sealed partial class Pose {
-    internal void BackView(Pincel b,int animal,int outfit){
-        string fur=Atelier.Pelo(animal);
-        Trazo(b,brazoI,false,1,fur);Trazo(b,brazoD,false,-1,fur);
-        Trazo(b,cuerpo,false,0,fur,outfit,-1,animal==34?2:0);
-        if(animal>=0)Atelier.Orejas(b,this,animal,fur);
-        Trazo(b,cabeza,false,0,fur,-1,-1,animal==34?1:0);
-        if(animal<0){Trazo(b,izq,true);Trazo(b,der,true);}
-        b.E(89,130,10,8,animal<0?"D47735":fur,"38242C",3.6);
+
+ internal sealed class Moments {
+    internal static readonly string[] Notes={"Que tengas un lindo día","Te extraño","Estoy orgulloso de vos","Gracias por cuidarme","Un abrazo para vos"};
+    readonly Random random;
+    int previous=-1;
+    double nextNote,nextStep,nextFood,available;
+    internal Moments(Random rng){
+        random=rng;nextNote=random.Next(900,1801);nextStep=random.Next(150,421);nextFood=18;
+    }
+    internal string Note(){
+        int index=random.Next(Notes.Length-1);
+        if(index>=previous&&previous>=0)index++;
+        previous=index;return Notes[index];
+    }
+    internal string Check(Mochi pet,bool notes,bool steps){
+        double now=pet.Tiempo;
+        if(now<available||!pet.Free||pet.Acting||pet.Playing||pet.Bailando||now-pet.Caricia<3)return null;
+        if(pet.Casa.Datos.Saciedad<=30&&now>=nextFood){
+            available=now+24;nextFood=now+1200;pet.Preview(3);return "¿Comemos algo?";
+        }
+        if(notes&&now>=nextNote){
+            available=now+30;nextNote=now+random.Next(1500,2701);pet.Greet();return Note();
+        }
+        if(steps&&now>=nextStep){
+            available=now+25;nextStep=now+random.Next(240,541);pet.Preview(1);
+        }
+        return null;
     }
  }
 }

@@ -28,6 +28,8 @@ namespace Bruma
         public Lugar Gato{get;set;}
         public int TamanoGato{get;set;}
         public bool DesktopCount{get;set;}
+        public bool PositiveNotes{get;set;}
+        public bool IdleSteps{get;set;}
         public bool MusicDance{get;set;}
         public int DanceStyle{get;set;}
         public int PetMinutes{get;set;}
@@ -140,7 +142,7 @@ namespace Bruma
         internal static readonly string[] Posiciones={"Arriba a la derecha","Arriba a la izquierda","Abajo a la derecha","Abajo a la izquierda","Personalizada"};
         public Perfil(){
             Modulos=new[]{new Lugar(),new Lugar(),new Lugar()};UltimaFicha=-1;
-            Gato=new Lugar{Encima=true,Opacidad=100};TamanoGato=100;DesktopCount=Teclea=OcultarGato=true;PetMinutes=25;Apodo="Mochi";
+            Gato=new Lugar{Encima=true,Opacidad=100};TamanoGato=100;PositiveNotes=IdleSteps=DesktopCount=Teclea=OcultarGato=true;PetMinutes=25;Apodo="Mochi";
             Barra=Widget=Clima=Musica=true;
             OpacidadNotas=89;PosicionNotas=1;
             Opciones=new Preferencias();Opacidad=96;Tamano=100;
@@ -153,7 +155,7 @@ namespace Bruma
         internal static int Limite(int n,int a,int b){return Math.Max(a,Math.Min(b,n));}
         internal void Validar(){
             DanceStyle=Limite(DanceStyle,0,2);
-            if(PetMinutes<1||PetMinutes>180)PetMinutes=25;
+            if(PetMinutes<0||PetMinutes>180)PetMinutes=25;
             if(Gato==null)Gato=new Lugar{Encima=true,Opacidad=100};
             if(!(Math.Abs(Gato.X)<100000&&Math.Abs(Gato.Y)<100000))Gato.Movido=false;
             Gato.Opacidad=Limite(Gato.Opacidad,30,100);TamanoGato=Limite(TamanoGato,65,175);

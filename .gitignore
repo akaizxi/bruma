@@ -4,6 +4,8 @@
 /Portadas/
 /browser/chrome.json
 /browser/edge.json
+/browser/focus-chrome.json
+/browser/focus-edge.json
 *.pdb
 *.user
 *.suo

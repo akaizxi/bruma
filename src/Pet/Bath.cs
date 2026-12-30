@@ -77,7 +77,19 @@ namespace Bruma.Jardin {
         b.E(180,243,122,12,"2F75553B");
         b.Caja(85,158,190,63,29,"B9DCE2","6A5048",3.5);
         var vestir=new[]{-1,-1,-1,-1,m.Animal};
-        b.Mover(70,7);m.Pintar(b,Baile.Quieto,vestir,false);b.Fin();
+        int frame=(int)(t*12)%12;
+        double amount=Arrastra?1:Fase==2?1-Descanso.S(t-m.Agua,.55,1.2):0;
+        Pose pose=Pose.Mezclar(Baile.Quieto,Pose.Wash(frame,Fase!=0),amount);
+        b.Mover(70,7);m.Pintar(b,pose,vestir,false);b.Fin();
+        if(Fase==2&&amount>0){
+            b.Alfa(amount);
+            for(int j=0;j<6;j++){
+                int side=(j%2==0)?-1:1;
+                double u=Descanso.S(t-m.Agua,j*.04,.57+j*.04);
+                b.E(180+side*(40+50*u),113-36*Math.Sin(u*Math.PI)+15*(j/2),3.5,4.8,"98D4EB","5597AB",1.5);
+            }
+            b.Fin();
+        }
         b.Caja(84,185,192,56,28,"FDF9EE","5B4840",3.7);
         b.Caja(74,182,212,15,7,"FFFDF4","5B4840",3.6);
         b.Mover(180,218,.63);b.Corazon(0,0,1.4,"EF9593");b.Fin();

@@ -255,7 +255,7 @@ Diez millones de huellas|10M paw prints|10 млн следов|10 milionów śla
 10.000.000 · 50 sobres y 10 packs|10M · 50 packs + 10 meal kits|10 млн · 50 наборов + 10 пайков|10 mln · 50 paczek + 10 posiłków|10 milhões · 50 pacotes + 10 refeições|1000만 · 50팩 + 식사 10세트|1000万 · 50パックと食事10セット|1000万 · 50 包和 10 份餐盒
 Cambiar paisaje|Change scenery|Сменить пейзаж|Zmień scenerię|Mudar paisagem|배경 바꾸기|景色を変更|更换风景
 Usás 1 pack. La comida se guarda para más tarde.|Use 1 meal kit to stock up for later.|1 паёк пополнит запасы на потом.|Zużywasz 1 zestaw. Jedzenie trafi do zapasów.|Use 1 kit e guarde a comida para depois.|식사 1세트를 사용해 먹이를 저장해요.|食事1セットを使って保存します。|消耗 1 份餐盒，食物存入储藏室。
-Un segundito…|Just a second…|Секундочку…|Chwileczkę…|Um segundo…|잠시만요…|ちょっと待ってね…|稍等一下…
+Un segundito…|Just a moment…|Секундочку…|Chwileczkę…|Um segundo…|잠깐만…|ちょっと待ってね…|稍等一下…
 ¡Pancita llena!|All full!|Сыт по горло!|Pełny brzuszek!|Barriguinha cheia!|배불러요!|おなかいっぱい！|吃饱啦！
 Conseguí más comida escribiendo o en sobres|Type or open packs for more food|Печатайте или открывайте наборы для еды|Pisz lub otwieraj paczki po jedzenie|Digite ou abra pacotes para obter comida|타이핑하거나 팩을 열어 먹이를 얻어요|入力やパックでごはんを入手|打字或开包获取更多食物
 Despertar|Wake up|Разбудить|Obudź|Acordar|깨우기|起こす|叫醒
@@ -451,3 +451,35 @@ No se pudo abrir el monitor.|Could not open Resource Monitor.|Не удалос�
 Para suspender, usá el Monitor de recursos. La RAM puede seguir ocupada.|Use Resource Monitor to suspend an app. It may keep its RAM.|Для приостановки открой монитор ресурсов. Память может остаться занятой.|Do wstrzymania użyj Monitora zasobów. RAM może pozostać zajęta.|Use o Monitor de Recursos para suspender. A memória pode continuar ocupada.|일시 중지는 리소스 모니터에서 합니다. RAM은 계속 사용될 수 있습니다.|停止にはリソース モニターを使用します。メモリは解放されない場合があります。|可在资源监视器中挂起应用。内存可能仍被占用。
 Conectando…|Connecting…|Подключение…|Łączenie…|Conectando…|연결 중…|接続中…|正在连接…
 Buscando la partida…|Looking for the shared game…|Поиск игры…|Szukanie gry…|Buscando o jogo…|게임 찾는 중…|ゲームを検索中…|正在查找存档…
+Manual|Manual|Вручную|Ręcznie|Manual|수동|手動|手动
+Juegos|Games|Игры|Gry|Jogos|게임|ゲーム|游戏
+Redes sociales|Social media|Соцсети|Social media|Redes sociais|소셜 미디어|SNS|社交网络
+Ver regaño|Preview|Пример|Podgląd|Prévia|미리 보기|お試し|预览
+Solo avisar|Remind me|Напомнить|Przypomnij|Só avisar|알림만|注意のみ|仅提醒
+Avisar y cerrar|Remind and close|Напомнить и закрыть|Przypomnij i zamknij|Avisar e fechar|알리고 닫기|注意して閉じる|提醒并关闭
+Guardá tu progreso. Se pedirá cerrar la ventana o pestaña activa elegida.|Save your work. Bruma will ask the selected active window or tab to close.|Сохраните работу. Bruma запросит закрытие выбранного активного окна или вкладки.|Zapisz pracę. Bruma poprosi o zamknięcie wybranego aktywnego okna lub karty.|Salve seu progresso. O Bruma solicitará o fechamento da janela ou aba ativa selecionada.|먼저 저장하세요. 선택한 창이나 탭이 활성화되면 닫기를 요청합니다.|作業を保存してください。対象のウィンドウやタブがアクティブになると、閉じるように要求します。|请先保存。Bruma 会请求关闭选中的活动窗口或标签页。
+Elegí una categoría|Choose a category|Выберите категорию|Wybierz kategorię|Escolha uma categoria|카테고리를 선택하세요|カテゴリを選んでください|请选择类别
+Elegir juegos|Choose games|Выбрать игры|Wybierz gry|Escolher jogos|게임 선택|ゲームを選ぶ|选择游戏
+Agregar juego|Add game|Добавить игру|Dodaj grę|Adicionar jogo|게임 추가|ゲームを追加|添加游戏
+Vincular Bruma Focus|Link Bruma Focus|Подключить Bruma Focus|Połącz Bruma Focus|Vincular Bruma Focus|Bruma Focus 연결|Bruma Focus を接続|连接 Bruma Focus
+Chrome y Edge requieren la extensión para cerrar pestañas.|Closing tabs in Chrome or Edge requires the extension.|Для закрытия вкладок в Chrome и Edge нужно расширение.|Zamykanie kart w Chrome i Edge wymaga rozszerzenia.|Para fechar abas no Chrome e no Edge, instale a extensão.|Chrome과 Edge에서 탭을 닫으려면 확장 프로그램이 필요합니다.|Chrome や Edge のタブを閉じるには拡張機能が必要です。|关闭 Chrome 或 Edge 标签页需要扩展程序。
+No disponible|Unavailable|Недоступно|Niedostępne|Indisponível|사용할 수 없음|使用できません|不可用
+Windows no aceptó el cierre. Cerrá la ventana manualmente.|Windows declined the request. Close the window manually.|Windows отклонила запрос. Закройте окно вручную.|Windows odrzucił prośbę. Zamknij okno ręcznie.|O Windows recusou a solicitação. Feche a janela manualmente.|Windows에서 요청을 거부했습니다. 창을 직접 닫아 주세요.|Windows に要求を拒否されました。手動で閉じてください。|Windows 拒绝了请求，请手动关闭窗口。
+¿Volvemos a lo nuestro?|Back to work?|Вернёмся к делу?|Wracamy do pracy?|Vamos voltar?|다시 집중할까?|そろそろ戻ろうか？|继续专心吧？
+¡Saltemos la distracción!|Hop back to it!|Прыг за дело!|Hop do pracy!|Vamos pular essa!|다시 폴짝, 집중!|ぴょんと戻ろう！|跳过干扰吧！
+¡Eso puede esperar!|That can wait!|Это подождёт!|To może zaczekać!|Isso pode esperar!|그건 나중에 해도 돼!|それはあとでね！|那个可以等一等！
+¡Miau! A concentrarse.|Meow! Focus time.|Мяу! За дело.|Miau! Skup się.|Miau! Foco agora.|야옹! 집중할 시간이야.|ニャー、集中だよ！|喵！专心啦。
+¡Te vi! Volvé a lo tuyo.|I saw that! Back to it.|Вижу! За дело.|Widzę cię! Do pracy.|Eu vi! Volta lá.|다 봤어! 다시 집중해.|見たよ！戻ろう。|看到啦！快回来。
+¡Ey! Nada de distraerse.|Hey! Stay focused.|Эй, не отвлекайся!|Hej! Skup się.|Ei! Sem distrações.|집중하자!|ねえ、集中して！|嘿！别分心。
+Mensajes de cariño|Kind messages|Тёплые слова|Miłe wiadomości|Mensagens de carinho|다정한 메시지|やさしいメッセージ|暖心留言
+Baile ocasional|Occasional dance|Иногда танцевать|Taniec od czasu do czasu|Dançar de vez em quando|가끔 춤추기|ときどき踊る|偶尔跳舞
+Pedir comida|Ask for food|Попросить еды|Poproś o jedzenie|Pedir comida|밥 달라고 하기|おねだり|讨食
+Mandar cariño|Send a heart|Подарить сердце|Wyślij serce|Mandar carinho|하트 보내기|ハートを送る|送爱心
+¿Comemos algo?|Snack time?|Перекусим?|Coś zjemy?|Vamos comer?|뭐 좀 먹을까?|何か食べよう？|吃点东西吗？
+Que tengas un lindo día|Have a lovely day|Хорошего дня|Miłego dnia|Tenha um lindo dia|좋은 하루 보내|すてきな一日を|祝你今天愉快
+Te extraño|I miss you|Скучаю по тебе|Tęsknię za tobą|Que saudade de você|보고 싶어|会いたいな|想你了
+Estoy orgulloso de vos|I'm proud of you|Горжусь тобой|Jestem z ciebie dumny|Tenho orgulho de você|네가 자랑스러워|きみは自慢だよ|我为你骄傲
+Gracias por cuidarme|Thanks for looking after me|Спасибо за заботу|Dzięki za opiekę|Obrigado por cuidar de mim|돌봐 줘서 고마워|いつもありがとう|谢谢你照顾我
+Un abrazo para vos|A hug for you|Обнимаю тебя|Przytulam cię|Um abraço pra você|꼭 안아 줄게|ぎゅっとハグ|给你一个拥抱
+Tu compañero|Your partner|Напарник|Twój partner|Sua dupla|파트너|パートナー|搭档
+Canela · Perrito|Canela · Puppy|Canela · Щенок|Canela · Piesek|Canela · Filhote|Canela · 강아지|Canela · 子犬|Canela · 小狗

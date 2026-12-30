@@ -16,8 +16,8 @@ namespace Bruma{
         static readonly string Carpeta=Path.Combine(Programa.Directorio,"browser");
         static readonly string Ruta=Path.Combine(Programa.Datos,"web-hoy.txt");
         static string Hoy{get{return DateTime.Today.ToString("yyyy-MM-dd");}}
-        static string Clave(bool edge){return @"Software\"+(edge?@"Microsoft\Edge":@"Google\Chrome")+@"\NativeMessagingHosts\"+Host;}
-        static string Archivo(bool edge){return Path.Combine(Carpeta,edge?"edge.json":"chrome.json");}
+        static string Clave(bool edge,bool foco=false){return @"Software\"+(edge?@"Microsoft\Edge":@"Google\Chrome")+@"\NativeMessagingHosts\"+(foco?"com.bruma.focus":Host);}
+        static string Archivo(bool edge,bool foco=false){return Path.Combine(Carpeta,(foco?"focus-":"")+(edge?"edge.json":"chrome.json"));}
         internal static long[] Leer(string dia){
             try{
                 var datos=File.ReadAllLines(Ruta);
@@ -51,10 +51,19 @@ namespace Bruma{
             foreach(bool edge in new[]{false,true}){
                 string archivo=Archivo(edge);
                 using(var k=Registry.CurrentUser.OpenSubKey(Clave(edge))){
-                    if(k!=null&&string.Equals(k.GetValue("") as string,archivo,StringComparison.OrdinalIgnoreCase)&&File.ReadAllText(archivo).Contains("\""+origen+"\""))permitido=true;
+                    if(k!=null&&string.Equals(k.GetValue("") as string,archivo,StringComparison.OrdinalIgnoreCase)&&File.Exists(archivo)&&File.ReadAllText(archivo).Contains("\""+origen+"\""))permitido=true;
                 }
             }
-            if(!permitido)return;
+            if(!permitido){
+                foreach(bool edge in new[]{false,true})using(var k=Registry.CurrentUser.OpenSubKey(Clave(edge,true))){
+                    string ruta=Archivo(edge,true);
+                    if(k!=null&&string.Equals(k.GetValue("") as string,ruta,StringComparison.OrdinalIgnoreCase)&&
+                       File.Exists(ruta)&&File.ReadAllText(ruta).Contains("\""+origen+"\"")){
+                        CanalFoco.Recibir();return;
+                    }
+                }
+                return;
+            }
             var js=new JavaScriptSerializer{MaxJsonLength=384,RecursionLimit=4};
             using(var lector=new BinaryReader(Console.OpenStandardInput()))
             using(var escritor=new BinaryWriter(Console.OpenStandardOutput())){
@@ -67,42 +76,43 @@ namespace Bruma{
                 }
             }
         }
-        static void Asociar(bool edge,string id,bool quitar){
+        static void Asociar(bool edge,string id,bool quitar,bool foco){
             if(!quitar&&!Regex.IsMatch(id,"^[a-p]{32}$"))throw new Exception("Pegá el ID de 32 letras de la extensión Bruma.");
-            string ruta=Archivo(edge);
-            using(var activo=Registry.CurrentUser.OpenSubKey(Clave(edge))){
+            string ruta=Archivo(edge,foco);
+            using(var activo=Registry.CurrentUser.OpenSubKey(Clave(edge,foco))){
                 if(activo!=null&&!string.Equals(activo.GetValue("") as string,ruta,StringComparison.OrdinalIgnoreCase))
                     throw new Exception("Ya hay otra copia vinculada. Desvinculala desde esa carpeta primero.");
             }
             if(quitar){
-                Registry.CurrentUser.DeleteSubKey(Clave(edge),false);
+                Registry.CurrentUser.DeleteSubKey(Clave(edge,foco),false);
                 if(File.Exists(ruta))File.Delete(ruta);
                 return;
             }
-            var json=new JavaScriptSerializer().Serialize(new{name=Host,description="Bruma · Daily network usage",path=Programa.Exe,type="stdio",allowed_origins=new[]{"chrome-extension://"+id+"/"}});
+            var json=new JavaScriptSerializer().Serialize(new{name=foco?"com.bruma.focus":Host,description=foco?"Bruma Focus":"Bruma · Daily network usage",path=Programa.Exe,type="stdio",allowed_origins=new[]{"chrome-extension://"+id+"/"}});
             File.WriteAllText(ruta,json,new UTF8Encoding(false));
-            using(var clave=Registry.CurrentUser.CreateSubKey(Clave(edge)))clave.SetValue("",ruta);
+            using(var clave=Registry.CurrentUser.CreateSubKey(Clave(edge,foco)))clave.SetValue("",ruta);
         }
         internal static bool Procesar(string[] args){
             if(args.Length==0)return false;
             if(args[0].StartsWith("chrome-extension://",StringComparison.Ordinal)){try{Recibir(args[0]);}catch(Exception){}return true;}
-            if(args[0]!="--link-browser" && args[0]!="--vincular")return false;
-            var app=new Application();
+            bool foco=args[0]=="--link-focus"||args[0]=="--vincular-focus";
+            if(!foco&&args[0]!="--link-browser" && args[0]!="--vincular")return false;
+            var app=Application.Current==null?new Application():null;
             var formulario=new StackPanel{Margin=new Thickness(25)};
             var w=new Window{Title="Bruma · Conectar navegador",SizeToContent=SizeToContent.Height,Width=460,WindowStartupLocation=WindowStartupLocation.CenterScreen,
                 ResizeMode=ResizeMode.NoResize,Background=D.Base,Content=formulario};
-            formulario.Children.Add(D.Texto("Desglose del navegador",21,D.Blanco,true));
-            var info=D.Texto("Cargá la carpeta browser/extension como extensión sin empaquetar. Pegá el ID para autorizar el envío de cuatro totales a Bruma en esta PC. Esto registra un conector en tu usuario de Windows.",13,D.Sec);
+            formulario.Children.Add(D.Texto(foco?"Bruma Focus":"Desglose del navegador",21,D.Blanco,true));
+            var info=D.Texto(foco?"Cargá browser/focus en Chrome o Edge y pegá el ID de Bruma Focus.":"Cargá la carpeta browser/extension como extensión sin empaquetar. Pegá el ID para autorizar el envío de cuatro totales a Bruma en esta PC. Esto registra un conector en tu usuario de Windows.",13,D.Sec);
             info.TextWrapping=TextWrapping.Wrap;info.Margin=new Thickness(0,10,0,12);formulario.Children.Add(info);
             var combo=new ComboBox{ItemsSource=new[]{"Google Chrome","Microsoft Edge"},SelectedIndex=0,Height=30};formulario.Children.Add(combo);
             var campo=new TextBox();var caja=D.CampoTexto(campo,"ID de la extensión Bruma");caja.Margin=new Thickness(0,10,0,14);formulario.Children.Add(caja);
             Action<bool> guardar=quitar=>{
-                try{Asociar(combo.SelectedIndex==1,campo.Text.Trim(),quitar);MessageBox.Show(w,quitar?"Conector desvinculado. Quitá también la extensión del navegador.":"Vinculado. Recargá la extensión desde el navegador.","Bruma");}
+                try{Asociar(combo.SelectedIndex==1,campo.Text.Trim(),quitar,foco);MessageBox.Show(w,quitar?"Conector desvinculado. Quitá también la extensión del navegador.":"Vinculado. Recargá la extensión desde el navegador.","Bruma");}
                 catch(Exception ex){MessageBox.Show(w,ex.Message,"Bruma");}
             };
             var botones=D.Fila();botones.Children.Add(D.Boton("Vincular",()=>guardar(false),"ok",1,149));
             botones.Children.Add(D.Boton("Desvincular",()=>guardar(true),"",3,140));formulario.Children.Add(botones);
-            app.Run(w);return true;
+            if(app==null)w.ShowDialog();else app.Run(w);return true;
         }
     }
 }

@@ -46,6 +46,7 @@ namespace Bruma {
         Window menu;
         Jardin.Ficha ficha;
         Jardin.Contador contador;
+        readonly Jardin.LogrosSteam logros=new Jardin.LogrosSteam();
         double revisar,guardar;
         bool error;
         internal bool Global{get{return contador!=null&&contador.Activo;}}
@@ -106,9 +107,10 @@ namespace Bruma {
             IsVisibleChanged+=delegate{if(!IsVisible)Pausar();else if(IsLoaded)Reanudar();};
             estado.Interval=TimeSpan.FromMilliseconds(33);
             estado.Tick+=Paso;
-            Loaded+=delegate{RitmoJuego();estado.Start();Reanudar();};
+            Loaded+=delegate{if(!ensayo){AttachFocus();logros.Iniciar();}RitmoJuego();estado.Start();Reanudar();};
             Closing+=delegate{Pausar();Cerrar();};
             Closed+=delegate{
+                if(!ensayo){motor.Focus.Detach();ReturnHome();logros.Dispose();}
                 estado.Stop();if(atajo)Win.UnregisterHotKey(hwnd,74);
                 if(duo.Dos!=null)duo.Dos.Pausar();Guardar();
             };
@@ -154,7 +156,7 @@ namespace Bruma {
         internal void Detener(){motor.EscritorioSolicitado=false;Pausar();}
         void Pausar(){
             if(contador!=null){Recoger();contador.Dispose();contador=null;motor.IndicarActividad(false);Guardar();}
-            gatito.Playing=false;gatito.DetenerBaile();
+            gatito.Quiet();gatito.DetenerBaile();
         }
         void Local(bool clic){if(!Global)Toque(clic);}
         void Toque(bool clic){
@@ -180,7 +182,7 @@ namespace Bruma {
                 if(!IsMouseCaptured&&menu==null&&IsVisible)Situar(Left,Top);
                 if((!ensayo||ficha==null)&&juego.Revisar(DateTime.Now)&&!juego.Dormido)gatito.Amanecer(false);
             }
-            if(!ensayo)FocusTick(t);
+            if(!ensayo){FocusTick(t);logros.Paso(juego.Datos.Logros);}
             if(t>=guardar){guardar=t+3;Guardar();}
             if(!IsVisible)return;
             gatito.Busy=ficha!=null&&(ficha.Pagina==1||ficha.Pagina==3||ficha.Pagina==6);
@@ -219,7 +221,7 @@ namespace Bruma {
              Left=Math.Max(zona.Left+6,Math.Min(Left+(Width-w)*.5,zona.Right-w-6)),
              Top=Math.Max(zona.Top+6,Math.Min(Top+Height-h,zona.Bottom-h-6))};
             ventana.Deactivated+=delegate{
-                ventana.Dispatcher.BeginInvoke(new Action(delegate{if(menu==ventana&&!ventana.IsActive&&ventana.IsVisible)Cerrar();}));
+                ventana.Dispatcher.BeginInvoke(new Action(delegate{if(!linking&&!motor.Focus.Picking&&menu==ventana&&!ventana.IsActive&&ventana.IsVisible)Cerrar();}));
             };
             ventana.PreviewKeyDown+=delegate(object o,KeyEventArgs e){if(e.Key==Key.Escape){e.Handled=true;Cerrar();}};
             ventana.Closed+=delegate{

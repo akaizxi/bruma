@@ -11,7 +11,7 @@ namespace Bruma.Jardin {
             if(id<0)return;
             Point iz=f.cabeza[4],de=f.cabeza[6];
             double giro=Angulo(iz,de),ancho=Lim((de-iz).Length/58,.82,1.12);
-            bool largas=animal==32,puntas=animal>=34;
+            bool largas=animal==32,puntas=animal==34||animal==35;
             if(id==4){
                 // La diadema sigue la bóveda. Cada almohadilla sigue su sien.
                 Point a=Pose.Entre(f.cabeza[3],f.cabeza[2],.31);
@@ -32,7 +32,7 @@ namespace Bruma.Jardin {
             }
             if(id==1||id==7||id==19||id==46||id==47){
                 // La hebilla se apoya donde nace la oreja, incluso al agacharse.
-                Point raiz=animal<0?f.der[0]:de;
+                Point raiz=Armario.Dog(animal)?f.der[0]:de;
                 b.Mover(raiz.X,raiz.Y,1,giro);
                 b.Mover(animal<0?1:-1,largas?2:animal==33?3:1,
                     ancho*(id==7?.5:id==19?.49:.54),id==19?10:15);
