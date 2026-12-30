@@ -1,0 +1,57 @@
+name: Publish Bruma for Windows
+
+on:
+  push:
+    branches: [downloads]
+    paths: [.github/workflows/release.yml]
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'akaizxi/bruma' && github.event.before == 'bb3ac7662ee5aec25582bc47b6632292fe7c159e' && github.event.head_commit.message == 'Release Bruma 3.7.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Verify both archives from the reviewed package commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/akaizxi/bruma/bb3ac7662ee5aec25582bc47b6632292fe7c159e"
+          for file in Bruma-3.7.0-win-x64.zip Bruma-3.7.0-source.zip; do
+            curl --proto '=https' --fail --silent --show-error --retry 3 "$base/$file" --output "$file"
+          done
+          cat > SHA256SUMS.txt <<'CHECKSUMS'
+          9f79a756463b8667c26af6fde91f8e4ef167f1fdec1256bf4fd6cdadd37c7713  Bruma-3.7.0-win-x64.zip
+          93f75c4e9671f256edf0d3f3ad2ac3bfa28e57dbe68b9d4b9113734adeb0826c  Bruma-3.7.0-source.zip
+          CHECKSUMS
+          sha256sum --check --strict SHA256SUMS.txt
+
+      - name: Publish the verified archives with the source tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          **Windows 11 x64 · .NET Framework 4.8**
+
+          Download **Bruma-3.7.0-win-x64.zip**, extract the entire folder and open `Bruma.exe`. This portable build is unsigned. Press **Ctrl + Alt + F11** to exit and restore the Windows taskbar.
+
+          ### What's new
+
+          - Select which apps to close in Gaming and compare available memory before and after.
+          - Choose from eight editor languages.
+          - Play Fishing, Ducklings and Cooking to earn food and XP. Desktop activity counting resumes after a full-screen game if enabled for the session.
+
+          [English guide](https://github.com/akaizxi/bruma/blob/v3.7.0/README.md) · [Guía en español](https://github.com/akaizxi/bruma/blob/v3.7.0/README.es.md) · [Changes and limits](https://github.com/akaizxi/bruma/blob/v3.7.0/CHANGELOG.md)
+
+          ### Español
+
+          Descargá **Bruma-3.7.0-win-x64.zip**, extraé toda la carpeta y abrí `Bruma.exe`. Esta versión portátil se distribuye sin firma digital. En **EN** podés elegir español. Para salir y restaurar la barra de Windows, presioná **Ctrl + Alt + F11**.
+          NOTES
+          gh release create v3.7.0 Bruma-3.7.0-win-x64.zip Bruma-3.7.0-source.zip SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "a260181b28b8964e22387fc42b8906b3be47aa05" \
+            --title "Bruma 3.7.0" --notes-file notes.md
