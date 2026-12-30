@@ -2,13 +2,22 @@
 
 [Español](#es) · [Source for Bruma 3.7.1](https://github.com/akaizxi/bruma/tree/v3.7.1) · [Build script](https://github.com/akaizxi/bruma/blob/v3.7.1/Build.cmd)
 
-One report shows Microsoft Defender Antivirus quarantining `Bruma.exe` from version **3.3** as a Trojan. The screenshot does not identify the 3.7.1 executable. The cause of the detection remains unconfirmed. The portable 3.7.1 executable is unsigned.
+> [!WARNING]
+> **A Microsoft Defender alert has been reported for Bruma 3.7.1.** The exact detection name and affected file are still unknown. Do not run the flagged file or restore it from quarantine.
+
+A previous screenshot shows Defender quarantining `Bruma.exe` from **3.3** as a Trojan. It does not establish that the 3.7.1 alert has the same classification. The 3.7.1 executable is unsigned. The cause of the alert remains unconfirmed.
 
 ## If Defender shows an alert
 
 1. Leave the file in quarantine. Keep Defender enabled and do not add an exclusion.
 2. Open **Windows Security → Virus & threat protection → Protection history**. Record the exact detection name, the Bruma version, the affected filename and the date. Remove personal paths and usernames before sharing screenshots.
 3. If you suspect a misclassification, follow [Microsoft’s sample review process](https://www.microsoft.com/en-us/wdsi/filesubmission). Never restore a file just to submit it or calculate its hash.
+
+## Request a review
+
+For a possible antivirus misclassification, use the [Microsoft Security Intelligence portal](https://www.microsoft.com/en-us/wdsi/filesubmission). Select **Software developer** for a developer submission and the product shown in the alert. If the form asks for the detection name, copy it from Protection History. Do not guess it from the older screenshot.
+
+Include the exact affected file and version. The file hashes below identify the published artifacts. If the affected file is a DLL, record its own name and hash when available. If the only message is “Windows protected your PC”, record the SmartScreen text instead of reporting an antivirus threat name.
 
 ## Inspect version 3.7.1
 
@@ -31,8 +40,13 @@ Compare the result with the first row below. The second row applies only to an a
 <a name="es"></a>
 ## Aviso de Microsoft Defender
 
-En una PC, Defender detectó como troyano el ejecutable de **Bruma 3.3** y lo puso en cuarentena. El reporte corresponde a esa versión. La causa sigue sin confirmarse. La versión portátil 3.7.1 se distribuye sin firma digital.
+> [!WARNING]
+> **Se reportó una alerta de Microsoft Defender en Bruma 3.7.1.** Aún faltan el nombre exacto de la detección y el archivo afectado. No ejecutes el archivo marcado ni lo restaures de la cuarentena.
+
+La captura anterior muestra que Defender puso en cuarentena `Bruma.exe` de **3.3** como troyano. Todavía no sabemos si la alerta de 3.7.1 tiene la misma clasificación. El ejecutable de 3.7.1 se distribuye sin firma digital. La causa de la alerta sigue sin confirmarse.
 
 Si recibís una alerta, dejá el archivo en cuarentena. Mantené Defender activo y evitá agregar exclusiones. En **Seguridad de Windows → Protección contra virus y amenazas → Historial de protección**, anotá el nombre exacto de la detección, la versión de Bruma, el archivo afectado y la fecha. Ocultá los datos personales antes de compartir capturas.
 
 Podés [inspeccionar el código de 3.7.1](https://github.com/akaizxi/bruma/tree/v3.7.1) sin ejecutar el programa. Si el ZIP sigue disponible, compará su SHA-256 con la tabla de arriba. La coincidencia confirma que es el mismo archivo, pero no garantiza su seguridad. Si sospechás un error de clasificación, [Microsoft recibe muestras para su análisis](https://www.microsoft.com/en-us/wdsi/filesubmission). No restaures un archivo para enviarlo o calcular su hash.
+
+Para pedir una revisión como desarrollador elegí **Software developer**. Indicá el producto que mostró la alerta y el archivo exacto. Si solo viste «Windows protegió su PC», registrá el mensaje de SmartScreen. No uses el nombre de amenaza de otra versión.

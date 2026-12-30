@@ -3,16 +3,16 @@
 [English](../README.md) · [Español](../README.es.md) · [Русский](#ru) · [Polski](#pl) · [Português](#pt) · [한국어](#ko) · [日本語](#ja) · [简体中文](#zh)
 
 > [!WARNING]
-> **Microsoft Defender Antivirus** quarantined `Bruma.exe` from Bruma 3.3 as a Trojan on one PC. That report concerns an earlier version. A false positive has not been confirmed.
+> **Microsoft Defender alert reported for Bruma 3.7.1.** The cause is unknown. No false positive has been confirmed.
 >
-> If Defender flags your download, **leave it in quarantine and do not run it**. Bruma is open source. You can [inspect the 3.7.1 source](https://github.com/akaizxi/bruma/tree/v3.7.1) and [check the file hashes](../SECURITY.md).
+> **Do not run the flagged file or restore it from quarantine.** Bruma is open source. You can [inspect the 3.7.1 source](https://github.com/akaizxi/bruma/tree/v3.7.1) without running the app. [Check the alert and file hashes](../SECURITY.md).
 
 [Bruma-3.7.1-win-x64.zip](https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip) · [SHA-256](https://github.com/akaizxi/bruma/releases/download/v3.7.1/SHA256SUMS.txt)
 
 <a name="ru"></a>
 ## Русский
 
-> **Microsoft Defender поместил Bruma 3.3 в карантин на одном компьютере. Если появится предупреждение, оставьте файл в карантине и не запускайте его.**
+> **Поступило сообщение о предупреждении Microsoft Defender для Bruma 3.7.1. Не запускайте отмеченный файл и не восстанавливайте его из карантина.**
 
 Распакуйте весь ZIP-архив и запустите `Bruma.exe`. У этой версии нет цифровой подписи. Нажмите **EN** и выберите русский язык.
 
@@ -21,7 +21,7 @@
 <a name="pl"></a>
 ## Polski
 
-> **Na jednym komputerze Microsoft Defender przeniósł plik Bruma 3.3 do kwarantanny. Jeśli zobaczysz ostrzeżenie, pozostaw plik w kwarantannie i nie uruchamiaj go.**
+> **Zgłoszono ostrzeżenie programu Microsoft Defender dotyczące Bruma 3.7.1. Nie uruchamiaj wykrytego pliku ani nie przywracaj go z kwarantanny.**
 
 Rozpakuj całe archiwum ZIP i uruchom `Bruma.exe`. Ta wersja nie ma podpisu cyfrowego. Kliknij **EN** i wybierz język polski.
 
@@ -30,7 +30,7 @@ Włącz opcję **Pupil**, kliknij **Podgląd**, a następnie **Zastosuj**. Klikn
 <a name="pt"></a>
 ## Português
 
-> **O Microsoft Defender colocou o executável do Bruma 3.3 em quarentena em um computador. Se houver um alerta, mantenha o arquivo em quarentena e não o execute.**
+> **Foi relatado um alerta do Microsoft Defender para o Bruma 3.7.1. Não execute o arquivo detectado nem o restaure da quarentena.**
 
 Extraia todo o conteúdo do ZIP e abra `Bruma.exe`. Esta versão não tem assinatura digital. Clique em **EN** e escolha português.
 
@@ -39,7 +39,7 @@ Ative **Pet**, clique em **Prévia** e depois em **Confirmar**. Clique no bichin
 <a name="ko"></a>
 ## 한국어
 
-> **한 PC에서 Microsoft Defender가 Bruma 3.3 실행 파일을 격리했습니다. 경고가 표시되면 격리를 유지하고 파일을 실행하지 마세요.**
+> **Bruma 3.7.1에서 Microsoft Defender 경고가 보고되었습니다. 감지된 파일을 실행하거나 격리 상태에서 복원하지 마세요.**
 
 ZIP 파일의 압축을 모두 풀고 `Bruma.exe`를 실행하세요. 이 버전에는 디지털 서명이 없습니다. **EN**을 눌러 한국어를 선택하세요.
 
@@ -48,7 +48,7 @@ ZIP 파일의 압축을 모두 풀고 `Bruma.exe`를 실행하세요. 이 버전
 <a name="ja"></a>
 ## 日本語
 
-> **一台の PC で Microsoft Defender が Bruma 3.3 の実行ファイルを隔離しました。警告が表示されたら、隔離を解除せず、ファイルを実行しないでください。**
+> **Bruma 3.7.1 で Microsoft Defender の警告が報告されています。検出されたファイルを実行したり、隔離から復元したりしないでください。**
 
 ZIP ファイルをすべて展開してから `Bruma.exe` を起動します。このバージョンにはデジタル署名がありません。**EN** をクリックして日本語を選びます。
 
@@ -57,7 +57,7 @@ ZIP ファイルをすべて展開してから `Bruma.exe` を起動します。
 <a name="zh"></a>
 ## 简体中文
 
-> **Microsoft Defender 曾在一台电脑上隔离 Bruma 3.3 的可执行文件。如果出现警报，请让文件保持隔离状态，不要运行。**
+> **有用户报告 Microsoft Defender 对 Bruma 3.7.1 发出警报。请勿运行被标记的文件，也不要将其从隔离区恢复。**
 
 完整解压 ZIP 文件，然后运行 `Bruma.exe`。此版本没有数字签名。点击 **EN**，选择简体中文。
 

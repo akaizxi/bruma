@@ -9,9 +9,9 @@
 </div>
 
 > [!WARNING]
-> **Microsoft Defender Antivirus** quarantined `Bruma.exe` from Bruma 3.3 as a Trojan on one PC. That report concerns an earlier version. A false positive has not been confirmed.
+> **Microsoft Defender alert reported for Bruma 3.7.1.** The cause is unknown. No false positive has been confirmed.
 >
-> If Defender flags your download, **leave it in quarantine and do not run it**. Bruma is open source. You can [inspect the 3.7.1 source](https://github.com/akaizxi/bruma/tree/v3.7.1) and [check the file hashes](SECURITY.md).
+> **Do not run the flagged file or restore it from quarantine.** Bruma is open source. You can [inspect the 3.7.1 source](https://github.com/akaizxi/bruma/tree/v3.7.1) without running the app. [Check the alert and file hashes](SECURITY.md).
 
 <p align="center">
     <strong><a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip">Download Bruma for Windows x64 (portable ZIP)</a></strong>
@@ -26,7 +26,7 @@ Keep the Windows taskbar and add a pet, or turn on the Bruma taskbar, media cloc
 ## Run Bruma
 
 1. Download the [portable ZIP](https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip) for Windows 11 x64 with .NET Framework 4.8. GitHub’s **Code → Download ZIP** option gives you the source files.
-2. Extract the entire folder and run `Bruma.exe`. The portable build is unsigned.
+2. The portable build is unsigned. If you see a warning, stop and [check Protection History](SECURITY.md) before proceeding.
 3. Pick a language from **EN**, enable the components you want, then select **Preview** and **Confirm**.
 
 Open Bruma again from the tray. If you linked a browser extension in a previous version, unlink it in the old folder before moving Bruma. Follow the [browser setup](browser/README.txt) to reconnect. Use **Ctrl + Alt + F11** or `Restore.cmd` to exit and restore the Windows taskbar.

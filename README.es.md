@@ -9,9 +9,9 @@
 </div>
 
 > [!WARNING]
-> **Microsoft Defender puso en cuarentena `Bruma.exe` de Bruma 3.3** al detectarlo como troyano en una PC. El aviso corresponde a una versión anterior. No se confirmó que fuera un falso positivo.
+> **Se reportó una alerta de Microsoft Defender en Bruma 3.7.1.** Todavía se desconoce la causa y no se confirmó que sea un falso positivo.
 >
-> Si Defender detecta una amenaza en tu descarga, **dejá el archivo en cuarentena y no lo ejecutes**. Bruma es de código abierto. Podés [revisar el código de la versión 3.7.1](https://github.com/akaizxi/bruma/tree/v3.7.1) y [comprobar los archivos](SECURITY.md#es).
+> **No ejecutes el archivo detectado ni lo restaures de la cuarentena.** Bruma es de código abierto. Podés [inspeccionar el código de 3.7.1](https://github.com/akaizxi/bruma/tree/v3.7.1) sin ejecutar la aplicación. [Cómo revisar la alerta y los archivos](SECURITY.md#es).
 
 <p align="center">
     <strong><a href="https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip">Descargar Bruma para Windows x64 (ZIP portátil)</a></strong>
@@ -25,7 +25,7 @@ Podés dejar la barra de Windows y sumar una mascota, o armar el escritorio con 
 
 ## Primer inicio
 
-1. Descargá el [ZIP portátil](https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip) para Windows 11 x64 con .NET Framework 4.8. Extraé la carpeta completa y abrí `Bruma.exe`. El programa se distribuye sin firma digital.
+1. Descargá el [ZIP portátil](https://github.com/akaizxi/bruma/releases/download/v3.7.1/Bruma-3.7.1-win-x64.zip) para Windows 11 x64 con .NET Framework 4.8. Esta versión se distribuye sin firma digital. Si aparece una alerta, detenete y [revisá el Historial de protección](SECURITY.md#es).
 2. En **EN**, elegí **Español**. Activá los componentes que quieras y elegí **Vista previa** y **Confirmar**.
 3. Abrí Bruma desde la bandeja para hacer cambios. Para salir y recuperar la barra de Windows usá **Ctrl + Alt + F11** o `Restore.cmd`.
 
