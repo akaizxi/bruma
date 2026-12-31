@@ -1,4 +1,4 @@
-﻿Bruma 3.8.1 · Windows 11 x64 · .NET Framework 4.8
+﻿Bruma 3.8.2 · Windows 11 x64 · .NET Framework 4.8
 
 First run
 
@@ -61,6 +61,11 @@ The gear also lets you try the three dances and enable Dance to music.
 Choose Clothes, then Pets to return to Mochi. Canela is a separate
 reward in solo packs with a 2% starting chance. The gear lets you try
 food requests and hearts, and toggle messages and occasional dances.
+
+If you have the matching GIF pack, keep PetMotion next to Bruma.exe
+when updating. The gear previews Sway (music.gif), Hops (steps.gif),
+a food request (food.gif) and a heart (heart.gif). Each animation needs
+its own frame layout and timing. Missing clips use the built-in poses.
 
 Focus
 

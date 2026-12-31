@@ -1,6 +1,11 @@
 # Release notes
 
-## 3.8.1 · Unreleased
+## 3.8.2 · Unreleased
+
+- Mochi can play four local GIFs for music, hops, food requests and hearts. The other five pets follow the same frames with their own ears, coats and markings.
+- Bruma loads the clips in the background and uses the built-in animation for any missing or incompatible clip. The original typing dance is unchanged.
+
+## 3.8.1 · Development build
 
 - Restored Mochi’s original drawing and typing cycle. Canela is a separate solo pack reward. Saved pet selections and owned clothes carry over.
 - Restored Focus warnings, runs, close requests and game selection in the pet clock. The optional Chrome and Edge extension handles individual tabs.

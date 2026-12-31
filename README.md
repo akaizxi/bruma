@@ -2,7 +2,7 @@
   <img src="docs/bruma.png" width="80" height="80" alt="" />
   <h1>Bruma</h1>
   <p>A taskbar, media island and desktop pet for Windows 11</p>
-  <p><a href="CHANGELOG.md">3.8.1</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
+  <p><a href="CHANGELOG.md">3.8.2</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
   <p>
     <strong>English</strong> · <a href="README.es.md">Español</a> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
   </p>
@@ -13,7 +13,7 @@
 >
 > **Do not run the flagged file or restore it from quarantine.** Bruma is open source. You can [inspect the 3.7.1 source](https://github.com/akaizxi/bruma/tree/v3.7.1) without running the app. [Check the alert and file hashes](SECURITY.md).
 
-**3.8.1 in development.** This branch contains source and tests. There is no published binary for this version.
+**3.8.2 in development.** This branch contains source and tests. There is no published binary for this version.
 
 Keep the Windows taskbar and add a pet, or turn on the Bruma taskbar, media clock, island and widgets together. Preview a layout over your windows before you save it.
 
@@ -30,7 +30,7 @@ Bruma targets Windows 11 x64 desktops and laptops with .NET Framework 4.8 or a l
 | Pet settings | 54.5 MiB | 55.0 MiB | 2.66 s |
 | Editor on the Pet tab | 70.4 MiB | 71.6 MiB | 3.39 s |
 
-Each row used a fresh test process to draw 180 offscreen frames over six seconds. Mean RAM is the process working set over the last five seconds. Peak and CPU time cover all six. The test uses sample data. Full desktop operation, sensors, input counting, network traffic and live media sessions were outside the measurement. Minimum system RAM has yet to be measured.
+These measurements are from 3.8.1 without local GIFs. Each row used a fresh test process to draw 180 offscreen frames over six seconds. Mean RAM is the process working set over the last five seconds. Peak and CPU time cover all six. The test uses sample data. Full desktop operation, sensors, input counting, network traffic and live media sessions were outside the measurement. Minimum system RAM has yet to be measured.
 
 ## First setup
 
@@ -60,6 +60,8 @@ Desktop counting is checked in the preview. It counts keys and clicks while your
 - **Duo**. Create an invitation or paste a code. Both people open Duo to sync. Your solo save stays separate.
 
 Mochi has his black ears and original typing dance again. Existing saves keep your selected pet. Pick Mochi from **Clothes → Pets** to switch back. Canela, the brown puppy, starts at a 2% chance per solo pack. Use the gear to preview a food request or a heart.
+
+If you have the matching animation pack, keep the `PetMotion` folder next to `Bruma.exe`. Mochi uses the cropped frames directly. The other pets keep their own features and follow the same timing. The repository excludes personal artwork. For each missing clip, Bruma uses the built-in animation shown below.
 
 ![Mochi dancing to music, hopping, asking for food and sending a heart](docs/motion.png)
 

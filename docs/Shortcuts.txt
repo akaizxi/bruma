@@ -1,4 +1,4 @@
-﻿Bruma 3.8.1 · Windows 11 x64
+﻿Bruma 3.8.2 · Windows 11 x64
 
 Taskbar shortcuts
 

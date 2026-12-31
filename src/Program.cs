@@ -12,7 +12,7 @@ using System.Collections.Generic;
 [assembly: AssemblyTitle("Bruma")]
 [assembly: AssemblyDescription("Windows desktop widgets, taskbar and media island")]
 [assembly: AssemblyProduct("Bruma")]
-[assembly: AssemblyVersion("3.8.1.0")]
+[assembly: AssemblyVersion("3.8.2.0")]
 // Bruma también se ejecuta suelta. Sin esta marca el CLR puede usar las
 // opciones de red heredadas al no encontrar Bruma.exe.config.
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]

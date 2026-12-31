@@ -76,7 +76,7 @@ namespace Bruma
                 Background=D.Azul,Child=D.Icono("logo",25,D.B("102740"))};
             marca.Children.Add(logo);
             var titulo=D.Texto("Bruma",20,D.Blanco,true);titulo.Margin=new Thickness(10,0,0,2);marca.Children.Add(titulo);
-            var version=D.Texto(motor.Prueba?"Vista de prueba":"3.8.1",11.5,D.Sec,true);
+            var version=D.Texto(motor.Prueba?"Vista de prueba":"3.8.2",11.5,D.Sec,true);
             marca.Children.Add(new Border{Child=version,Background=D.Campo,CornerRadius=new CornerRadius(6),Margin=new Thickness(12,0,0,0),Padding=new Thickness(7,2,7,3),VerticalAlignment=VerticalAlignment.Center});
             D.Add(raizTitulo,marca,Dock.Left);
             var derecha=D.Fila();

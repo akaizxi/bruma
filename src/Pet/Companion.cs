@@ -51,7 +51,7 @@ namespace Bruma.Jardin {
             }
             b.Fin();b.Fin();
         }
-        internal Mochi(Hogar casa){Casa=casa;Width=220;Height=212;}
+        internal Mochi(Hogar casa){Casa=casa;Width=220;Height=212;MotionStrip.Prepare();}
         internal double OpacidadSala {get{return 1;}}
         internal void Tocar(){if(Casa.Dormido||Sueno>0||Tiempo-Bocado<1.45)return; Bocado=-20;Caricia=Tiempo;InvalidateVisual();}
         internal void Comer(int i){Danza.Parar();Caricia=-20;Fruta=i;Bocado=Tiempo;InvalidateVisual();}
@@ -86,6 +86,7 @@ namespace Bruma.Jardin {
             double fiesta=Gesto(q,.13,1.42,.36),agua=Gesto(h,.23,1.65,.37);
             double feliz=Math.Max(fiesta,Math.Max(Gesto(a,.17,.63,.31),Gesto(c-1.39,.15,.5,.38)))*(1-correr);
             var ropa=prueba??Casa.Datos.Puestos;
+        if(jugando==null&&PlayStrip(b,ropa,sombra))return;
         int n=ropa[0];double ojos=0;
         var f=jugando??(Bailando?Danza.Muestra(Milisegundos):Pose.Reposo(t,feliz,c,out ojos));
         if(jugando==null)f=Perform(f,ref ojos);

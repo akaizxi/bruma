@@ -186,7 +186,7 @@ class Control {
     var m=new Bruma.Motor(app,new EventWaitHandle(false,EventResetMode.ManualReset),new EventWaitHandle(false,EventResetMode.ManualReset),true);
     var editor=new Bruma.Estudio(m);editor.Seleccionar(7);var raiz=(FrameworkElement)editor.Content;
     for(int i=7;i>=0;i--){Idioma.Cambiar(i,true);editor.CambioCabecera();editor.Seleccionar(7);Foto(raiz,"editor"+i,1010,752);}
-  Foto(raiz,"Bruma-3.8.1",1010,752);Foto(raiz,"narrow",810,600);
+  Foto(raiz,"Bruma-3.8.2",1010,752);Foto(raiz,"narrow",810,600);
     var perfil=m.Catalogo.Elegido.Copiar();perfil.Mascota=true;
     var flotante=new Bruma.Compania(m,perfil,m.Gatos.Ensayo());
     var mini=(Viewbox)flotante.Content;Ok(mini.Child is Mochi&&!flotante.Global,"widget sin contador");
@@ -325,6 +325,81 @@ class Control {
     Foto(frames,"movement",1320,848,.7);
     Console.WriteLine("OK 3.8 profile, opt-out, timer, music, activity conflicts, process identity and pet sheets");
  }
+ static ImageDrawing FirstBitmap(Drawing root){
+    if(root is ImageDrawing)return (ImageDrawing)root;
+    if(root is DrawingGroup)foreach(var item in ((DrawingGroup)root).Children){
+        var found=FirstBitmap(item);
+        if(found!=null)return found;
+    }
+    return null;
+ }
+ static void CompareMotions(){
+    MotionStrip.Prepare().Wait();
+    var grid=new System.Windows.Controls.Primitives.UniformGrid{Columns=3,Rows=2};
+    var actors=new Mochi[Rutina.Animales.Length];
+    string[] backgrounds={"E0F1F3","FFE5DA","FFF0CA","EDE7FC","FADFE6","E4F1DD"};
+    for(int i=0;i<actors.Length;i++){
+        var pet=actors[i]=new Mochi(new Hogar(44));
+        pet.Casa.Dormido=false;
+        pet.Casa.Datos.Puestos=new[]{-1,-1,-1,-1,Rutina.Animales[i]};
+        grid.Children.Add(new Border{Child=pet,Background=U.B(backgrounds[i])});
+    }
+    double start=0;
+    var timing=new System.Collections.Generic.List<string>();
+    foreach(int number in new[]{2,1,0,3}){
+        int style=number==0?3:number==1?1:0;
+        var clip=number==3?Flipbook.Heart:Mochi.Track(style);
+        foreach(var actor in actors){
+            actor.Quiet();actor.Tiempo=start;
+            if(number==3)actor.Greet();else actor.Preview(style);
+        }
+        for(int f=0;f<clip.Count;f++){
+            double t=start+clip.Start(f)*.001;
+            foreach(var actor in actors){actor.Animar(t,false);actor.InvalidateVisual();}
+            string name="compare-"+timing.Count.ToString("000");
+            Foto(grid,name,660,424,.85);
+            timing.Add(name+" "+((f+1==clip.Count?clip.Duration:clip.Start(f+1))-clip.Start(f)));
+        }
+        start+=clip.Duration*.001;
+    }
+    File.WriteAllLines("compare.txt",timing);
+ }
+ static void Motion382(){
+    MotionStrip.Prepare().Wait();
+    if(!Directory.Exists(MotionStrip.DirectoryName)){
+        Ok(MotionStrip.All.All(v=>!v.Ready),"optional set absent");return;
+    }
+    for(int c=0;c<4;c++)Ok(MotionStrip.All[c].Ready,"cannot load clip "+c);
+    var clips=new[]{Flipbook.Hungry,Flipbook.Steps,Flipbook.Music,Flipbook.Heart};
+    for(int c=0;c<4;c++){
+        var strip=MotionStrip.All[c];var track=clips[c];
+        var dog=new Mochi(new Hogar(77));dog.Casa.Dormido=false;
+        dog.Casa.Datos.Puestos=new[]{-1,-1,-1,-1,-1};
+        if(c==3)dog.Greet();else dog.Preview(c==0?3:c==1?1:0);
+        for(int i=0;i<track.Count;i++){
+            dog.Animar(track.Start(i)*.001,false);
+            var drawing=new DrawingGroup();
+            using(var dc=drawing.Open())dog.Pintar(new Pincel(dc),null,null,false);
+            var image=FirstBitmap(drawing);
+            Ok(image!=null&&image.ImageSource==strip.Frame(i).Original,"direct frame "+c+"/"+i);
+        }
+        int[] order;
+        if(c==0)order=new[]{0,2,4,6,16,18,20,22};
+        else if(c==1)order=new[]{0,4,16,20,28,40,44,56};
+        else if(c==2)order=new[]{0,3,5,8,10,12,14,16};
+        else order=new[]{0,1,2,3,4,11,12,13};
+        var grid=new System.Windows.Controls.Primitives.UniformGrid{Columns=8,Rows=7};
+        for(int row=0;row<7;row++)foreach(int j in order){
+            var actor=new Mochi(new Hogar(32));actor.Casa.Dormido=false;
+            actor.Casa.Datos.Puestos=new[]{row==6?1:-1,row==6?9:-1,-1,row==6?50:-1,Rutina.Animales[row%6]};
+            if(c==3)actor.Greet();else actor.Preview(c==0?3:c==1?1:0);
+            actor.Animar(track.Start(j)/1000.0,false);
+            grid.Children.Add(new Border{Child=actor,Background=U.B(row%2==0?"C1DBE3":"F5E5DA")});
+        }
+        Foto(grid,"strip-"+c,1760,1484,.66);
+    }
+    Console.WriteLine("OK local GIF pack and wardrobe");
+ }
  static void Restored381(){
     var home=new Hogar(22);
     Ok(home.Datos.Animal==-1&&Baile.Duracion==1710&&Baile.Quieto.X==91,"original Mochi");
@@ -399,6 +474,7 @@ class Control {
     Console.WriteLine("OK Focus run, cancellation, reminders, window and tab requests, alerts and "+frames+" pet frames");
  }
  static void MotionPreview(){
+    MotionStrip.Prepare().Wait();
     var strip=new System.Windows.Controls.Primitives.UniformGrid{Columns=4,Rows=1};
     var pets=new Mochi[4];
     for(int index=0;index<4;index++){
@@ -448,8 +524,8 @@ class Control {
     }
  }
  [STAThread] static void Main(string[] args){
-  try{var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};if(args.Length==1&&args[0]=="--motion"){MotionPreview();return;}if(args.Length==2&&args[0]=="--measure"){Measure(app,args[1]);return;}
-  Restored381();Desktop38();Llaves();Bateria();Siesta();Visual();VerificarDibujos();Gaming37();Juegos37();EstudioPrueba(app);
+  try{var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};if(args.Length==1&&args[0]=="--compare"){CompareMotions();return;}if(args.Length==1&&args[0]=="--motion"){MotionPreview();return;}if(args.Length==2&&args[0]=="--measure"){Measure(app,args[1]);return;}
+  Motion382();Restored381();Desktop38();Llaves();Bateria();Siesta();Visual();VerificarDibujos();Gaming37();Juegos37();EstudioPrueba(app);
   Idioma.Cambiar(1,true);
   var grupo=U.Fila(Pet(0,50,-1),U.Margen(Pet(2,51,-1),12),U.Margen(Pet(3,50,34),12));
   Foto(grupo,"pup",1218,624);

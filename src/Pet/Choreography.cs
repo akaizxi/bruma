@@ -40,7 +40,7 @@ namespace Bruma.Jardin {
             current=target;begin=Tiempo;phase=0;
         }
         if(on)phase=Tiempo-begin;
-        Beat=L(Beat+(on?8:-6)*dt);
+        Beat=StripEnded?0:L(Beat+(on?8:-6)*dt);
         if(Beat==0)oneShot=-1;
     }
     int HeartIndex{get{return Flipbook.Heart.Index(Tiempo-greet);}}
