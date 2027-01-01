@@ -9,7 +9,7 @@
 
 [3.8.3 source](../README.md) · [Changes](../CHANGELOG.md) · [Pet animations](../README.md#play-with-your-pet)
 
-[![Mochi, Nube, Miel, Nori, Chispa and Canela](motion.png)](../README.md#play-with-your-pet)
+[![Mochi, Nube, Miel, Nori, Chispa and Canela](pets/companions.gif)](../README.md#play-with-your-pet)
 
 <a name="ru"></a>
 ## Русский

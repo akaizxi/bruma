@@ -17,13 +17,18 @@
 
 Keep the Windows taskbar and add a pet, or turn on the Bruma taskbar, media clock, island and widgets together. Preview a layout over your windows before you save it.
 
-[![Mochi, Nube, Miel, Nori, Chispa and Canela dancing to keystrokes and clicks](docs/motion.png)](#play-with-your-pet)
+<p align="center">
+  <a href="assets/pets/music.gif"><img src="assets/pets/music.gif" width="16%" alt="Sway to music" /></a>
+  <a href="assets/pets/steps.gif"><img src="assets/pets/steps.gif" width="18%" alt="Hops" /></a>
+  <a href="assets/pets/food.gif"><img src="assets/pets/food.gif" width="28%" alt="Ask for food" /></a>
+  <a href="assets/pets/heart.gif"><img src="assets/pets/heart.gif" width="21%" alt="Send a heart" /></a>
+</p>
 
 ![Pet settings and desktop modules in Bruma](docs/desktop.png)
 
 ## Requirements and resource use
 
-Bruma targets Windows 11 x64 desktops and laptops with .NET Framework 4.8 or a later 4.x runtime. The runtime folder takes about 4.3 MiB before notes, settings and saves. Bluetooth readings, hardware sensors and brightness controls depend on your hardware and drivers.
+Bruma targets Windows 11 x64 desktops and laptops with .NET Framework 4.8 or a later 4.x runtime. The runtime folder takes about 5.1 MiB before notes, settings and saves. Bluetooth readings, hardware sensors and brightness controls depend on your hardware and drivers.
 
 | Test view | Mean RAM | Observed peak | CPU time |
 | --- | ---: | ---: | ---: |
@@ -48,24 +53,15 @@ Open Bruma again from the tray. If you linked a browser extension in a previous 
 
 ## Play with your pet
 
-Pick a companion in **Clothes → Pets**. The [animation](docs/motion.png) shows Mochi, Nube, Miel, Nori, Chispa and Canela from left to right. Canela starts at a 2% drop chance per solo pack.
+All six pets follow the timing of the same [music GIF](assets/pets/music.gif). From left to right, meet Mochi, Nube, Miel, Nori, Chispa and Canela.
 
-To make your pet react in other apps, open the gear and enable both **Desktop counter** and **Dance on keys and clicks**. Each tap adds a step. When you stop, your pet returns to the music if it’s playing.
+![All six Bruma pets performing the Sway dance](docs/pets/companions.gif)
 
-Preview these actions in the same menu. For music playback, pick **Sway**, **Hops** or **Maracas** and turn on **Dance to music**.
+Choose a pet in **Clothes → Pets**. Canela starts at a 2% drop chance per solo pack.
 
-| Sway | Hops | Ask for food | Send a heart |
-| :---: | :---: | :---: | :---: |
-| ![Mochi sways to music](docs/pets/music.png) | ![Mochi hops from side to side](docs/pets/hops.png) | ![Mochi holds up a snack](docs/pets/meal.png) | ![Mochi spins around with a heart](docs/pets/heart.png) |
-
-<details>
-<summary>How Bruma picks an animation</summary>
-
-The animations above come with Bruma. Music playback follows the status your player sends to Windows. Video can trigger a dance if the player omits the media type.
-
-If you already have a compatible pack, keep `PetMotion` beside `Bruma.exe`. The [four clips](src/Pet/MotionStrip.cs) each have specific dimensions and timing. Bruma uses its built-in animation for any missing or incompatible clip.
-
-</details>
+- **Keys and clicks**. Open the pet’s gear and enable **Desktop counter** and **Dance on keys and clicks**. Each tap adds a step to the original typing dance. When you stop, your pet returns to the music if it’s still playing.
+- **Music**. Enable **Dance to music** and pick [Sway](assets/pets/music.gif), [Hops](assets/pets/steps.gif) or Maracas. Bruma follows the playback status your player sends to Windows. Video can trigger a dance if the player omits the media type.
+- **Food and hearts**. In the same menu, try [Ask for food](assets/pets/food.gif) and [Send a heart](assets/pets/heart.gif).
 
 ### Play and care
 
@@ -118,6 +114,8 @@ From the repository root on Windows 11 x64, close any running copy and use the .
 ```
 
 The first command builds `Bruma.exe`. The second rebuilds the app and runs the tests under `tests\out` with simulated input and offscreen WPF rendering. Tests use temporary profiles and leave your apps and personal files alone.
+
+The build copies the [four GIFs](assets/pets) to `PetMotion` next to `Bruma.exe`. Keep this folder with the app. If a clip is missing, Bruma uses its built-in drawing for that gesture. Rebuild to restore missing files without replacing local copies.
 
 To repeat the measurements after building the tests, use PowerShell.
 

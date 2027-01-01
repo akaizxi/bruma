@@ -4,4 +4,5 @@
 *.md text eol=lf
 *.dll binary
 *.png binary
+*.gif binary
 *.ico binary

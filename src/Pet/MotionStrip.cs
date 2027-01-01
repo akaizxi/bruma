@@ -10,7 +10,7 @@ using Drawing = System.Drawing;
 using Imaging = System.Drawing.Imaging;
 
 namespace Bruma.Jardin {
- // Only present when the user installs their local animation set.
+ // The build supplies four clips. A missing clip falls back to its drawn poses.
  // Decode full transparent frames off the UI thread. Holds share one frozen image.
  internal sealed class MotionStrip {
     readonly string file;

@@ -303,8 +303,8 @@ Actividad y guardado
 • Desde la rueda podés probar Pedir comida o Mandar cariño. La mascota pide
   comida cuando su saciedad baja al 30 % o menos. Podés desactivar los
   mensajes de cariño y el baile ocasional por separado.
-• Si tenés el paquete de GIF, conservá la carpeta PetMotion junto a
-  Bruma.exe al actualizar. Probá desde la rueda Balanceo (music.gif),
+• Dejá la carpeta PetMotion junto a Bruma.exe. En la rueda de la
+  mascota podés probar Balanceo (music.gif),
   Saltitos (steps.gif), Pedir comida (food.gif) y Mandar cariño (heart.gif).
   Cada animación requiere sus propios fotogramas y tiempos. Si falta
   un archivo, Bruma usa la animación integrada para ese gesto.

@@ -17,13 +17,18 @@
 
 Podés dejar la barra de Windows y sumar una mascota, o armar el escritorio con la barra, la isla, el reloj multimedia y los widgets de Bruma. La vista previa te permite probar la combinación sobre tus ventanas.
 
-[![Mochi, Nube, Miel, Nori, Chispa y Canela bailan con las teclas y los clics](docs/motion.png)](#mascota)
+<p align="center">
+  <a href="assets/pets/music.gif"><img src="assets/pets/music.gif" width="16%" alt="Balanceo con música" /></a>
+  <a href="assets/pets/steps.gif"><img src="assets/pets/steps.gif" width="18%" alt="Saltitos" /></a>
+  <a href="assets/pets/food.gif"><img src="assets/pets/food.gif" width="28%" alt="Pedir comida" /></a>
+  <a href="assets/pets/heart.gif"><img src="assets/pets/heart.gif" width="21%" alt="Mandar cariño" /></a>
+</p>
 
 ![Bruma con la mascota y los controles de escritorio](docs/desktop.es.png)
 
 ## Requisitos y consumo
 
-Bruma está diseñada para PC y notebooks con Windows 11 x64 y .NET Framework 4.8 o posterior de la misma familia. La carpeta de ejecución ocupa unos 4,3 MiB antes de guardar notas, preferencias y partidas. El editor se adapta al espacio disponible. Bluetooth, sensores y control de brillo dependen del hardware y los controladores.
+Bruma está diseñada para PC y notebooks con Windows 11 x64 y .NET Framework 4.8 o posterior de la misma familia. La carpeta de ejecución ocupa unos 5,1 MiB antes de guardar notas, preferencias y partidas. El editor se adapta al espacio disponible. Bluetooth, sensores y control de brillo dependen del hardware y los controladores.
 
 | Vista de prueba | RAM media | Pico observado | Tiempo de CPU |
 | --- | ---: | ---: | ---: |
@@ -50,24 +55,15 @@ Si ya vinculaste la extensión del navegador, desvinculala desde la carpeta ante
 
 ## Mascota
 
-Elegí a tu compañero en **Ropa → Mascotas**. De izquierda a derecha en la [animación](docs/motion.png) aparecen Mochi, Nube, Miel, Nori, Chispa y Canela. Canela tiene un 2 % de probabilidad inicial de salir en cada sobre individual.
+Las seis mascotas siguen el ritmo del mismo [GIF de música](assets/pets/music.gif). De izquierda a derecha aparecen Mochi, Nube, Miel, Nori, Chispa y Canela.
 
-Para que la mascota reaccione en otras aplicaciones, activá **Contador de escritorio** y **Baile con teclas y clics** en la rueda. Cada pulsación suma un paso. Si hay música, la mascota retoma ese baile cuando parás.
+![Las seis mascotas de Bruma bailan al ritmo de Balanceo](docs/pets/companions.gif)
 
-En esa misma rueda podés probar los gestos. Para que baile cuando suene música, elegí **Balanceo**, **Saltitos** o **Maracas** y activá **Bailar con música**.
+Elegí tu mascota en **Ropa → Mascotas**. Canela tiene un 2 % de probabilidad inicial de salir en cada sobre individual.
 
-| Balanceo | Saltitos | Pedir comida | Mandar cariño |
-| :---: | :---: | :---: | :---: |
-| ![Mochi mueve la cadera al ritmo de la música](docs/pets/music.png) | ![Mochi da saltitos de un lado a otro](docs/pets/hops.png) | ![Mochi levanta su comida](docs/pets/meal.png) | ![Mochi gira y muestra un corazón](docs/pets/heart.png) |
-
-<details>
-<summary>Cómo elige Bruma la animación</summary>
-
-Las animaciones de arriba vienen incluidas. La mascota reacciona al estado de reproducción que Windows recibe del reproductor. Si la aplicación omite el tipo de contenido, un video también puede activar el baile.
-
-Si ya tenés un paquete compatible, conservá la carpeta `PetMotion` junto a `Bruma.exe`. Los [cuatro gestos](src/Pet/MotionStrip.cs) tienen dimensiones y tiempos específicos. Si falta un archivo o no coincide, Bruma usa la animación integrada de ese gesto.
-
-</details>
+- **Teclas y clics**. Activá **Contador de escritorio** y **Baile con teclas y clics** en la rueda de la mascota. Cada pulsación suma un paso del baile original. Cuando parás, la mascota retoma el baile de la música si sigue sonando.
+- **Música**. Activá **Bailar con música** y elegí [Balanceo](assets/pets/music.gif), [Saltitos](assets/pets/steps.gif) o Maracas. Bruma usa la reproducción que el reproductor informa a Windows. Si la aplicación omite el tipo de contenido, un video también puede activar el baile.
+- **Comida y cariño**. En la misma rueda, probá [Pedir comida](assets/pets/food.gif) y [Mandar cariño](assets/pets/heart.gif).
 
 ### Juego y cuidados
 
@@ -113,6 +109,8 @@ El editor permite elegir entre ocho idiomas. Algunas ventanas y mensajes de diag
 ## Compilar y probar
 
 En Windows 11 x64 con .NET Framework 4.8, cerrá Bruma y ejecutá `.\Build.cmd` desde la raíz del repositorio. Con `.\Build.cmd test` también se ejecutan las pruebas en perfiles temporales.
+
+La compilación copia los [cuatro GIF](assets/pets) a `PetMotion` junto a `Bruma.exe`. Conservá esa carpeta al mover la aplicación. Si falta un GIF, Bruma usa el dibujo integrado para ese gesto. Volvé a compilar para recuperar los archivos que falten sin sobrescribir tus copias locales.
 
 Para repetir las mediciones después de compilar las pruebas, usá PowerShell.
 
