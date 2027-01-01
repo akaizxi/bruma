@@ -17,6 +17,8 @@
 
 Keep the Windows taskbar and add a pet, or turn on the Bruma taskbar, media clock, island and widgets together. Preview a layout over your windows before you save it.
 
+[![Mochi, Nube, Miel, Nori, Chispa and Canela dancing to keystrokes and clicks](docs/motion.png)](#play-with-your-pet)
+
 ![Pet settings and desktop modules in Bruma](docs/desktop.png)
 
 ## Requirements and resource use
@@ -46,26 +48,46 @@ Open Bruma again from the tray. If you linked a browser extension in a previous 
 
 ## Play with your pet
 
+Pick a companion in **Clothes → Pets**. The [animation](docs/motion.png) shows Mochi, Nube, Miel, Nori, Chispa and Canela from left to right. Canela starts at a 2% drop chance per solo pack.
+
+To make your pet react in other apps, open the gear and enable both **Desktop counter** and **Dance on keys and clicks**. Each tap adds a step. When you stop, your pet returns to the music if it’s playing.
+
+Preview these actions in the same menu. For music playback, pick **Sway**, **Hops** or **Maracas** and turn on **Dance to music**.
+
+| Sway | Hops | Ask for food | Send a heart |
+| :---: | :---: | :---: | :---: |
+| ![Mochi sways to music](docs/pets/music.png) | ![Mochi hops from side to side](docs/pets/hops.png) | ![Mochi holds up a snack](docs/pets/meal.png) | ![Mochi spins around with a heart](docs/pets/heart.png) |
+
+<details>
+<summary>How Bruma picks an animation</summary>
+
+The animations above come with Bruma. Music playback follows the status your player sends to Windows. Video can trigger a dance if the player omits the media type.
+
+If you already have a compatible pack, keep `PetMotion` beside `Bruma.exe`. The [four clips](src/Pet/MotionStrip.cs) each have specific dimensions and timing. Bruma uses its built-in animation for any missing or incompatible clip.
+
+</details>
+
+### Play and care
+
+| Fetch | Bath | Sleep | Packs |
+| :---: | :---: | :---: | :---: |
+| ![Mochi runs after his ball](docs/pets/fetch.png) | ![Nube gets a soapy bath and a rinse](docs/pets/bath.png) | ![Nori curls up under the blanket](docs/pets/sleep.png) | ![A pack opens to reveal blue overalls](docs/pets/pack.png) |
+
+Click the landscape to play with your pet’s toy. In **Bath**, drag the soap over your pet, then rinse with the shower. In **Sleep**, set a bedtime or wake your pet with coffee or the alarm. Drag across the top seam of a pack to open it.
+
+Desktop counting is checked by default when you confirm the preview. It saves only totals while your pet is visible. Turn it off in the gear or the tray. Every 100 actions earn a serving of food and every 500 earn a pack. Each level adds two packs and six servings of a dish you choose.
+
 Click the pet on your desktop and open **Play**. Time your catch, tap moving ducklings or cook with two ingredients. A round earns up to 60 XP. Hit at least half the targets for a serving of food. Rewards in the editor stay in the preview.
 
 ![Fishing, Ducklings and Cooking on the desktop](docs/games.png)
 
-Desktop counting is checked in the preview. It counts keys and clicks while your pet is visible, stores totals only and remembers your choice. Use the gear on the pet or the tray to turn it off. Every 100 actions earn a serving and every 500 earn a pack.
-
-To make the pet react while you work in other apps, open its gear and turn on **Desktop counter** and **Dance on keys and clicks**. Each tap adds one step. When you stop, the pet returns to the music if it's playing. If your pet is asleep, open **Sleep** and use coffee or the alarm.
+### Focus and Duo
 
 ![Pet settings, Focus and Duo](docs/pet-controls.png)
 
-- **Gear**. Try Sway, Hops and Maracas. Turn on Dance to music to use the playback state reported to Windows, even with only the pet enabled. If a player omits the media type, video playback can also trigger the dance.
 - Open the **pet clock** and select Focus, categories and a timer, or choose Manual. **Remind me** gives you a warning. **Remind and close** sends your pet running to the selected foreground window to request a normal close. Save your work first. Switching windows during the run cancels the request. Discord may stay in the tray depending on its settings.
 - To close a matching active tab in Chrome or Edge, link [Bruma Focus](browser/README.txt). Pinned and private tabs are skipped. Without the extension, Bruma can only remind you about sites it recognizes from the browser window title. Titles are discarded.
 - **Duo**. Create an invitation or paste a code. Both people open Duo to sync. Your solo save stays separate.
-
-Mochi has his black ears and original typing dance again. Existing saves keep your selected pet. Pick Mochi from **Clothes → Pets** to switch back. Canela, the brown puppy, starts at a 2% chance per solo pack. Use the gear to preview a food request or a heart.
-
-If you have the matching animation pack, keep the `PetMotion` folder next to `Bruma.exe`. Mochi uses the cropped frames directly. The other pets keep their own features and follow the same timing. The repository excludes personal artwork. For each missing clip, Bruma uses the built-in animation shown below.
-
-![Mochi dancing to music, hopping, asking for food and sending a heart](docs/motion.png)
 
 ## Gaming
 

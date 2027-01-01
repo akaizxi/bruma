@@ -2,6 +2,7 @@
 
 ## 3.8.3 · Unreleased
 
+- See all six pets dancing and preview music, hops, food requests, hearts, fetch, bath time, sleep and pack opening in the [pet gallery](README.md#play-with-your-pet).
 - The desktop pet starts a dance step on key-down or mouse button down. Holding a key still earns just one action on release.
 - Typing and clicking take priority over automatic music while the music animation keeps its place. Sleep, meals and manual previews keep their own animations.
 - The pet settings now show when counting is on but dancing is off, or when the desktop counter is needed.

@@ -7,7 +7,9 @@
 >
 > **Do not run the flagged file or restore it from quarantine.** Bruma is open source. You can [inspect the 3.7.1 source](https://github.com/akaizxi/bruma/tree/v3.7.1) without running the app. [Check the alert and file hashes](../SECURITY.md).
 
-[3.8.3 source](../README.md) · [Changes](../CHANGELOG.md)
+[3.8.3 source](../README.md) · [Changes](../CHANGELOG.md) · [Pet animations](../README.md#play-with-your-pet)
+
+[![Mochi, Nube, Miel, Nori, Chispa and Canela](motion.png)](../README.md#play-with-your-pet)
 
 <a name="ru"></a>
 ## Русский

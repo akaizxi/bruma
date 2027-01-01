@@ -17,6 +17,8 @@
 
 Podés dejar la barra de Windows y sumar una mascota, o armar el escritorio con la barra, la isla, el reloj multimedia y los widgets de Bruma. La vista previa te permite probar la combinación sobre tus ventanas.
 
+[![Mochi, Nube, Miel, Nori, Chispa y Canela bailan con las teclas y los clics](docs/motion.png)](#mascota)
+
 ![Bruma con la mascota y los controles de escritorio](docs/desktop.es.png)
 
 ## Requisitos y consumo
@@ -48,28 +50,46 @@ Si ya vinculaste la extensión del navegador, desvinculala desde la carpeta ante
 
 ## Mascota
 
+Elegí a tu compañero en **Ropa → Mascotas**. De izquierda a derecha en la [animación](docs/motion.png) aparecen Mochi, Nube, Miel, Nori, Chispa y Canela. Canela tiene un 2 % de probabilidad inicial de salir en cada sobre individual.
+
+Para que la mascota reaccione en otras aplicaciones, activá **Contador de escritorio** y **Baile con teclas y clics** en la rueda. Cada pulsación suma un paso. Si hay música, la mascota retoma ese baile cuando parás.
+
+En esa misma rueda podés probar los gestos. Para que baile cuando suene música, elegí **Balanceo**, **Saltitos** o **Maracas** y activá **Bailar con música**.
+
+| Balanceo | Saltitos | Pedir comida | Mandar cariño |
+| :---: | :---: | :---: | :---: |
+| ![Mochi mueve la cadera al ritmo de la música](docs/pets/music.png) | ![Mochi da saltitos de un lado a otro](docs/pets/hops.png) | ![Mochi levanta su comida](docs/pets/meal.png) | ![Mochi gira y muestra un corazón](docs/pets/heart.png) |
+
+<details>
+<summary>Cómo elige Bruma la animación</summary>
+
+Las animaciones de arriba vienen incluidas. La mascota reacciona al estado de reproducción que Windows recibe del reproductor. Si la aplicación omite el tipo de contenido, un video también puede activar el baile.
+
+Si ya tenés un paquete compatible, conservá la carpeta `PetMotion` junto a `Bruma.exe`. Los [cuatro gestos](src/Pet/MotionStrip.cs) tienen dimensiones y tiempos específicos. Si falta un archivo o no coincide, Bruma usa la animación integrada de ese gesto.
+
+</details>
+
+### Juego y cuidados
+
+| Pelota | Baño | Descanso | Sobres |
+| :---: | :---: | :---: | :---: |
+| ![Mochi corre a buscar su pelota](docs/pets/fetch.png) | ![Nube se enjabona y se enjuaga](docs/pets/bath.png) | ![Nori se acurruca bajo la manta](docs/pets/sleep.png) | ![Un sobre revela un jardinero azul](docs/pets/pack.png) |
+
+Tocá el paisaje para jugar con el juguete de tu mascota. En **Baño**, pasale el jabón y después la ducha. En **Dormir**, elegí su horario o despertala con el café o la alarma. Para abrir un sobre, arrastrá el cursor por el borde superior.
+
+El contador viene marcado al confirmar la vista previa. Solo guarda totales mientras la mascota está visible y podés desactivarlo desde la rueda o la bandeja. Cada 100 acciones ganás una porción de comida y cada 500, un sobre. Al subir de nivel recibís dos sobres y podés elegir seis porciones de un plato.
+
 Tocá la mascota del escritorio y elegí **Jugar**. Pesca, Patitos y Cocina dan hasta 60 XP por ronda. Con al menos la mitad de los aciertos ganás una porción. Los premios del editor quedan en la prueba.
 
 ![Pesca, Patitos y Cocina en el escritorio](docs/games.png)
 
-Cada 100 acciones ganás una porción de comida y cada 500, un sobre. Al subir de nivel recibís dos sobres y podés elegir seis porciones de un plato.
-
-El contador de escritorio viene marcado en la vista previa. Suma teclas y clics mientras la mascota está visible. Guarda cantidades y recuerda si lo desactivaste. Podés cambiarlo en la rueda de la mascota o desde la bandeja.
-
-Para que la mascota baile mientras usás otras aplicaciones, abrí la rueda y activá **Contador de escritorio** y **Baile con teclas y clics**. Cada pulsación suma un paso. Si hay música, la mascota retoma ese baile cuando parás. Si está durmiendo, podés despertarla desde **Dormir** con café o con la alarma.
+### Concentración y Dúo
 
 ![Ajustes, Concentración y Dúo](docs/pet-controls.es.png)
 
-- **Rueda**. Probá Balanceo, Saltitos y Maracas. Bailar con música es opcional y funciona con la mascota sola. Usa el estado de reproducción que Windows recibe del reproductor. Si la aplicación omite el tipo de contenido, también puede reaccionar a un video.
 - Desde el **reloj de la mascota**, elegí Concentración, las categorías y el tiempo. Podés dejarlo en Manual. Con **Solo avisar** la mascota te regaña. Con **Avisar y cerrar** corre hacia la ventana seleccionada y solicita el cierre. Guardá antes de empezar. Si cambiás de ventana durante la carrera, se cancela el pedido. Discord puede quedar en la bandeja según tus preferencias.
 - Para cerrar la pestaña activa de Chrome o Edge, vinculá [Bruma Focus](browser/README.txt). Las pestañas fijadas y privadas quedan fuera. Sin extensión, Bruma solo puede mostrar recordatorios según el título de la ventana del navegador. Los títulos se descartan.
 - **Dúo**. Creá una invitación o pegá el código de la otra persona. Para sincronizar, ambos deben abrir Dúo. Se conserva la partida individual.
-
-Mochi vuelve con sus orejas negras y su baile por pulsaciones. Tu partida conserva la mascota que elegiste. Podés volver a Mochi desde **Ropa → Mascotas**. Canela, el perrito marrón, se consigue en sobres individuales con un 2 % inicial. En la rueda podés probar cómo pide comida y cómo manda un corazón.
-
-Si tenés el paquete de animaciones, dejá la carpeta `PetMotion` junto a `Bruma.exe`. Mochi usa los fotogramas recortados directamente. Las demás mascotas conservan sus rasgos y siguen el mismo ritmo. Los GIF personales quedan fuera del repositorio. Si falta alguno, Bruma usa la animación integrada que se ve abajo.
-
-![Mochi baila con música, da saltitos, pide comida y manda un corazón](docs/motion.png)
 
 ## Gaming
 
