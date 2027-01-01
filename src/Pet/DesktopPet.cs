@@ -148,23 +148,29 @@ namespace Bruma {
             else motor.IndicarActividad(true);
         }
         void Recoger(){
-            if(!Global)return;
-            int teclas,clics;contador.Recoger(out teclas,out clics);
-            for(int n=0;n<teclas;n++)Toque(false);
-            for(int n=0;n<clics;n++)Toque(true);
+            if(Global)Procesar(contador.Recoger());
+        }
+        internal void Procesar(Jardin.Contador.Lote lote){
+            // Reward totals and gestures are independent. Never count a key twice.
+            for(int n=0;n<lote.Teclas;n++)Toque(false);
+            for(int n=0;n<lote.Clics;n++)Toque(true);
+            if(!perfil.Teclea||gatito.Busy||(ficha!=null&&ficha.Sala.Jugando))return;
+            for(int n=0;n<lote.Inicios+lote.Clics;n++)gatito.Bailar();
         }
         internal void Detener(){motor.EscritorioSolicitado=false;Pausar();}
         void Pausar(){
             if(contador!=null){Recoger();contador.Dispose();contador=null;motor.IndicarActividad(false);Guardar();}
             gatito.Quiet();gatito.DetenerBaile();
         }
-        void Local(bool clic){if(!Global)Toque(clic);}
+        void Local(bool clic){
+            if(Global)return;
+            Procesar(clic?new Jardin.Contador.Lote{Clics=1}:new Jardin.Contador.Lote{Teclas=1,Inicios=1});
+        }
         void Toque(bool clic){
             if(juego.Pulso(clic)){
                 if(ficha!=null)ficha.Mostrar(juego.Aviso);
                 Guardar();
             }
-            if(!clic&&perfil.Teclea&&(ficha==null||ficha.Pagina!=1&&!ficha.Sala.Jugando)&&gatito.Tiempo-gatito.Bocado>1.4)gatito.Bailar();
         }
         void Guardar(){
             if(ensayo||!juego.Pendiente)return;
@@ -186,7 +192,8 @@ namespace Bruma {
             if(t>=guardar){guardar=t+3;Guardar();}
             if(!IsVisible)return;
             gatito.Busy=ficha!=null&&(ficha.Pagina==1||ficha.Pagina==3||ficha.Pagina==6);
-            Recoger();Jardin.Vida.Paso(gatito,ficha,t);
+            // Timestamp a fresh gesture with this frame, even after a slow UI tick.
+            Jardin.Vida.Paso(gatito,ficha,t);Recoger();
         }
         IntPtr Atajo(IntPtr h,int msg,IntPtr w,IntPtr l,ref bool handled){
             if(msg==0x312&&w.ToInt32()==74){handled=true;Dispatcher.BeginInvoke(new Action(motor.Salir));}
@@ -297,16 +304,19 @@ namespace Bruma {
             var baile=new DockPanel{Height=38};
             D.Add(baile,D.Switch(p.Teclea,delegate(bool activo){
                 p.Teclea=activo;if(!activo)gato.DetenerBaile();Cambiar();
-            },"Bailar al escribir"),Dock.Right);
+            },"Baile con teclas y clics"),Dock.Right);
             var probar=D.Boton("Probar baile",gato.Bailar,"",0,110,29);probar.ToolTip=Idioma.T("Tocá una vez para un gesto o varias veces para encadenar el baile.");probar.Margin=new Thickness(0,0,14,0);
-            D.Add(baile,probar,Dock.Right);baile.Children.Add(D.Texto("Bailar al escribir",13,D.Blanco));controles.Children.Add(baile);
+            D.Add(baile,probar,Dock.Right);baile.Children.Add(D.Texto("Baile con teclas y clics",13,D.Blanco));controles.Children.Add(baile);
             KeyEventHandler ensayo=delegate(object sender,KeyEventArgs e){
                 if(!tablero.IsVisible||e.IsRepeat)return;
                 if(probar.IsKeyboardFocused&&(e.Key==Key.Enter||e.Key==Key.Space))return;
                 if(p.Teclea)gato.Bailar();
             };
-            tablero.Loaded+=delegate{PreviewKeyDown+=ensayo;};
-            tablero.Unloaded+=delegate{PreviewKeyDown-=ensayo;};
+            MouseButtonEventHandler click=delegate{
+                if(!probar.IsMouseOver&&tablero.IsVisible&&p.Teclea&&panel.Pagina!=1&&panel.Pagina!=3&&panel.Pagina!=6&&!panel.Sala.Jugando)gato.Bailar();
+            };
+            tablero.Loaded+=delegate{PreviewKeyDown+=ensayo;PreviewMouseDown+=click;};
+            tablero.Unloaded+=delegate{PreviewKeyDown-=ensayo;PreviewMouseDown-=click;};
             controles.Children.Add(Opcion("Siempre encima",p.Gato.Encima,v=>{p.Gato.Encima=v;Cambiar();}));
             controles.Children.Add(Opcion("Ocultar en pantalla completa",p.OcultarGato,v=>{p.OcultarGato=v;Cambiar();}));
             

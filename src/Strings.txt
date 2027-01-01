@@ -175,7 +175,9 @@ Cada nivel te da 2 sobres y 6 porciones a elección.|Each level gives 2 packs an
 Abrir mi mascota|Open my pet|Мой питомец|Mój pupil|Abrir meu pet|내 반려동물|ペットを開く|打开宠物
 Nombre de la mascota|Pet name|Имя питомца|Imię pupila|Nome do pet|펫 이름|ペットの名前|宠物名字
 Volver a la esquina|Back to corner|Вернуть в угол|Wróć do rogu|Voltar ao canto|모서리로 이동|隅に戻す|返回角落
-Bailar al escribir|Dance as I type|Танец при наборе|Taniec przy pisaniu|Dançar ao digitar|입력 시 춤추기|入力中に踊る|打字时跳舞
+Baile con teclas y clics|Dance on keys and clicks|Танец при вводе и кликах|Taniec przy pisaniu i klikaniu|Dançar ao digitar e clicar|키 입력과 클릭에 맞춰 춤추기|入力やクリックで踊る|打字或点击时跳舞
+El contador está activo. El baile con teclas y clics está apagado.|Counting is on. Dancing on keys and clicks is off.|Счётчик включён, танец при вводе и кликах выключен.|Licznik jest włączony. Taniec przy pisaniu i klikaniu jest wyłączony.|O contador está ativo. A dança ao digitar e clicar está desativada.|카운터는 켜져 있지만 키 입력과 클릭에 맞춰 춤추기는 꺼져 있어요.|カウンターはオンですが、入力やクリックで踊る設定はオフです。|计数器已开启，打字或点击时跳舞已关闭。
+Para bailar fuera de Bruma, activá el contador de escritorio.|Turn on Desktop counter to dance outside Bruma.|Для танца вне Bruma включите счётчик рабочего стола.|Włącz licznik pulpitu, aby pupil tańczył poza aplikacją Bruma.|Ative o contador da área de trabalho para dançar fora do Bruma.|Bruma 밖에서도 춤추려면 데스크톱 카운터를 켜세요.|Bruma以外でも踊るにはデスクトップカウンターをオンにしてください。|开启桌面计数器，即可在 Bruma 外跳舞。
 Probar baile|Try dance|Проверить|Test tańca|Testar dança|댄스 체험|ダンスを試す|试跳
 Escritorio activo|Desktop counter on|Счётчик включён|Licznik aktywny|Contador ativo|데스크톱 집계 중|デスクトップ集計中|桌面计数已开启
 En pausa|Paused|На паузе|Pauza|Pausado|일시 정지|一時停止中|已暂停

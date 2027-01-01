@@ -1,4 +1,4 @@
-﻿Bruma 3.8.2 · Windows 11 x64 · .NET Framework 4.8
+﻿Bruma 3.8.3 · Windows 11 x64 · .NET Framework 4.8
 
 First run
 
@@ -57,6 +57,9 @@ You earn a serving every 100 actions and a pack every 500. Each new
 level gives two packs and six servings of one dish. Desktop counting starts by
 default when the pet is confirmed and visible. Only totals are saved.
 Disable counting from the pet gear or the tray. The choice persists.
+In the pet gear, enable Desktop counter and Dance on keys and clicks
+for reactions in other apps. Each key or click adds one step. If the pet
+is asleep, use coffee or the alarm in Sleep.
 The gear also lets you try the three dances and enable Dance to music.
 Choose Clothes, then Pets to return to Mochi. Canela is a separate
 reward in solo packs with a 2% starting chance. The gear lets you try

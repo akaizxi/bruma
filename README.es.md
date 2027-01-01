@@ -2,7 +2,7 @@
   <img src="docs/bruma.png" width="80" height="80" alt="" />
   <h1>Bruma</h1>
   <p>Barra de tareas, isla multimedia y mascota para el escritorio de Windows 11</p>
-  <p><a href="CHANGELOG.md">3.8.2</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
+  <p><a href="CHANGELOG.md">3.8.3</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
   <p>
     <a href="README.md">English</a> · <strong>Español</strong> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
   </p>
@@ -13,7 +13,7 @@
 >
 > **No ejecutes el archivo detectado ni lo restaures de la cuarentena.** Bruma es de código abierto. Podés [inspeccionar el código de 3.7.1](https://github.com/akaizxi/bruma/tree/v3.7.1) sin ejecutar la aplicación. [Cómo revisar la alerta y los archivos](SECURITY.md#es).
 
-**3.8.2 en desarrollo.** Esta rama contiene el código fuente y las pruebas. Todavía no se publicó un ejecutable para esta versión.
+**3.8.3 en desarrollo.** Esta rama contiene el código fuente y las pruebas. Todavía no se publicó un ejecutable para esta versión.
 
 Podés dejar la barra de Windows y sumar una mascota, o armar el escritorio con la barra, la isla, el reloj multimedia y los widgets de Bruma. La vista previa te permite probar la combinación sobre tus ventanas.
 
@@ -55,6 +55,8 @@ Tocá la mascota del escritorio y elegí **Jugar**. Pesca, Patitos y Cocina dan 
 Cada 100 acciones ganás una porción de comida y cada 500, un sobre. Al subir de nivel recibís dos sobres y podés elegir seis porciones de un plato.
 
 El contador de escritorio viene marcado en la vista previa. Suma teclas y clics mientras la mascota está visible. Guarda cantidades y recuerda si lo desactivaste. Podés cambiarlo en la rueda de la mascota o desde la bandeja.
+
+Para que la mascota baile mientras usás otras aplicaciones, abrí la rueda y activá **Contador de escritorio** y **Baile con teclas y clics**. Cada pulsación suma un paso. Si hay música, la mascota retoma ese baile cuando parás. Si está durmiendo, podés despertarla desde **Dormir** con café o con la alarma.
 
 ![Ajustes, Concentración y Dúo](docs/pet-controls.es.png)
 

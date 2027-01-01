@@ -1,4 +1,4 @@
-﻿Bruma 3.8.2 · Windows 11 x64 · .NET Framework 4.8
+﻿Bruma 3.8.3 · Windows 11 x64 · .NET Framework 4.8
 Versión portátil sin firma digital.
 
 Primeros pasos
@@ -293,6 +293,9 @@ Actividad y guardado
 • El contador de escritorio viene marcado al confirmar. Mientras la mascota
   está visible cuenta teclas y clics. Guarda totales, sin texto ni coordenadas.
   En la rueda o en la bandeja podés desactivarlo. Tu elección se conserva.
+• Para que reaccione en otras aplicaciones, activá Contador de escritorio
+  y Baile con teclas y clics en la rueda de la mascota. Si está durmiendo,
+  usá el café o la alarma en Dormir. Cada tecla o clic suma un paso.
 • La rueda permite probar los tres bailes. Bailar con música usa la sesión
   multimedia de Windows y funciona sin barra, isla ni reloj multimedia.
 • En Ropa → Mascotas, elegí a Mochi para volver al perrito blanco. Canela

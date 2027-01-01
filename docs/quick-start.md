@@ -1,4 +1,4 @@
-# Bruma 3.8.2 · Windows 11 x64
+# Bruma 3.8.3 · Windows 11 x64
 
 [English](../README.md) · [Español](../README.es.md) · [Русский](#ru) · [Polski](#pl) · [Português](#pt) · [한국어](#ko) · [日本語](#ja) · [简体中文](#zh)
 
@@ -7,7 +7,7 @@
 >
 > **Do not run the flagged file or restore it from quarantine.** Bruma is open source. You can [inspect the 3.7.1 source](https://github.com/akaizxi/bruma/tree/v3.7.1) without running the app. [Check the alert and file hashes](../SECURITY.md).
 
-[3.8.2 source](../README.md) · [Changes](../CHANGELOG.md)
+[3.8.3 source](../README.md) · [Changes](../CHANGELOG.md)
 
 <a name="ru"></a>
 ## Русский

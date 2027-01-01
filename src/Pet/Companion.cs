@@ -80,24 +80,28 @@ namespace Bruma.Jardin {
             Descanso.Pintar(b,Casa.Datos.Puestos,Tiempo,Sueno,!Casa.Dormido,sombra);
             Levantarse(b,Tiempo-Despertador);return;
         }
-        bool mueve=Bailando||jugando!=null||Beat>0||Greeting;
+        bool gesture=Bailando&&!Greeting&&Tiempo>=DemoUntil;
+        bool mueve=gesture||jugando!=null||Beat>0||Greeting;
             double correr=jugando==null?0:1;
             double t=Tiempo,a=t-Caricia,c=t-Bocado,q=t-Juego,h=t-Agua;
             double fiesta=Gesto(q,.13,1.42,.36),agua=Gesto(h,.23,1.65,.37);
             double feliz=Math.Max(fiesta,Math.Max(Gesto(a,.17,.63,.31),Gesto(c-1.39,.15,.5,.38)))*(1-correr);
             var ropa=prueba??Casa.Datos.Puestos;
-        if(jugando==null&&PlayStrip(b,ropa,sombra))return;
+        // A live input gesture briefly takes precedence over automatic music.
+        // Keep the music clock running. Explicit previews and greetings finish normally.
+        bool performance=jugando==null&&!gesture;
+        if(performance&&PlayStrip(b,ropa,sombra))return;
         int n=ropa[0];double ojos=0;
-        var f=jugando??(Bailando?Danza.Muestra(Milisegundos):Pose.Reposo(t,feliz,c,out ojos));
-        if(jugando==null)f=Perform(f,ref ojos);
+        var f=jugando??(gesture?Danza.Muestra(Milisegundos):Pose.Reposo(t,feliz,c,out ojos));
+        if(performance)f=Perform(f,ref ojos);
         double salto=mueve?0:fiesta*Math.Abs(Math.Sin(q*6.2))*16;
         double k=EscalaDe(ropa);
         double x=110-k*88.5,y=199-k*160-salto;
         if(sombra&&jugando==null)b.E(110,199,42-6*feliz,5.3,"25302322");
             b.Mover(x,y,k);
-        if(jugando==null&&Greeting&&TurningBack)f.BackView(b,ropa[4],ropa[3]);
-        else f.Dibujar(b,ojos,jugando!=null,ropa[4],ropa[3],ropa[1],jugando==null&&Beat>.45&&current==0);
-        if(jugando==null)Props(b,f,ropa[4]);
+        if(performance&&Greeting&&TurningBack)f.BackView(b,ropa[4],ropa[3]);
+        else f.Dibujar(b,ojos,jugando!=null,ropa[4],ropa[3],ropa[1],performance&&Beat>.45&&current==0);
+        if(performance)Props(b,f,ropa[4]);
             Ajuste.Cabeza(b,f,ropa[4],n);
             if(!mueve&&c<1.5)Pose.Bocadito(b,Rutina.De(ropa[4]).Menu[Fruta],ropa[4],c);
         b.Fin();

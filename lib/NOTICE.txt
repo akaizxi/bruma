@@ -1,4 +1,4 @@
-Bruma 3.8.2 · Distribution notices
+Bruma 3.8.3 · Distribution notices
 
 Bruma is distributed under GPL-3.0-only. See LICENSE at the root.
 Source for this build is available at

@@ -248,7 +248,7 @@ namespace Bruma
             instrucciones.Margin=new Thickness(0,15,0,8);p.Children.Add(instrucciones);
             Explicar(p,"Abrí Bruma.exe otra vez o hacé clic derecho en la cabecera de Notas, la isla, el reloj o la barra y elegí «Abrir Bruma». Para salir usá Ctrl + Alt + F11.");
             p.Children.Add(D.LineaH());
-            var version=D.Texto("Bruma 3.8.2   ·   Windows 11   ·   64 bits",12,D.Sec);
+            var version=D.Texto("Bruma 3.8.3   ·   Windows 11   ·   64 bits",12,D.Sec);
             version.Margin=new Thickness(0,14,0,0);p.Children.Add(version);
             if(motor.EnMarcha){var b=D.Boton("Restaurar Windows y salir",motor.Salir,"power");b.Margin=new Thickness(0,16,0,0);p.Children.Add(b);}
         }

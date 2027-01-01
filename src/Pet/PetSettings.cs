@@ -54,7 +54,10 @@ namespace Bruma.Jardin {
         var body=U.Pila(Linea(Heading("Ajustes de mascota"),U.Boton("  Concentración  ",()=>Ir(9),false,26,12)));
         Action changed=delegate{save();Cuerpo();};
         body.Children.Add(Toggle("Contador de escritorio",settings.DesktopCount,delegate{settings.DesktopCount=!settings.DesktopCount;changed();}));
-        body.Children.Add(Toggle("Bailar al escribir",settings.Teclea,delegate{settings.Teclea=!settings.Teclea;changed();}));
+        body.Children.Add(Toggle("Baile con teclas y clics",settings.Teclea,delegate{
+            settings.Teclea=!settings.Teclea;changed();
+            if(settings.Teclea&&settings.DesktopCount)Pet.Bailar();
+        }));
         body.Children.Add(Toggle("Bailar con música",settings.MusicDance,delegate{
             settings.MusicDance=!settings.MusicDance;Pet.DemoUntil=-1;changed();
         }));
@@ -68,7 +71,11 @@ namespace Bruma.Jardin {
             },i==settings.DanceStyle,35,13);
         }
         body.Children.Add(U.Repartir(3,choices));
-        body.Children.Add(U.Caja(U.Texto("El contador solo guarda totales. Se pausa al ocultar la mascota.",12,U.Verde),U.Menta,11,8));
+        string hint="El contador solo guarda totales. Se pausa al ocultar la mascota.";
+        if(settings.DesktopCount&&!settings.Teclea)hint="El contador está activo. El baile con teclas y clics está apagado.";
+        else if(settings.Teclea&&!settings.DesktopCount)hint="Para bailar fuera de Bruma, activá el contador de escritorio.";
+        else if(settings.Teclea&&casa.Dormido)hint="Despertalo con café o alarma";
+        body.Children.Add(U.Caja(U.Texto(hint,12,U.Verde),U.Menta,11,8));
         body.Children.Add(Toggle("Mensajes de cariño",settings.PositiveNotes,delegate{settings.PositiveNotes=!settings.PositiveNotes;changed();}));
         body.Children.Add(Toggle("Baile ocasional",settings.IdleSteps,delegate{settings.IdleSteps=!settings.IdleSteps;changed();}));
         body.Children.Add(U.Repartir(2,U.Boton("Pedir comida",delegate{
@@ -81,6 +88,7 @@ namespace Bruma.Jardin {
     void UpdateSheet(){
         if(Pet.Tiempo<refresh)return;
         refresh=Pet.Tiempo+.3;
+        if(Pagina==7&&durmiendo!=casa.Dormido){Cuerpo();return;}
         if(Pagina==9){
             if(started!=focus.Active){Cuerpo();return;}
             if(started)countdown.Text=focus.Label;

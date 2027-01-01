@@ -1,6 +1,12 @@
 # Release notes
 
-## 3.8.2 · Unreleased
+## 3.8.3 · Unreleased
+
+- The desktop pet starts a dance step on key-down or mouse button down. Holding a key still earns just one action on release.
+- Typing and clicking take priority over automatic music while the music animation keeps its place. Sleep, meals and manual previews keep their own animations.
+- The pet settings now show when counting is on but dancing is off, or when the desktop counter is needed.
+
+## 3.8.2 · Development build
 
 - Mochi can play four local GIFs for music, hops, food requests and hearts. The other five pets follow the same frames with their own ears, coats and markings.
 - Bruma loads the clips in the background and uses the built-in animation for any missing or incompatible clip. The original typing dance is unchanged.

@@ -2,7 +2,7 @@
   <img src="docs/bruma.png" width="80" height="80" alt="" />
   <h1>Bruma</h1>
   <p>A taskbar, media island and desktop pet for Windows 11</p>
-  <p><a href="CHANGELOG.md">3.8.2</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
+  <p><a href="CHANGELOG.md">3.8.3</a> · x64 · .NET Framework 4.8 · <a href="LICENSE">GPL-3.0-only</a></p>
   <p>
     <strong>English</strong> · <a href="README.es.md">Español</a> · <a href="docs/quick-start.md#ru">Русский</a> · <a href="docs/quick-start.md#pl">Polski</a> · <a href="docs/quick-start.md#pt">Português</a> · <a href="docs/quick-start.md#ko">한국어</a> · <a href="docs/quick-start.md#ja">日本語</a> · <a href="docs/quick-start.md#zh">简体中文</a>
   </p>
@@ -13,7 +13,7 @@
 >
 > **Do not run the flagged file or restore it from quarantine.** Bruma is open source. You can [inspect the 3.7.1 source](https://github.com/akaizxi/bruma/tree/v3.7.1) without running the app. [Check the alert and file hashes](SECURITY.md).
 
-**3.8.2 in development.** This branch contains source and tests. There is no published binary for this version.
+**3.8.3 in development.** This branch contains source and tests. There is no published binary for this version.
 
 Keep the Windows taskbar and add a pet, or turn on the Bruma taskbar, media clock, island and widgets together. Preview a layout over your windows before you save it.
 
@@ -51,6 +51,8 @@ Click the pet on your desktop and open **Play**. Time your catch, tap moving duc
 ![Fishing, Ducklings and Cooking on the desktop](docs/games.png)
 
 Desktop counting is checked in the preview. It counts keys and clicks while your pet is visible, stores totals only and remembers your choice. Use the gear on the pet or the tray to turn it off. Every 100 actions earn a serving and every 500 earn a pack.
+
+To make the pet react while you work in other apps, open its gear and turn on **Desktop counter** and **Dance on keys and clicks**. Each tap adds one step. When you stop, the pet returns to the music if it's playing. If your pet is asleep, open **Sleep** and use coffee or the alarm.
 
 ![Pet settings, Focus and Duo](docs/pet-controls.png)
 

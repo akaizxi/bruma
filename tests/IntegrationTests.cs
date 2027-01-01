@@ -118,10 +118,10 @@ class Control {
    var a=new Hogar(2);a.Datos.Nocturno=false;var f=new Ficha(new Mochi(a),null);Foto(f,"initial");f.Ir(3);
    var izq=Envoltorio.Local(new Point(127,69));var der=Envoltorio.Local(new Point(271,69));
    Ok(Envoltorio.Cortar(izq.X,der.X,1)==1&&Envoltorio.Cortar(der.X,izq.X,-1)==1,"rasgado simetrico");
-   int letras=0,clics=0;
-   Contador.Contar(0,0,1,ref letras,ref clics);Contador.Contar(0,0,2,ref letras,ref clics);
-   Contador.Contar(1,0,0,ref letras,ref clics);Contador.Contar(1,1,0,ref letras,ref clics);
-   Ok(letras==1&&clics==1,"eventos sinteticos");
+   var batch=new Contador.Lote();
+   batch.Sumar(0,0,1);batch.Sumar(0,0,2);
+   batch.Sumar(1,0,0);batch.Sumar(1,1,0);
+   Ok(batch.Teclas==1&&batch.Inicios==1&&batch.Clics==1,"eventos sinteticos");
    Console.WriteLine("OK Pack opening in both directions and simulated activity");
  }
  static void Juegos37(){
@@ -182,11 +182,72 @@ class Control {
   Console.WriteLine("OK Gaming safeguards, file age, window identity and 16 input states");
  }
 
+ static byte[] PetPixels(Mochi pet){
+    var drawing=new DrawingVisual();
+    using(var dc=drawing.RenderOpen())pet.Pintar(new Pincel(dc));
+    var frame=new RenderTargetBitmap(220,212,96,96,PixelFormats.Pbgra32);
+    frame.Render(drawing);
+    var pixels=new byte[220*212*4];frame.CopyPixels(pixels,220*4,0);return pixels;
+ }
+ static void DesktopInput(Bruma.Compania window,Perfil profile,Mochi pet){
+    var data=pet.Casa.Datos;
+    pet.Casa.Dormido=false;pet.Sueno=0;profile.Teclea=true;
+    var down=new Contador.Lote();down.Sumar(1,0,0);
+    var up=new Contador.Lote();up.Sumar(1,1,0);
+    var click=new Contador.Lote();click.Sumar(0,0,1);
+    var nothing=new Contador.Lote();nothing.Sumar(0,0,0);nothing.Sumar(0,0,0xC00|0x2AA);
+    var repeat=new Contador.Lote();repeat.Sumar(1,2,0);repeat.Sumar(1,2,0);repeat.Sumar(1,3,0);
+    Ok(repeat.Teclas==1&&repeat.Clics==0,"one reward for a held key");
+    var buttons=new Contador.Lote();buttons.Sumar(0,0,0x155);
+    Ok(buttons.Clics==5,"five mouse buttons");
+    pet.Animar(1,false);long before=data.Total;
+    window.Procesar(nothing);Ok(!pet.Bailando&&data.Total==before,"ignore movement, wheel and releases");
+    window.Procesar(down);
+    Ok(pet.Bailando&&data.Total==before&&pet.Danza.Corte==1000+Ritmo.Aporte,"respond before key-up");
+    long end=pet.Danza.Fin;
+    window.Procesar(up);
+    Ok(data.Total==before+1&&pet.Danza.Fin==end,"key-up awards without restarting");
+    pet.Animar(1.5,false);Ok(!pet.Bailando,"single tap ends");
+    window.Procesar(click);
+    Ok(pet.Bailando&&data.Total==before+2,"mouse starts dance");
+    end=pet.Danza.Fin;pet.Animar(1.605,false);window.Procesar(down);window.Procesar(up);
+    Ok(pet.Danza.Fin>end&&pet.Danza.Inicio==1500,"mixed sequence continues");
+    pet.Animar(2.2,false);profile.Teclea=false;
+    window.Procesar(click);window.Procesar(down);window.Procesar(up);
+    Ok(!pet.Bailando&&data.Total==before+5,"dance opt-out keeps counting");
+    profile.Teclea=true;pet.Casa.Dormido=true;
+    window.Procesar(click);Ok(!pet.Bailando,"keep sleeping");
+    pet.Casa.Dormido=false;pet.Busy=true;window.Procesar(down);window.Procesar(up);
+    Ok(!pet.Bailando,"do not interrupt care or games");pet.Busy=false;
+    pet.Comer(1);window.Procesar(click);Ok(!pet.Bailando,"do not interrupt feeding");
+    double t=8;
+    foreach(int animal in Rutina.Animales){
+        data.Puestos=new[]{-1,-1,-1,-1,animal};
+        for(int style=0;style<3;style++){
+            t+=2;pet.Quiet();pet.Playing=true;pet.DanceStyle=style;
+            pet.Animar(t,false);pet.Animar(t+.1,false);
+            window.Procesar(style==1?click:down);
+            pet.Animar(t+.21,false);var dancing=PetPixels(pet);
+            if(style!=1)window.Procesar(up);
+            pet.DetenerBaile();var music=PetPixels(pet);
+            Ok(!dancing.SequenceEqual(music),"gesture visible over music "+animal+"/"+style);
+            window.Procesar(click);pet.Animar(t+.7,false);
+            Ok(!pet.Bailando&&pet.Playing&&pet.Beat==1,"resume music");
+            pet.Preview(style);pet.Animar(t+.81,false);
+            var preview=PetPixels(pet);window.Procesar(click);
+            Ok(preview.SequenceEqual(PetPixels(pet)),"keep manual preview");
+        }
+    }
+    pet.Quiet();pet.DetenerBaile();pet.Greet();
+    var heart=PetPixels(pet);window.Procesar(click);
+    Ok(heart.SequenceEqual(PetPixels(pet)),"keep greeting");
+    Console.WriteLine("OK Desktop key-down, clicks, mixed dance, rewards and music on six pets");
+ }
  static void EstudioPrueba(Application app){
     var m=new Bruma.Motor(app,new EventWaitHandle(false,EventResetMode.ManualReset),new EventWaitHandle(false,EventResetMode.ManualReset),true);
     var editor=new Bruma.Estudio(m);editor.Seleccionar(7);var raiz=(FrameworkElement)editor.Content;
     for(int i=7;i>=0;i--){Idioma.Cambiar(i,true);editor.CambioCabecera();editor.Seleccionar(7);Foto(raiz,"editor"+i,1010,752);}
-  Foto(raiz,"Bruma-3.8.2",1010,752);Foto(raiz,"narrow",810,600);
+  Foto(raiz,"Bruma-3.8.3",1010,752);Foto(raiz,"narrow",810,600);
     var perfil=m.Catalogo.Elegido.Copiar();perfil.Mascota=true;
     var flotante=new Bruma.Compania(m,perfil,m.Gatos.Ensayo());
     var mini=(Viewbox)flotante.Content;Ok(mini.Child is Mochi&&!flotante.Global,"widget sin contador");
@@ -194,6 +255,7 @@ class Control {
     Foto(mini,"single",220,212);editor.MuestraGaming();Foto(raiz,"gaming",1010,752);
   editor.MuestraLista();Foto(raiz,"gaming-es",1010,752);
   Idioma.Cambiar(1,true);editor.CambioCabecera();editor.Seleccionar(7);editor.MuestraLista();Foto(raiz,"options",1010,752);
+    DesktopInput(flotante,perfil,(Mochi)mini.Child);
     Console.WriteLine("OK Desktop editor and pet preview");
  }
  static void Siesta(){
